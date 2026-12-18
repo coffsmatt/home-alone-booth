@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { Readable } = require('node:stream');
 const { GoogleGenAI } = require('@google/genai');
-const { google } = require('googleapis');
+const { drive: createDriveClient, auth: googleAuth } = require('@googleapis/drive');
 
 const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
@@ -40,6 +40,7 @@ const STATIC_MIME = {
   '.webp': 'image/webp',
   '.json': 'application/json; charset=utf-8',
   '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
 };
 
 class HttpError extends Error {
@@ -173,10 +174,32 @@ function buildPosterPrompt(poseMode) {
   return `${sharedStyle}\n\n${modeInstructions[poseMode]}`;
 }
 
+// Reuse clients across requests (avoids per-request auth/client setup).
+let aiClient = null;
+let aiClientKey = '';
+function getAiClient(apiKey) {
+  if (!aiClient || aiClientKey !== apiKey) {
+    aiClient = new GoogleGenAI({ apiKey });
+    aiClientKey = apiKey;
+  }
+  return aiClient;
+}
+
+let driveClient = null;
+function getDriveClient() {
+  if (!driveClient) {
+    const auth = new googleAuth.GoogleAuth({
+      scopes: ['https://www.googleapis.com/auth/drive'],
+    });
+    driveClient = createDriveClient({ version: 'v3', auth });
+  }
+  return driveClient;
+}
+
 async function generatePosterWithGemini({ apiKey, mimeType, rawBase64, poseMode }) {
-  const ai = new GoogleGenAI({ apiKey });
+  const ai = getAiClient(apiKey);
   const model = process.env.GEMINI_IMAGE_MODEL || 'gemini-nano-banana-3';
-  const imageSize = process.env.GEMINI_IMAGE_SIZE || '2K';
+  const imageSize = process.env.GEMINI_IMAGE_SIZE || '1K';
   const prompt = buildPosterPrompt(poseMode);
 
   const response = await ai.models.generateContent({
@@ -229,14 +252,7 @@ async function generatePosterWithGemini({ apiKey, mimeType, rawBase64, poseMode 
 }
 
 async function uploadPosterToDrive({ imageBuffer, mimeType, poseMode, folderId }) {
-  const auth = new google.auth.GoogleAuth({
-    scopes: [
-      'https://www.googleapis.com/auth/drive.file',
-      'https://www.googleapis.com/auth/drive',
-    ],
-  });
-
-  const drive = google.drive({ version: 'v3', auth });
+  const drive = getDriveClient();
 
   const ext = mimeType === 'image/jpeg' ? 'jpg' : 'png';
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');

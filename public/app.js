@@ -369,6 +369,8 @@
       if (!el) return;
       el.classList.toggle('is-active', id === screenId);
     });
+
+    resumeSnow();
   }
 
   function goToScreen1() {
@@ -655,7 +657,19 @@
       height = canvas.height = window.innerHeight;
     });
 
+    let running = false;
+
+    function shouldPause() {
+      return document.hidden || state.currentScreen === 'SCREEN_4';
+    }
+
     function drawSnow() {
+      if (shouldPause()) {
+        ctx.clearRect(0, 0, width, height);
+        running = false;
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
 
       for (const f of flakes) {
@@ -679,8 +693,18 @@
       window.requestAnimationFrame(drawSnow);
     }
 
-    window.requestAnimationFrame(drawSnow);
+    // Restart the loop whenever it was paused and conditions allow it again.
+    resumeSnow = () => {
+      if (running || shouldPause()) return;
+      running = true;
+      window.requestAnimationFrame(drawSnow);
+    };
+
+    document.addEventListener('visibilitychange', resumeSnow);
+    resumeSnow();
   }
+
+  let resumeSnow = () => {};
 
   /* ========================================================================
      Click / Touch & Keyboard Controls

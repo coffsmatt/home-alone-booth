@@ -70,7 +70,7 @@ home-alone-booth/
      ```env
      DRIVE_FOLDER_ID=<YOUR_DRIVE_FOLDER_ID>
      GEMINI_IMAGE_MODEL=gemini-nano-banana-3
-     GEMINI_IMAGE_SIZE=2K
+     GEMINI_IMAGE_SIZE=1K
      ```
 
 5. **Install & Deploy**
