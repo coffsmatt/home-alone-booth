@@ -15,6 +15,7 @@ const ALLOWED_POSE_MODES = new Set([
   'trio-bandits',
   'group-family',
   'split-bandits',
+  'solo-scream',
 ]);
 
 const ALLOWED_MIME_TYPES = new Set([
@@ -159,6 +160,14 @@ function buildPosterPrompt(poseMode) {
       '- RIGHT HALF ("AFTER"): The exact same guests with the same recognizable faces, now hilariously disheveled from slapstick booby traps—covered in black soot smudges, singed wild hair, a charred smoking beanie, torn dusty winter coats, white pillow feathers bursting through the air, and wide-eyed comically stunned expressions.',
       '- Keep the unified "WE\'RE NOT HOME ALONE" title banner spanning cleanly across the top of both halves and the billing block across the bottom.',
     ].join('\n'),
+
+    'solo-scream': [
+      'FOREGROUND SCENE (ICONIC SOLO HOME ALONE SCREAM — INDIVIDUAL HERO POSTER):',
+      '- Feature the SINGLE person from the attached photo prominently centered in a classic theatrical waist-up / close-up movie poster hero portrait in front of the glowing snowy suburban brick house.',
+      '- Preserve their exact facial likeness, skin tone, glasses, hairstyle, and hilariously wide-eyed, open-mouthed shocked screaming expression with both hands pressed flat against their cheeks.',
+      '- Dress them in a chunky classic 1990s festive red-and-green knit holiday sweater with winter snowflakes and warm porch lantern glow illuminating their face.',
+      '- In the glowing snowy house windows behind them, add tiny playful silhouettes of two bumbling winter burglars peeking in while snow falls across the scene.',
+    ].join('\n'),
   };
 
   return `${sharedStyle}\n\n${modeInstructions[poseMode]}`;
@@ -291,7 +300,7 @@ async function handleGeneratePoster(req, res) {
     if (!ALLOWED_POSE_MODES.has(poseMode)) {
       throw new HttpError(
         400,
-        'Invalid poseMode. Expected one of: trio-bandits, group-family, split-bandits.'
+        'Invalid poseMode. Expected one of: trio-bandits, group-family, split-bandits, solo-scream.'
       );
     }
 

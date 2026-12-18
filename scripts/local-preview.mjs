@@ -29,6 +29,7 @@ function buildMockPosterSvg(poseMode) {
     'trio-bandits': 'WET BANDITS HOLDING THE KID',
     'group-family': 'FAMILY GROUP SHOT WITH BUZZ &amp; SIBLINGS',
     'split-bandits': 'WET BANDITS BEFORE &amp; AFTER',
+    'solo-scream': 'CLASSIC SOLO SCREAM',
   };
   const label = modeLabels[poseMode] || 'HOLIDAY EDITION';
 

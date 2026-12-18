@@ -503,10 +503,10 @@ kbd {
 }
 
 .pose-cards {
-  width: min(1320px, 95vw);
+  width: min(1440px, 96vw);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.2vw, 28px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 22px);
   flex: 1 1 auto;
   max-height: 62vh;
 }
@@ -517,8 +517,8 @@ kbd {
   flex-direction: column;
   align-items: stretch;
   text-align: left;
-  padding: clamp(18px, 2.2vw, 28px);
-  border-radius: 26px;
+  padding: clamp(15px, 1.8vw, 24px);
+  border-radius: 24px;
   background: linear-gradient(180deg, rgba(16, 30, 56, 0.90) 0%, rgba(9, 17, 34, 0.94) 100%);
   border: 2.5px solid rgba(253, 224, 71, 0.34);
   color: var(--ivory);
@@ -545,27 +545,27 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .hotkey-badge {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
   background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
   color: #1c1003;
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   font-weight: 900;
   box-shadow: 0 6px 16px rgba(245, 158, 11, 0.38);
 }
 
 .player-badge {
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -589,31 +589,37 @@ kbd {
   color: #fef08a;
 }
 
+.player-badge--blue {
+  background: rgba(56, 189, 248, 0.22);
+  border: 1.5px solid #7dd3fc;
+  color: #e0f2fe;
+}
+
 .pose-card__art {
   width: 100%;
   flex: 1 1 auto;
-  min-height: 110px;
-  max-height: 190px;
-  border-radius: 16px;
+  min-height: 96px;
+  max-height: 170px;
+  border-radius: 14px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
-  margin-bottom: 16px;
+  padding: 8px;
+  margin-bottom: 14px;
 }
 
 .pose-card__art svg {
   width: 100%;
   height: 100%;
-  max-height: 150px;
+  max-height: 140px;
 }
 
 .pose-card__title {
   margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 1.65vw, 1.5rem);
+  font-size: clamp(1.05rem, 1.38vw, 1.35rem);
   font-weight: 900;
   line-height: 1.2;
   color: var(--gold-bright);
@@ -621,8 +627,8 @@ kbd {
 
 .pose-card__desc {
   margin: 0;
-  font-size: clamp(0.88rem, 1.12vw, 1.04rem);
-  line-height: 1.45;
+  font-size: clamp(0.84rem, 1.02vw, 0.98rem);
+  line-height: 1.42;
   color: var(--muted);
 }
 
@@ -1084,6 +1090,18 @@ kbd {
 /* ==========================================================================
    Responsive Safeguards for Smaller Laptop / Tablet Kiosk Viewports
    ========================================================================== */
+@media (max-width: 1180px) {
+  .pose-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 68vh;
+  }
+
+  .pose-card__art {
+    max-height: 110px;
+    min-height: 72px;
+  }
+}
+
 @media (max-width: 960px) {
   .rules-grid {
     grid-template-columns: 1fr;

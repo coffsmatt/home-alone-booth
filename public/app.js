@@ -31,6 +31,11 @@
       overlay: 'overlays/split-bandits.svg',
       coach: 'Stand close in the center and give us your best sneaky bandit smirk!',
     },
+    'solo-scream': {
+      label: 'Classic Solo Scream',
+      overlay: 'overlays/solo-scream.svg',
+      coach: 'Hands on your cheeks, eyes wide open, and give us your biggest scream!',
+    },
   };
 
   const LOADING_MESSAGES = [
@@ -764,6 +769,9 @@
           } else if (key === '3') {
             e.preventDefault();
             goToScreen4('split-bandits');
+          } else if (key === '4') {
+            e.preventDefault();
+            goToScreen4('solo-scream');
           }
           break;
 

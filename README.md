@@ -16,7 +16,8 @@ home-alone-booth/
 │   └── overlays/
 │       ├── trio-bandits.svg      # Mode 1: Wet Bandits Holding the Kid (Trio)
 │       ├── group-family.svg      # Mode 2: Family Group Shot with Buzz & Siblings (Group)
-│       └── split-bandits.svg     # Mode 3: Wet Bandits Before & After (Split Poster)
+│       ├── split-bandits.svg     # Mode 3: Wet Bandits Before & After (Split Poster)
+│       └── solo-scream.svg       # Mode 4: Classic Solo Scream (Individual Shot)
 ├── functions/
 │   ├── package.json              # Node 22, @google/genai, googleapis, firebase-functions, firebase-admin
 │   ├── .env.example              # Environment template for DRIVE_FOLDER_ID & optional settings
@@ -31,7 +32,7 @@ home-alone-booth/
 | :--- | :--- | :--- |
 | **Screen 1** (Ready) | Tap anywhere | `ENTER` or `SPACE` |
 | **Screen 2** (Instructions, 3s) | Tap anywhere to skip | `ENTER` or `SPACE` |
-| **Screen 3** (Choose Poster) | Tap any of the 3 cards | `1`, `2`, or `3` |
+| **Screen 3** (Choose Poster) | Tap any of the 4 cards | `1`, `2`, `3`, or `4` |
 | **Screen 4** (Countdown Capture) | Cancel button | `ESC` returns to Start |
 | **Screen 6** (Poster + QR, 30s) | "Take Another Photo / Done" | `ENTER`, `SPACE`, or `ESC` |
 | **Error Recovery** (5s auto-reset) | "Try Again Now" | `ENTER` or `ESC` |

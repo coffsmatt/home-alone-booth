@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Classic Solo Scream pose guide">
+  <defs>
+    <filter id="glowSolo" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="soloStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.98" />
+      <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#FDE047" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="handStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.75" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle 2:3 Poster Safe-Frame Corners -->
+  <g stroke="#38BDF8" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round">
+    <path d="M350 72 V34 H388" />
+    <path d="M930 72 V34 H892" />
+    <path d="M350 648 V686 H388" />
+    <path d="M930 648 V686 H892" />
+  </g>
+
+  <!-- SOLO HERO CENTERED SILHOUETTE -->
+  <g filter="url(#glowSolo)">
+    <!-- Top Coaching Pill -->
+    <rect x="404" y="64" width="472" height="44" rx="22" fill="#0C4A6E" fill-opacity="0.84" stroke="#7DD3FC" stroke-width="2.2" />
+    <text x="640" y="92" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">SOLO STAR — HANDS ON CHEEKS &amp; SCREAM!</text>
+
+    <!-- Head & Face Oval -->
+    <ellipse cx="640" cy="294" rx="112" ry="136"
+             fill="#38BDF8" fill-opacity="0.09" stroke="url(#soloStroke)" stroke-width="5" stroke-dasharray="14 8" />
+
+    <!-- Wide-Eyed + Open Mouth Playful Expression Hints -->
+    <circle cx="596" cy="264" r="14" stroke="#E0F2FE" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="5 5" />
+    <circle cx="684" cy="264" r="14" stroke="#E0F2FE" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="5 5" />
+    <ellipse cx="640" cy="348" rx="24" ry="34" fill="#FDE047" fill-opacity="0.12" stroke="#FEF08A" stroke-opacity="0.65" stroke-width="3" stroke-dasharray="6 5" />
+
+    <!-- Iconic Left Hand on Cheek -->
+    <path d="M512 430 C486 384 484 322 508 294 C526 274 548 290 548 326 C548 362 542 400 532 438 Z"
+          fill="#F59E0B" fill-opacity="0.22" stroke="url(#handStroke)" stroke-width="4" />
+    <!-- Iconic Right Hand on Cheek -->
+    <path d="M768 430 C794 384 796 322 772 294 C754 274 732 290 732 326 C732 362 738 400 748 438 Z"
+          fill="#F59E0B" fill-opacity="0.22" stroke="url(#handStroke)" stroke-width="4" />
+
+    <!-- Sweater Shoulders & Torso -->
+    <path d="M406 720 C414 550 470 462 640 462 C810 462 866 550 874 720"
+          fill="#38BDF8" fill-opacity="0.08" stroke="url(#soloStroke)" stroke-width="5" stroke-dasharray="14 8" />
+
+    <!-- Bottom Cue Pill -->
+    <rect x="470" y="612" width="340" height="40" rx="20" fill="#0F172A" fill-opacity="0.82" stroke="#FDE047" stroke-width="2" />
+    <text x="640" y="638" text-anchor="middle" fill="#FEF08A" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">STAND CENTER &amp; FREEZE AT ZERO!</text>
+  </g>
+</svg>
