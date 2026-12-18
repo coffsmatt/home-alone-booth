@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>We're Not Home Alone — Matt's 55th Birthday &amp; Housewarming Photo Booth</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307101f'/%3E%3Cpolygon points='32,8 39,24 56,26 43,38 47,55 32,46 17,55 21,38 8,26 25,24' fill='%23fde047' stroke='%23b91c1c' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="kiosk" class="kiosk" data-screen="SCREEN_1">
+    <!-- Persistent Live Mirrored Webcam Background Layer -->
+    <div class="camera-stage" aria-hidden="true">
+      <video id="webcam" class="webcam-feed" autoplay playsinline muted></video>
+      <div id="cameraScrim" class="camera-scrim"></div>
+    </div>
+
+    <!-- Ambient Falling Snow Layer -->
+    <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+    <!-- Camera Flash Overlay -->
+    <div id="captureFlash" class="capture-flash" aria-hidden="true"></div>
+
+    <!-- Hidden Un-mirrored Capture Canvas -->
+    <canvas id="captureCanvas" class="visually-hidden" aria-hidden="true"></canvas>
+
+    <!-- SCREEN 1: READY SCREEN (ATTRACT LOOP) -->
+    <section id="SCREEN_1" class="screen screen--ready is-active" aria-label="Ready Screen">
+      <div class="marquee-border" aria-hidden="true"></div>
+
+      <div class="ready-content">
+        <div class="holiday-ribbon">
+          <span class="ribbon-star" aria-hidden="true">★</span>
+          <span>MATT&rsquo;S 55TH BIRTHDAY &amp; HOUSEWARMING</span>
+          <span class="ribbon-star" aria-hidden="true">★</span>
+        </div>
+
+        <h1 class="poster-title">
+          <span class="poster-title__top">WE&rsquo;RE NOT</span>
+          <span class="poster-title__main">HOME ALONE</span>
+        </h1>
+
+        <p class="ready-tagline">
+          Step into the spotlight &amp; star in your own 1990s holiday blockbuster movie poster!
+        </p>
+
+        <button id="startBtn" class="cta-pulse" type="button">
+          <span class="cta-pulse__dot" aria-hidden="true"></span>
+          <span>Press <strong>ENTER</strong> or Tap Anywhere to Start</span>
+        </button>
+
+        <div id="cameraStatus" class="camera-status is-hidden" role="alert">
+          <span id="cameraStatusText">Waiting for camera access&hellip;</span>
+          <button id="retryCameraBtn" class="btn-inline" type="button">Retry Camera</button>
+        </div>
+      </div>
+
+      <footer class="billing-block" aria-hidden="true">
+        STARRING MATT&rsquo;S FAMILY &amp; FRIENDS &bull; DIRECTED BY YOU &bull; INSTANT POSTER STUDIO
+      </footer>
+    </section>
+
+    <!-- SCREEN 2: QUICK INSTRUCTIONS -->
+    <section id="SCREEN_2" class="screen screen--instructions" aria-label="Quick Instructions">
+      <div class="instructions-card">
+        <div class="step-kicker">GET READY FOR YOUR CLOSE-UP</div>
+        <h2 class="screen-heading">Two Quick Rules</h2>
+
+        <div class="rules-grid">
+          <div class="rule-box">
+            <div class="rule-number">1</div>
+            <div class="rule-text">
+              <h3>Step onto the floor mark</h3>
+              <p>Line up in front of the camera so everyone fits comfortably inside the frame.</p>
+            </div>
+          </div>
+
+          <div class="rule-box">
+            <div class="rule-number">2</div>
+            <div class="rule-text">
+              <h3>Hold your pose at zero</h3>
+              <p>Match the glowing pose guide and freeze your best movie expression on the flash!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="instructions-footer">
+          <div class="progress-track" aria-hidden="true">
+            <div id="instructionsProgress" class="progress-fill"></div>
+          </div>
+          <p class="skip-hint">
+            Continuing in <strong id="instructionsTimer">3</strong>s &mdash; tap anywhere or press <kbd>ENTER</kbd> to skip
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: CHOOSE YOUR CHARACTER & POSE -->
+    <section id="SCREEN_3" class="screen screen--choose" aria-label="Choose Your Character and Pose">
+      <header class="choose-header">
+        <div class="step-kicker">LIGHTS, CAMERA, ACTION!</div>
+        <h2 class="screen-heading">Choose Your Movie Poster</h2>
+        <p class="screen-subtitle">Tap a poster card or press <strong>1</strong>, <strong>2</strong>, or <strong>3</strong> on the keyboard</p>
+      </header>
+
+      <div class="pose-cards" role="list">
+        <!-- Mode 1: Trio -->
+        <button class="pose-card" type="button" data-pose="trio-bandits" data-key="1" role="listitem">
+          <div class="pose-card__top">
+            <span class="hotkey-badge">1</span>
+            <span class="player-badge player-badge--red">Trio</span>
+          </div>
+          <div class="pose-card__art" aria-hidden="true">
+            <svg viewBox="0 0 240 135" fill="none">
+              <!-- Left Bandit -->
+              <path d="M40 46 C42 28 54 20 68 21 C82 22 92 30 93 46 Z" fill="#F59E0B" fill-opacity="0.35" stroke="#FDE047" stroke-width="2.5"/>
+              <circle cx="66" cy="64" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FDE047" stroke-width="2.5"/>
+              <path d="M30 132 C34 98 46 86 68 86 C86 86 96 96 102 112" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Right Bandit -->
+              <path d="M148 42 C150 22 162 14 176 15 C190 16 200 26 201 42 Z" fill="#F59E0B" fill-opacity="0.35" stroke="#FDE047" stroke-width="2.5"/>
+              <circle cx="174" cy="60" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FDE047" stroke-width="2.5"/>
+              <path d="M210 132 C206 96 194 84 172 84 C154 84 144 94 138 110" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Center Kid -->
+              <circle cx="120" cy="76" r="19" fill="#EF4444" fill-opacity="0.28" stroke="#FCA5A5" stroke-width="3"/>
+              <path d="M96 84 C93 74 96 66 102 66" stroke="#FCA5A5" stroke-width="3" stroke-linecap="round"/>
+              <path d="M144 84 C147 74 144 66 138 66" stroke="#FCA5A5" stroke-width="3" stroke-linecap="round"/>
+              <path d="M88 132 C92 106 104 98 120 98 C136 98 148 106 152 132" fill="#EF4444" fill-opacity="0.16" stroke="#FCA5A5" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h3 class="pose-card__title">Wet Bandits Holding the Kid</h3>
+          <p class="pose-card__desc">
+            Two sneaky burglars hoisting a shocked third guest in front of the snowy lit-up house.
+          </p>
+        </button>
+
+        <!-- Mode 2: Group -->
+        <button class="pose-card" type="button" data-pose="group-family" data-key="2" role="listitem">
+          <div class="pose-card__top">
+            <span class="hotkey-badge">2</span>
+            <span class="player-badge player-badge--green">Group</span>
+          </div>
+          <div class="pose-card__art" aria-hidden="true">
+            <svg viewBox="0 0 240 135" fill="none">
+              <!-- Back Row Family -->
+              <circle cx="48" cy="62" r="14" stroke="#FDE047" stroke-width="2.2" fill="#FDE047" fill-opacity="0.14"/>
+              <circle cx="84" cy="46" r="15" stroke="#FDE047" stroke-width="2.2" fill="#FDE047" fill-opacity="0.14"/>
+              <circle cx="156" cy="46" r="15" stroke="#FDE047" stroke-width="2.2" fill="#FDE047" fill-opacity="0.14"/>
+              <circle cx="192" cy="62" r="14" stroke="#FDE047" stroke-width="2.2" fill="#FDE047" fill-opacity="0.14"/>
+              <path d="M24 132 C28 96 40 82 54 82 M186 82 C200 82 212 96 216 132" stroke="#FDE047" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Front Buzz -->
+              <circle cx="120" cy="68" r="20" fill="#22C55E" fill-opacity="0.24" stroke="#86EFAC" stroke-width="3"/>
+              <path d="M82 132 C86 102 98 92 120 92 C142 92 154 102 158 132" fill="#22C55E" fill-opacity="0.18" stroke="#86EFAC" stroke-width="3"/>
+              <path d="M96 112 H144" stroke="#86EFAC" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="pose-card__title">Family Group Shot with Buzz &amp; Siblings</h3>
+          <p class="pose-card__desc">
+            Wide chaotic holiday portrait &mdash; one person in front crossing arms with a smug scowl while everyone pulls funny faces.
+          </p>
+        </button>
+
+        <!-- Mode 3: Split Poster -->
+        <button class="pose-card" type="button" data-pose="split-bandits" data-key="3" role="listitem">
+          <div class="pose-card__top">
+            <span class="hotkey-badge">3</span>
+            <span class="player-badge player-badge--gold">Split Poster</span>
+          </div>
+          <div class="pose-card__art" aria-hidden="true">
+            <svg viewBox="0 0 240 135" fill="none">
+              <rect x="16" y="14" width="98" height="108" rx="10" fill="#38BDF8" fill-opacity="0.12" stroke="#7DD3FC" stroke-width="2"/>
+              <rect x="126" y="14" width="98" height="108" rx="10" fill="#FB923C" fill-opacity="0.15" stroke="#FDBA74" stroke-width="2"/>
+              <line x1="120" y1="8" x2="120" y2="128" stroke="#FDE047" stroke-width="3" stroke-dasharray="6 5"/>
+              <!-- Left Clean -->
+              <circle cx="52" cy="62" r="14" stroke="#7DD3FC" stroke-width="2.4" fill="#7DD3FC" fill-opacity="0.18"/>
+              <circle cx="82" cy="56" r="14" stroke="#7DD3FC" stroke-width="2.4" fill="#7DD3FC" fill-opacity="0.18"/>
+              <text x="65" y="108" text-anchor="middle" fill="#BAE6FD" font-size="11" font-weight="800" font-family="system-ui">BEFORE</text>
+              <!-- Right Torched & Feathers -->
+              <circle cx="158" cy="62" r="14" stroke="#FDBA74" stroke-width="2.4" fill="#FB923C" fill-opacity="0.22"/>
+              <circle cx="188" cy="56" r="14" stroke="#FDBA74" stroke-width="2.4" fill="#FB923C" fill-opacity="0.22"/>
+              <path d="M148 36 L154 44 M186 28 L192 38 M204 42 L212 36" stroke="#FEF08A" stroke-width="2.5" stroke-linecap="round"/>
+              <text x="175" y="108" text-anchor="middle" fill="#FED7AA" font-size="11" font-weight="800" font-family="system-ui">AFTER</text>
+            </svg>
+          </div>
+          <h3 class="pose-card__title">Wet Bandits Before &amp; After</h3>
+          <p class="pose-card__desc">
+            Side-by-side split poster: clean, scheming bandits on the left and soot-covered, feather-blasted aftermath on the right.
+          </p>
+        </button>
+      </div>
+
+      <div class="choose-footer">
+        <button id="backToStartBtn" class="btn-ghost" type="button">
+          &larr; Back (<kbd>ESC</kbd>)
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: GUIDED POSE CAPTURE -->
+    <section id="SCREEN_4" class="screen screen--capture" aria-label="Guided Pose Capture">
+      <img id="poseOverlay" class="pose-overlay" src="overlays/trio-bandits.svg" alt="Pose alignment guide" />
+
+      <div class="capture-hud">
+        <div class="capture-banner">
+          <span id="captureModeLabel" class="capture-mode-pill">Wet Bandits Holding the Kid</span>
+          <span id="captureCoachText" class="capture-coach">Line up with the silhouette &amp; hold your pose!</span>
+        </div>
+
+        <div id="countdownWrap" class="countdown-wrap" aria-live="assertive">
+          <div id="countdownNumber" class="countdown-number">5</div>
+          <div id="countdownSub" class="countdown-sub">GET READY!</div>
+        </div>
+
+        <button id="cancelCaptureBtn" class="btn-ghost capture-cancel" type="button">
+          Cancel (<kbd>ESC</kbd>)
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: AI POSTER COMPOSITION (LOADING) -->
+    <section id="SCREEN_5" class="screen screen--loading" aria-label="Creating Your Movie Poster">
+      <div class="loading-stage">
+        <div class="poster-developing">
+          <img id="loadingPreviewImg" class="loading-preview-img" alt="Your captured photo" />
+          <div class="poster-developing__scan" aria-hidden="true"></div>
+          <div class="poster-developing__badge">DEVELOPING FILM&hellip;</div>
+        </div>
+
+        <div class="loading-copy">
+          <div class="step-kicker">STUDIO MAGIC IN PROGRESS</div>
+          <h2 id="loadingMessage" class="loading-message">Setting the booby traps&hellip;</h2>
+          <div class="loading-bar" aria-hidden="true">
+            <div class="loading-bar__indeterminate"></div>
+          </div>
+          <p class="loading-note">Hang tight &mdash; your custom movie poster will premiere in just a moment!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: INSTANT QR CODE & AUTO-RESET -->
+    <section id="SCREEN_6" class="screen screen--result" aria-label="Your Movie Poster is Ready">
+      <div class="result-layout">
+        <!-- Left: Finished Poster Lightbox -->
+        <div class="poster-showcase">
+          <div class="poster-frame">
+            <img id="finalPosterImg" class="final-poster-img" alt="Your We're Not Home Alone custom movie poster" />
+          </div>
+        </div>
+
+        <!-- Right: QR Code & Controls -->
+        <div class="qr-panel">
+          <div class="step-kicker">NOW SHOWING</div>
+          <h2 class="result-heading">Your Poster Is Ready!</h2>
+
+          <div class="qr-card">
+            <div id="qrcode" class="qr-box" aria-label="QR code to download your movie poster"></div>
+            <p class="qr-caption">
+              <strong>Scan with your phone camera</strong><br />
+              to view &amp; save your poster instantly!
+            </p>
+          </div>
+
+          <button id="doneBtn" class="btn-primary-large" type="button">
+            Take Another Photo / Done <kbd>ENTER</kbd>
+          </button>
+
+          <div class="reset-meter">
+            <div class="reset-meter__row">
+              <span>Returning to start automatically</span>
+              <strong><span id="resetSeconds">30</span>s</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="resetProgress" class="progress-fill progress-fill--gold"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ERROR RECOVERY OVERLAY -->
+    <section id="SCREEN_ERROR" class="screen screen--error" aria-label="Temporary Error">
+      <div class="error-card" role="alert">
+        <div class="error-icon" aria-hidden="true">🎬</div>
+        <h2 class="error-heading">Keep the change, ya filthy animal!</h2>
+        <p id="errorMessage" class="error-message">
+          Something went sideways in the editing room. Let&rsquo;s take another quick shot!
+        </p>
+
+        <div class="error-actions">
+          <button id="errorRetryBtn" class="btn-primary-large" type="button">
+            Try Again Now <kbd>ENTER</kbd>
+          </button>
+        </div>
+
+        <p class="error-countdown">
+          Resetting to Ready Screen in <strong id="errorSeconds">5</strong>s&hellip;
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Local self-contained QR library (zero external CDN risk at the party) -->
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

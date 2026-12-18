@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Wet Bandits Holding the Kid pose guide">
+  <defs>
+    <filter id="glowGold" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="banditStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="kidStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCA5A5" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.65" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle 2:3 Poster Safe-Frame Corners -->
+  <g stroke="#FDE047" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round">
+    <path d="M230 70 V34 H266" />
+    <path d="M1050 70 V34 H1014" />
+    <path d="M230 650 V686 H266" />
+    <path d="M1050 650 V686 H1014" />
+  </g>
+
+  <!-- LEFT BURGLAR (Bandit 1) -->
+  <g filter="url(#glowGold)">
+    <!-- Beanie Hat -->
+    <path d="M294 218 C298 158 340 132 390 134 C442 136 476 164 478 218 Z"
+          fill="#F59E0B" fill-opacity="0.14" stroke="url(#banditStroke)" stroke-width="4" stroke-dasharray="10 7" />
+    <rect x="288" y="210" width="196" height="28" rx="14"
+          fill="#F59E0B" fill-opacity="0.2" stroke="#FDE047" stroke-width="3.5" />
+    <!-- Head & Face Oval -->
+    <ellipse cx="386" cy="296" rx="76" ry="88"
+             fill="#FDE047" fill-opacity="0.08" stroke="url(#banditStroke)" stroke-width="4.5" stroke-dasharray="12 8" />
+    <!-- Shoulders & Reaching Arm toward Center -->
+    <path d="M210 720 C216 540 256 442 320 422 C352 412 422 414 458 430 C494 446 532 496 556 544"
+          fill="#F59E0B" fill-opacity="0.10" stroke="url(#banditStroke)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="12 8" />
+    <!-- Label -->
+    <rect x="292" y="80" width="188" height="36" rx="18" fill="#0F172A" fill-opacity="0.72" stroke="#FDE047" stroke-width="2" />
+    <text x="386" y="104" text-anchor="middle" fill="#FEF08A" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.5">BANDIT 1</text>
+  </g>
+
+  <!-- RIGHT BURGLAR (Bandit 2) -->
+  <g filter="url(#glowGold)">
+    <!-- Tall Beanie Hat -->
+    <path d="M802 204 C808 136 850 106 894 108 C942 110 982 142 986 204 Z"
+          fill="#F59E0B" fill-opacity="0.14" stroke="url(#banditStroke)" stroke-width="4" stroke-dasharray="10 7" />
+    <rect x="796" y="196" width="196" height="28" rx="14"
+          fill="#F59E0B" fill-opacity="0.2" stroke="#FDE047" stroke-width="3.5" />
+    <!-- Head & Face Oval -->
+    <ellipse cx="894" cy="284" rx="76" ry="88"
+             fill="#FDE047" fill-opacity="0.08" stroke="url(#banditStroke)" stroke-width="4.5" stroke-dasharray="12 8" />
+    <!-- Shoulders & Reaching Arm toward Center -->
+    <path d="M1070 720 C1064 532 1024 434 960 414 C928 404 858 406 822 422 C786 438 748 490 724 540"
+          fill="#F59E0B" fill-opacity="0.10" stroke="url(#banditStroke)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="12 8" />
+    <!-- Label -->
+    <rect x="800" y="58" width="188" height="36" rx="18" fill="#0F172A" fill-opacity="0.72" stroke="#FDE047" stroke-width="2" />
+    <text x="894" y="82" text-anchor="middle" fill="#FEF08A" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.5">BANDIT 2</text>
+  </g>
+
+  <!-- CENTER GUEST ("THE KID" - Hands on Cheeks Shocked Pose) -->
+  <g filter="url(#glowGold)">
+    <!-- Head -->
+    <ellipse cx="640" cy="368" rx="78" ry="92"
+             fill="#EF4444" fill-opacity="0.12" stroke="url(#kidStroke)" stroke-width="5" stroke-dasharray="12 7" />
+    <!-- Iconic Hands on Cheeks Guides -->
+    <path d="M542 414 C528 386 534 352 554 342 C568 336 576 350 574 374 C572 396 562 420 550 434 Z"
+          fill="#EF4444" fill-opacity="0.22" stroke="#FCA5A5" stroke-width="3.5" />
+    <path d="M738 414 C752 386 746 352 726 342 C712 336 704 350 706 374 C708 396 718 420 730 434 Z"
+          fill="#EF4444" fill-opacity="0.22" stroke="#FCA5A5" stroke-width="3.5" />
+    <!-- Torso -->
+    <path d="M510 720 C516 560 552 486 640 486 C728 486 764 560 770 720"
+          fill="#EF4444" fill-opacity="0.10" stroke="url(#kidStroke)" stroke-width="4.5" stroke-dasharray="12 7" />
+    <!-- Label -->
+    <rect x="504" y="216" width="272" height="38" rx="19" fill="#7F1D1D" fill-opacity="0.82" stroke="#FCA5A5" stroke-width="2" />
+    <text x="640" y="241" text-anchor="middle" fill="#FFF1F2" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.2">HANDS ON CHEEKS! 😱</text>
+  </g>
+</svg>
