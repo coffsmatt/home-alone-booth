@@ -15,26 +15,214 @@
     REQUEST_TIMEOUT_MS: 115000,
   };
 
+  const GROUP_ORDER = ['1', '2', '3', 'group'];
+
+  const BACKGROUNDS = {
+    random: 'Surprise Scene',
+    'snowy-house': 'Snowy House',
+    'nyc-plaza': 'NYC Christmas',
+    'booby-living-room': 'Booby-Trapped Room',
+    'airport-dash': 'Airport Dash',
+    'toy-chest': 'Toy Store',
+    'aussie-housewarming': 'Aussie BBQ',
+  };
+
   const POSE_MODES = {
-    'trio-bandits': {
-      label: 'Wet Bandits Holding the Kid',
-      overlay: 'overlays/trio-bandits.svg',
-      coach: 'Two sneaky bandits on the sides, shocked hands-on-cheeks in the middle!',
-    },
-    'group-family': {
-      label: 'Family Group Shot with Buzz & Siblings',
-      overlay: 'overlays/group-family.svg',
-      coach: 'Front person cross arms & scowl — everyone else crowd in with funny faces!',
-    },
-    'split-bandits': {
-      label: 'Wet Bandits Before & After',
-      overlay: 'overlays/split-bandits.svg',
-      coach: 'Stand close in the center and give us your best sneaky bandit smirk!',
-    },
+    // ── 1 Person (Solo) ──
     'solo-scream': {
+      group: '1',
+      badge: '1 Person',
+      badgeColor: 'blue',
       label: 'Classic Solo Scream',
+      desc: 'Iconic blockbuster close-up — slap both hands on your cheeks with your biggest shocked scream!',
       overlay: 'overlays/solo-scream.svg',
       coach: 'Hands on your cheeks, eyes wide open, and give us your biggest scream!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <ellipse cx="120" cy="56" rx="26" ry="31" fill="#38BDF8" fill-opacity="0.22" stroke="#7DD3FC" stroke-width="3"/>
+        <circle cx="110" cy="50" r="3.2" fill="#E0F2FE"/><circle cx="130" cy="50" r="3.2" fill="#E0F2FE"/>
+        <ellipse cx="120" cy="68" rx="6" ry="9" fill="#FEF08A" fill-opacity="0.7"/>
+        <path d="M88 84 C82 70 84 54 92 50 C96 48 99 54 98 66 C97 75 94 84 91 90 Z" fill="#F59E0B" fill-opacity="0.38" stroke="#FDE047" stroke-width="2.5"/>
+        <path d="M152 84 C158 70 156 54 148 50 C144 48 141 54 142 66 C143 75 146 84 149 90 Z" fill="#F59E0B" fill-opacity="0.38" stroke="#FDE047" stroke-width="2.5"/>
+        <path d="M72 132 C76 102 92 92 120 92 C148 92 164 102 168 132" fill="#38BDF8" fill-opacity="0.16" stroke="#7DD3FC" stroke-width="3"/>
+      </svg>`,
+    },
+    'solo-trapmaster': {
+      group: '1',
+      badge: '1 Person',
+      badgeColor: 'gold',
+      label: 'Master of Traps',
+      desc: 'Mischievous prank mastermind with a cheeky smirk, battle-plan blueprint & swinging paint cans!',
+      overlay: 'overlays/solo-trapmaster.svg',
+      coach: 'Give us your best sneaky prankster smirk — hands on hips or rubbing hands!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <ellipse cx="112" cy="56" rx="24" ry="29" fill="#F59E0B" fill-opacity="0.22" stroke="#FDE047" stroke-width="3"/>
+        <path d="M100 66 Q112 76 125 63" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/>
+        <path d="M66 132 C70 102 86 92 112 92 C138 92 154 102 158 132" fill="#F59E0B" fill-opacity="0.16" stroke="#FDE047" stroke-width="3"/>
+        <line x1="184" y1="8" x2="176" y2="54" stroke="#7DD3FC" stroke-width="2.5" stroke-dasharray="4 4"/>
+        <rect x="160" y="54" width="32" height="36" rx="5" fill="#38BDF8" fill-opacity="0.25" stroke="#7DD3FC" stroke-width="2.5"/>
+      </svg>`,
+    },
+    'solo-boss': {
+      group: '1',
+      badge: '1 Person',
+      badgeColor: 'red',
+      label: 'Birthday VIP Boss',
+      desc: 'Whole house to yourself! Cool movie-star celebration with cheese pizza, sundae & golden sparklers.',
+      overlay: 'overlays/solo-boss.svg',
+      coach: 'Strike your coolest VIP pose — big smile, finger guns, or arms wide!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <ellipse cx="120" cy="56" rx="25" ry="30" fill="#EF4444" fill-opacity="0.2" stroke="#FCA5A5" stroke-width="3"/>
+        <rect x="100" y="47" width="17" height="10" rx="3" fill="#FDE047" fill-opacity="0.45" stroke="#FEF08A" stroke-width="2"/>
+        <rect x="123" y="47" width="17" height="10" rx="3" fill="#FDE047" fill-opacity="0.45" stroke="#FEF08A" stroke-width="2"/>
+        <path d="M70 132 C74 102 90 92 120 92 C150 92 166 102 170 132" fill="#EF4444" fill-opacity="0.16" stroke="#FCA5A5" stroke-width="3"/>
+        <path d="M46 40 L52 52 L64 52 L54 60 L58 72 L46 64 L34 72 L38 60 L28 52 L40 52 Z" fill="#FDE047" fill-opacity="0.5"/>
+        <path d="M194 34 L198 44 L208 44 L200 50 L203 60 L194 54 L185 60 L188 50 L180 44 L190 44 Z" fill="#FDE047" fill-opacity="0.5"/>
+      </svg>`,
+    },
+
+    // ── 2 People (Duo) ──
+    'split-bandits': {
+      group: '2',
+      badge: '2 People',
+      badgeColor: 'gold',
+      label: 'Wet Bandits Before & After',
+      desc: 'Split-screen poster: clean scheming burglars on the left, soot & feather-blasted aftermath on the right!',
+      overlay: 'overlays/split-bandits.svg',
+      coach: 'Stand close in the center and give us your best sneaky bandit smirk!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <rect x="16" y="14" width="98" height="108" rx="10" fill="#38BDF8" fill-opacity="0.12" stroke="#7DD3FC" stroke-width="2"/>
+        <rect x="126" y="14" width="98" height="108" rx="10" fill="#FB923C" fill-opacity="0.15" stroke="#FDBA74" stroke-width="2"/>
+        <line x1="120" y1="8" x2="120" y2="128" stroke="#FDE047" stroke-width="3" stroke-dasharray="6 5"/>
+        <circle cx="52" cy="62" r="14" stroke="#7DD3FC" stroke-width="2.4" fill="#7DD3FC" fill-opacity="0.18"/>
+        <circle cx="82" cy="56" r="14" stroke="#7DD3FC" stroke-width="2.4" fill="#7DD3FC" fill-opacity="0.18"/>
+        <text x="65" y="108" text-anchor="middle" fill="#BAE6FD" font-size="11" font-weight="800" font-family="system-ui">BEFORE</text>
+        <circle cx="158" cy="62" r="14" stroke="#FDBA74" stroke-width="2.4" fill="#FB923C" fill-opacity="0.22"/>
+        <circle cx="188" cy="56" r="14" stroke="#FDBA74" stroke-width="2.4" fill="#FB923C" fill-opacity="0.22"/>
+        <text x="175" y="108" text-anchor="middle" fill="#FED7AA" font-size="11" font-weight="800" font-family="system-ui">AFTER</text>
+      </svg>`,
+    },
+    'duo-sneak': {
+      group: '2',
+      badge: '2 People',
+      badgeColor: 'blue',
+      label: 'Partners in Crime',
+      desc: 'Classic Wet Bandits heist duo — knit beanies, wool coats, flashlight & crowbar peering around the corner.',
+      overlay: 'overlays/duo-sneak.svg',
+      coach: 'Lean in shoulder-to-shoulder with your sneakiest troublemaker grins!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <path d="M54 44 C56 26 68 18 82 19 C96 20 106 28 107 44 Z" fill="#F59E0B" fill-opacity="0.35" stroke="#FDE047" stroke-width="2.5"/>
+        <circle cx="80" cy="64" r="20" fill="#FDE047" fill-opacity="0.2" stroke="#FDE047" stroke-width="2.5"/>
+        <path d="M40 132 C44 98 58 88 80 88 C100 88 112 98 118 118" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M134 38 C136 20 148 12 162 13 C176 14 186 22 187 38 Z" fill="#F59E0B" fill-opacity="0.35" stroke="#FDE047" stroke-width="2.5"/>
+        <circle cx="160" cy="58" r="20" fill="#FDE047" fill-opacity="0.2" stroke="#FDE047" stroke-width="2.5"/>
+        <path d="M200 132 C196 96 182 84 160 84 C140 84 128 96 122 118" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+    },
+    'duo-busted': {
+      group: '2',
+      badge: '2 People',
+      badgeColor: 'red',
+      label: 'Caught in the Trap!',
+      desc: 'Slapstick mid-disaster duo: paint splatters, tangled fairy lights & exploding pillow feathers everywhere!',
+      overlay: 'overlays/duo-busted.svg',
+      coach: 'Hands up in total shock — give us your best stunned wide-eyed faces!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="82" cy="64" r="21" fill="#FB923C" fill-opacity="0.24" stroke="#FDBA74" stroke-width="2.8"/>
+        <circle cx="158" cy="64" r="21" fill="#FB923C" fill-opacity="0.24" stroke="#FDBA74" stroke-width="2.8"/>
+        <path d="M44 132 C48 100 62 90 82 90 C102 90 114 100 120 120" stroke="#FDBA74" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M196 132 C192 100 178 90 158 90 C138 90 126 100 120 120" stroke="#FDBA74" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M120 14 L120 32 M100 22 L110 36 M140 22 L130 36" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+    },
+
+    // ── 3 People (Trio) ──
+    'trio-bandits': {
+      group: '3',
+      badge: '3 People',
+      badgeColor: 'red',
+      label: 'Wet Bandits Holding the Kid',
+      desc: 'Two sneaky burglars on the outside hoisting a shocked hands-on-cheeks guest in the middle.',
+      overlay: 'overlays/trio-bandits.svg',
+      coach: 'Two sneaky bandits on the sides, shocked hands-on-cheeks in the middle!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <path d="M40 46 C42 28 54 20 68 21 C82 22 92 30 93 46 Z" fill="#F59E0B" fill-opacity="0.35" stroke="#FDE047" stroke-width="2.5"/>
+        <circle cx="66" cy="64" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FDE047" stroke-width="2.5"/>
+        <path d="M30 132 C34 98 46 86 68 86 C86 86 96 96 102 112" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M148 42 C150 22 162 14 176 15 C190 16 200 26 201 42 Z" fill="#F59E0B" fill-opacity="0.35" stroke="#FDE047" stroke-width="2.5"/>
+        <circle cx="174" cy="60" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FDE047" stroke-width="2.5"/>
+        <path d="M210 132 C206 96 194 84 172 84 C154 84 144 94 138 110" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="120" cy="76" r="19" fill="#EF4444" fill-opacity="0.28" stroke="#FCA5A5" stroke-width="3"/>
+        <path d="M88 132 C92 106 104 98 120 98 C136 98 148 106 152 132" fill="#EF4444" fill-opacity="0.16" stroke="#FCA5A5" stroke-width="2.5"/>
+      </svg>`,
+    },
+    'trio-showdown': {
+      group: '3',
+      badge: '3 People',
+      badgeColor: 'green',
+      label: 'Kid vs. The Bandits',
+      desc: 'Center hero crosses arms with a smug smirk while two soot-covered bandits recoil in panic behind!',
+      overlay: 'overlays/trio-showdown.svg',
+      coach: 'Center: cross arms & smirk! Outer two: act terrified behind them!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="62" cy="54" r="16" fill="#F59E0B" fill-opacity="0.18" stroke="#FDE047" stroke-width="2.3"/>
+        <circle cx="178" cy="54" r="16" fill="#F59E0B" fill-opacity="0.18" stroke="#FDE047" stroke-width="2.3"/>
+        <circle cx="120" cy="68" r="21" fill="#22C55E" fill-opacity="0.26" stroke="#86EFAC" stroke-width="3"/>
+        <path d="M82 132 C86 102 98 92 120 92 C142 92 154 102 158 132" fill="#22C55E" fill-opacity="0.18" stroke="#86EFAC" stroke-width="3"/>
+        <path d="M98 112 H142" stroke="#86EFAC" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+    },
+    'trio-flight': {
+      group: '3',
+      badge: '3 People',
+      badgeColor: 'blue',
+      label: 'Missed the Flight!',
+      desc: 'Frantic 90s holiday panic — all three sprinting with flying boarding passes & popping suitcases!',
+      overlay: 'overlays/trio-flight.svg',
+      coach: 'Lean forward in panic — point at your wrist and gasp like you missed the plane!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="64" cy="64" r="17" fill="#38BDF8" fill-opacity="0.2" stroke="#7DD3FC" stroke-width="2.5"/>
+        <circle cx="120" cy="54" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FEF08A" stroke-width="2.5"/>
+        <circle cx="176" cy="64" r="17" fill="#38BDF8" fill-opacity="0.2" stroke="#7DD3FC" stroke-width="2.5"/>
+        <path d="M36 132 C40 100 50 90 64 90 M176 90 C190 90 200 100 204 132 M90 132 C94 94 104 82 120 82 C136 82 146 94 150 132" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M22 30 H52 M186 26 H218" stroke="#FEF08A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5"/>
+      </svg>`,
+    },
+
+    // ── Group (4+) ──
+    'group-family': {
+      group: 'group',
+      badge: '4+ Group',
+      badgeColor: 'green',
+      label: 'Family Group Shot with Buzz & Siblings',
+      desc: 'Wide chaotic holiday portrait — front person crosses arms with a smug scowl while everyone pulls funny faces.',
+      overlay: 'overlays/group-family.svg',
+      coach: 'Front person cross arms & scowl — everyone else crowd in with funny faces!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="48" cy="62" r="14" stroke="#FDE047" stroke-width="2.2" fill="#FDE047" fill-opacity="0.14"/>
+        <circle cx="84" cy="46" r="15" stroke="#FDE047" stroke-width="2.2" fill="#FDE047" fill-opacity="0.14"/>
+        <circle cx="156" cy="46" r="15" stroke="#FDE047" stroke-width="2.2" fill="#FDE047" fill-opacity="0.14"/>
+        <circle cx="192" cy="62" r="14" stroke="#FDE047" stroke-width="2.2" fill="#FDE047" fill-opacity="0.14"/>
+        <circle cx="120" cy="68" r="20" fill="#22C55E" fill-opacity="0.24" stroke="#86EFAC" stroke-width="3"/>
+        <path d="M82 132 C86 102 98 92 120 92 C142 92 154 102 158 132" fill="#22C55E" fill-opacity="0.18" stroke="#86EFAC" stroke-width="3"/>
+        <path d="M96 112 H144" stroke="#86EFAC" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+    },
+    'group-housewarming': {
+      group: 'group',
+      badge: '4+ Group',
+      badgeColor: 'gold',
+      label: 'Full House Party Finale',
+      desc: 'Epic Matt’s 55th & Housewarming cast poster — everyone cheering with raised cups, sparklers & confetti!',
+      overlay: 'overlays/group-family.svg',
+      coach: 'Crowd in tight, raise your hands & give a huge birthday housewarming cheer!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="52" cy="64" r="14" stroke="#FDE047" stroke-width="2.4" fill="#F59E0B" fill-opacity="0.2"/>
+        <circle cx="94" cy="52" r="15" stroke="#FCA5A5" stroke-width="2.4" fill="#EF4444" fill-opacity="0.2"/>
+        <circle cx="146" cy="52" r="15" stroke="#86EFAC" stroke-width="2.4" fill="#22C55E" fill-opacity="0.2"/>
+        <circle cx="188" cy="64" r="14" stroke="#7DD3FC" stroke-width="2.4" fill="#38BDF8" fill-opacity="0.2"/>
+        <path d="M30 132 C34 100 50 90 120 90 C190 90 206 100 210 132" fill="#FDE047" fill-opacity="0.1" stroke="#FDE047" stroke-width="2.5"/>
+        <path d="M120 14 L123 24 L133 24 L125 30 L128 40 L120 34 L112 40 L115 30 L107 24 L117 24 Z" fill="#FDE047" fill-opacity="0.7"/>
+      </svg>`,
     },
   };
 
@@ -76,7 +264,9 @@
     instructionsProgress: document.getElementById('instructionsProgress'),
     instructionsTimer: document.getElementById('instructionsTimer'),
 
-    poseCards: Array.from(document.querySelectorAll('.pose-card')),
+    groupTabs: Array.from(document.querySelectorAll('.group-tab')),
+    bgChips: Array.from(document.querySelectorAll('.bg-chip')),
+    poseCardsGrid: document.getElementById('poseCardsGrid'),
     backToStartBtn: document.getElementById('backToStartBtn'),
 
     poseOverlay: document.getElementById('poseOverlay'),
@@ -105,7 +295,9 @@
      ======================================================================== */
   const state = {
     currentScreen: 'SCREEN_1',
-    selectedPose: 'trio-bandits',
+    selectedGroup: '1',
+    selectedBackground: 'random',
+    selectedPose: 'solo-scream',
     webcamReady: false,
     mediaStream: null,
     isDemoFallback: new URLSearchParams(window.location.search).get('demo') === '1',
@@ -412,8 +604,56 @@
     }, totalMs);
   }
 
+  function getPosesForGroup(groupKey) {
+    return Object.entries(POSE_MODES)
+      .filter(([, meta]) => meta.group === groupKey)
+      .map(([id, meta]) => ({ id, ...meta }));
+  }
+
+  function renderPoseCards() {
+    if (!dom.poseCardsGrid) return;
+    const poses = getPosesForGroup(state.selectedGroup);
+    dom.poseCardsGrid.classList.toggle('pose-cards--two', poses.length === 2);
+    dom.poseCardsGrid.innerHTML = poses
+      .map(
+        (pose, idx) => `
+        <button class="pose-card" type="button" data-pose="${pose.id}" data-key="${idx + 1}" role="listitem">
+          <div class="pose-card__top">
+            <span class="hotkey-badge">${idx + 1}</span>
+            <span class="player-badge player-badge--${pose.badgeColor}">${pose.badge}</span>
+          </div>
+          <div class="pose-card__art" aria-hidden="true">${pose.art}</div>
+          <h3 class="pose-card__title">${pose.label}</h3>
+          <p class="pose-card__desc">${pose.desc}</p>
+        </button>`
+      )
+      .join('');
+  }
+
+  function selectGroup(groupKey) {
+    if (!GROUP_ORDER.includes(groupKey)) return;
+    state.selectedGroup = groupKey;
+    dom.groupTabs.forEach((tab) => {
+      const active = tab.dataset.group === groupKey;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    renderPoseCards();
+  }
+
+  function selectBackground(bgKey) {
+    if (!BACKGROUNDS[bgKey]) return;
+    state.selectedBackground = bgKey;
+    dom.bgChips.forEach((chip) => {
+      const active = chip.dataset.bg === bgKey;
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-checked', String(active));
+    });
+  }
+
   function goToScreen3() {
     clearAllFlowTimers();
+    renderPoseCards();
     showScreen('SCREEN_3');
   }
 
@@ -425,8 +665,9 @@
     state.selectedPose = poseMode;
 
     const meta = POSE_MODES[poseMode];
+    const bgLabel = BACKGROUNDS[state.selectedBackground] || 'Surprise Scene';
     dom.poseOverlay.src = meta.overlay;
-    dom.captureModeLabel.textContent = meta.label;
+    dom.captureModeLabel.textContent = `${meta.label} • ${bgLabel}`;
     dom.captureCoachText.textContent = meta.coach;
 
     showScreen('SCREEN_4');
@@ -512,6 +753,7 @@
         body: JSON.stringify({
           imageBase64,
           poseMode,
+          backgroundMode: state.selectedBackground,
         }),
         signal: controller.signal,
       });
@@ -728,14 +970,31 @@
       }
     });
 
-    // Screen 3: Choose Pose Mode cards
-    dom.poseCards.forEach((card) => {
-      card.addEventListener('click', () => {
+    // Screen 3: Group-size tabs
+    dom.groupTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
         if (state.currentScreen !== 'SCREEN_3') return;
-        const pose = card.dataset.pose;
-        goToScreen4(pose);
+        selectGroup(tab.dataset.group);
       });
     });
+
+    // Screen 3: Background scene chips
+    dom.bgChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        if (state.currentScreen !== 'SCREEN_3') return;
+        selectBackground(chip.dataset.bg);
+      });
+    });
+
+    // Screen 3: Dynamic Pose Mode cards (event delegation)
+    if (dom.poseCardsGrid) {
+      dom.poseCardsGrid.addEventListener('click', (e) => {
+        if (state.currentScreen !== 'SCREEN_3') return;
+        const card = e.target.closest('.pose-card');
+        if (!card) return;
+        goToScreen4(card.dataset.pose);
+      });
+    }
 
     dom.backToStartBtn.addEventListener('click', () => {
       goToScreen1();
@@ -756,7 +1015,7 @@
       goToScreen1();
     });
 
-    // Global Keyboard Shortcuts (Enter, 1, 2, 3, Escape)
+    // Global Keyboard Shortcuts (Enter, 1-3, Left/Right Arrows, Escape)
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
 
@@ -783,21 +1042,25 @@
           }
           break;
 
-        case 'SCREEN_3':
-          if (key === '1') {
+        case 'SCREEN_3': {
+          if (key === 'ArrowRight' || key === 'ArrowLeft') {
             e.preventDefault();
-            goToScreen4('trio-bandits');
-          } else if (key === '2') {
-            e.preventDefault();
-            goToScreen4('group-family');
-          } else if (key === '3') {
-            e.preventDefault();
-            goToScreen4('split-bandits');
-          } else if (key === '4') {
-            e.preventDefault();
-            goToScreen4('solo-scream');
+            const idx = GROUP_ORDER.indexOf(state.selectedGroup);
+            const nextIdx =
+              key === 'ArrowRight'
+                ? (idx + 1) % GROUP_ORDER.length
+                : (idx - 1 + GROUP_ORDER.length) % GROUP_ORDER.length;
+            selectGroup(GROUP_ORDER[nextIdx]);
+          } else if (key === '1' || key === '2' || key === '3') {
+            const poses = getPosesForGroup(state.selectedGroup);
+            const chosen = poses[Number(key) - 1];
+            if (chosen) {
+              e.preventDefault();
+              goToScreen4(chosen.id);
+            }
           }
           break;
+        }
 
         case 'SCREEN_6':
         case 'SCREEN_ERROR':
@@ -817,6 +1080,7 @@
      Bootstrap
      ======================================================================== */
   function init() {
+    renderPoseCards();
     bindEvents();
     startSnowAnimation();
     initWebcam();

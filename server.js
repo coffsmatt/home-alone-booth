@@ -12,11 +12,33 @@ const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
 const PUBLIC_DIR = path.resolve(__dirname, 'public');
 
 const ALLOWED_POSE_MODES = new Set([
-  'trio-bandits',
-  'group-family',
-  'split-bandits',
+  // 1 Person (Solo)
   'solo-scream',
+  'solo-trapmaster',
+  'solo-boss',
+  // 2 People (Duo)
+  'split-bandits',
+  'duo-sneak',
+  'duo-busted',
+  // 3 People (Trio)
+  'trio-bandits',
+  'trio-showdown',
+  'trio-flight',
+  // Group (4+)
+  'group-family',
+  'group-housewarming',
 ]);
+
+const BACKGROUND_KEYS = [
+  'snowy-house',
+  'nyc-plaza',
+  'booby-living-room',
+  'airport-dash',
+  'toy-chest',
+  'aussie-housewarming',
+];
+
+const ALLOWED_BACKGROUNDS = new Set(['random', ...BACKGROUND_KEYS]);
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
@@ -125,49 +147,129 @@ function parseImageBase64(input) {
   return { mimeType, rawBase64 };
 }
 
-function buildPosterPrompt(poseMode) {
+const BACKGROUND_PROMPTS = {
+  'snowy-house':
+    'BACKGROUND LAYER (CLASSIC SNOWY SUBURBAN HOUSE): A classic snowy evening 1990s red-brick two-story suburban house adorned with glowing warm golden fairy lights, wreaths on the windows, snow-covered pine trees, a deep midnight winter blue sky, and softly falling snow.',
+  'nyc-plaza':
+    'BACKGROUND LAYER (NEW YORK CITY CHRISTMAS PLAZA): Iconic 1990s New York City Christmas night at Rockefeller Center and The Plaza — a towering glittering Christmas tree draped in warm golden lights, a glowing ice-skating rink, classic yellow 1990s taxi cabs on snowy Fifth Avenue, Art Deco skyscrapers, and gently falling snowflakes.',
+  'booby-living-room':
+    'BACKGROUND LAYER (BOOBY-TRAPPED HOLIDAY LIVING ROOM): A cozy yet chaotic 1990s Christmas living room rigged with hilarious slapstick booby traps — a glowing fireplace with stockings, a towering lit Christmas tree, swinging paint cans suspended on ropes, scattered shiny ornaments and toy cars on the hardwood floor, and snow visible through the frosted bay window.',
+  'airport-dash':
+    'BACKGROUND LAYER (HOLIDAY AIRPORT DASH): A bustling 1990s Christmas airport terminal — glowing retro flight departure boards flashing "FINAL CALL", twinkling holiday garlands draped over the gates, rolling tartan luggage carts, dramatic golden terminal lighting, and snow swirling outside the huge runway windows.',
+  'toy-chest':
+    'BACKGROUND LAYER (MAGICAL CHRISTMAS TOY STORE): A grand, enchanting 1990s Christmas toy emporium ("Duncan\'s Toy Chest" style) — towering warm wooden shelves packed with classic vintage toys, giant painted nutcrackers, glowing model train tracks overhead, a sparkling central Christmas tree, and golden festive fairy lights.',
+  'aussie-housewarming':
+    'BACKGROUND LAYER (AUSSIE TWILIGHT HOUSEWARMING PARTY): A vibrant, cinematic Australian summer twilight backyard housewarming celebration for Matt\'s 55th — a stunning modern home glowing with warm festoon fairy lights and festive holiday decorations under a deep starlit dusk sky, shimmering illuminated backyard pool, patio BBQ glow, palm silhouettes, and subtle golden party sparkles.',
+};
+
+function resolveBackground(backgroundMode) {
+  if (!backgroundMode || backgroundMode === 'random') {
+    return BACKGROUND_KEYS[Math.floor(Math.random() * BACKGROUND_KEYS.length)];
+  }
+  return ALLOWED_BACKGROUNDS.has(backgroundMode) ? backgroundMode : 'snowy-house';
+}
+
+function buildPosterPrompt(poseMode, backgroundKey) {
+  const bgPrompt = BACKGROUND_PROMPTS[backgroundKey] || BACKGROUND_PROMPTS['snowy-house'];
+  const isSummerBg = backgroundKey === 'aussie-housewarming';
+
   const sharedStyle = [
-    'Generate a photorealistic 1990s theatrical Christmas comedy movie poster in vertical 2:3 portrait format, shot on 35mm cinema film with rich warm golden highlights, crisp winter moonlight rim-lighting, and vibrant holiday color grading.',
+    isSummerBg
+      ? 'Generate a photorealistic 1990s theatrical holiday comedy movie poster in vertical 2:3 portrait format, shot on 35mm cinema film with rich warm golden twilight highlights, cinematic rim-lighting, and vibrant festive color grading.'
+      : 'Generate a photorealistic 1990s theatrical Christmas comedy movie poster in vertical 2:3 portrait format, shot on 35mm cinema film with rich warm golden highlights, crisp winter moonlight rim-lighting, and vibrant holiday color grading.',
     'CRITICAL FACE PRESERVATION: Faithfully preserve the exact facial features, likenesses, skin tones, glasses, hairstyles, ages, and comedic expressions of every real person from the attached webcam photo so every guest is immediately recognizable.',
-    'BACKGROUND LAYER: A classic snowy evening suburban red-brick two-story house adorned with glowing warm golden fairy lights, wreaths on the windows, snow-covered pine trees, a deep midnight winter blue sky, and softly falling snow.',
+    bgPrompt,
     'POSTER TYPOGRAPHY & GRAPHICS:',
-    '- Across the upper portion, display the bold theatrical movie title "WE\'RE NOT HOME ALONE" in iconic classic chunky gold-and-yellow serif movie poster lettering (#F7C948 to #D98A16 gradient) with subtle snow caps and crisp dark drop shadow.',
+    '- Across the upper portion, display the bold theatrical movie title "WE\'RE NOT HOME ALONE" in iconic classic chunky gold-and-yellow serif movie poster lettering (#F7C948 to #D98A16 gradient) with crisp dark drop shadow.',
     '- Directly beneath or arched above the title, add a festive crimson red (#B91C1C) and evergreen (#14532D) holiday ribbon banner reading "MATT\'S 55TH BIRTHDAY & HOUSEWARMING" in crisp warm ivory uppercase lettering.',
     '- At the very bottom edge, add authentic condensed silver-white movie poster billing-block credits featuring "STARRING MATT\'S FAMILY & FRIENDS" and "A 55TH BIRTHDAY & HOUSEWARMING PRODUCTION".',
     'Keep all faces unobstructed by text and ensure every word is spelled accurately with crisp, legible print typography.',
   ].join('\n');
 
   const modeInstructions = {
-    'trio-bandits': [
-      'FOREGROUND SCENE (WET BANDITS HOLDING THE KID — TRIO PARODY):',
-      '- Feature the three people from the attached photo prominently in the foreground in front of the glowing snowy brick house.',
-      '- Dress the two outer people as bumbling 1990s winter burglars ("Wet Bandits"): heavy dark wool winter overcoats, fingerless knit gloves, scarves, and dark knit beanies (one slightly taller/goofier, one shorter/scheming), leaning in playfully with sneaky mischievous grins as they grip and hoist/hold the center person.',
-      '- Dress the center person in a bright festive red-and-green knit holiday sweater, preserving their wide-eyed shocked/screaming hands-on-cheeks comedic expression.',
-      '- Add playful snowy footprints and warm porch lantern glow illuminating their faces.',
+    // ── 1 PERSON (SOLO) ───────────────────────────────────────────────────────
+    'solo-scream': [
+      'FOREGROUND SCENE (ICONIC SOLO HOME ALONE SCREAM — 1-PERSON HERO POSTER):',
+      '- Feature the SINGLE person from the attached photo prominently centered in a classic theatrical waist-up / close-up movie poster hero portrait.',
+      '- Preserve their exact facial likeness, skin tone, glasses, hairstyle, and hilariously wide-eyed, open-mouthed shocked screaming expression with both hands pressed flat against their cheeks.',
+      '- Dress them in a chunky classic 1990s festive red-and-green knit holiday sweater with warm golden key light illuminating their face.',
+      '- In the background behind them, include tiny playful silhouettes of two bumbling cartoon-like burglars peeking in.',
     ].join('\n'),
 
-    'group-family': [
-      'FOREGROUND SCENE (CHAOTIC HOLIDAY FAMILY GROUP PORTRAIT):',
-      '- Feature EVERY person from the attached group photo clustered tightly together in a lively, chaotic 1990s holiday comedy ensemble portrait in front of the glowing snowy brick house.',
-      '- Dress everyone in cozy, colorful 1990s winter holiday knit sweaters, plaid scarves, wool coats, and festive winter hats.',
-      '- Highlight the front-center person crossing their arms with a hilarious smug scowl/smirk while the surrounding family and friends lean in closely pulling funny surprised, goofy, and joyful faces around them.',
-      '- Warm golden window light spills across the snow and faces, with festive garlands and falling snowflakes framing the portrait.',
+    'solo-trapmaster': [
+      'FOREGROUND SCENE (MASTER OF TRAPS — 1-PERSON SCHEMING HERO POSTER):',
+      '- Feature the SINGLE person from the attached photo centered as the clever, mischievous 1990s holiday prank mastermind.',
+      '- Preserve their exact face and cheeky confident smirk, wearing a cozy 1990s plaid flannel shirt under a festive puffer vest or holiday sweater.',
+      '- Surround them with hilarious slapstick booby-trap props: a rolled-up hand-drawn house "BATTLE PLAN" blueprint, a dangling swinging paint can, toy cars, and a couple of floating white pillow feathers.',
+      '- Dramatic warm cinematic backlighting makes them look like an unstoppable comedic action hero.',
     ].join('\n'),
 
+    'solo-boss': [
+      'FOREGROUND SCENE (BIRTHDAY VIP BOSS — 1-PERSON CELEBRATION POSTER):',
+      '- Feature the SINGLE person from the attached photo as the ultimate "got the whole house to myself!" 1990s movie star.',
+      '- Preserve their exact face and joyful, triumphant party expression, dressed in a sharp festive 1990s party blazer over a fun holiday shirt (or festive knit sweater) with cool sunglasses pushed up or tucked in.',
+      '- Surround them with celebratory party props: a classic 1990s cheese pizza box, towering ice cream sundae, golden birthday sparklers, and festive confetti catching the cinematic light.',
+    ].join('\n'),
+
+    // ── 2 PEOPLE (DUO) ────────────────────────────────────────────────────────
     'split-bandits': [
-      'FOREGROUND SCENE (WET BANDITS BEFORE & AFTER — DRAMATIC VERTICAL SPLIT POSTER):',
+      'FOREGROUND SCENE (WET BANDITS BEFORE & AFTER — 2-PERSON VERTICAL SPLIT POSTER):',
       '- Divide the middle and lower scene cleanly down the vertical center with a bold lightning/sparked cinematic split-screen line showing the EXACT SAME people from the attached photo twice—Before on the Left, After on the Right:',
-      '- LEFT HALF ("BEFORE"): The guests from the photo dressed as clean, dry, overly confident winter burglars in neat dark wool coats, gloves, and tidy knit beanies, smirking and sneaking past a warmly lit snow-dusted window with a flashlight or crowbar.',
-      '- RIGHT HALF ("AFTER"): The exact same guests with the same recognizable faces, now hilariously disheveled from slapstick booby traps—covered in black soot smudges, singed wild hair, a charred smoking beanie, torn dusty winter coats, white pillow feathers bursting through the air, and wide-eyed comically stunned expressions.',
+      '- LEFT HALF ("BEFORE"): The two guests from the photo dressed as clean, dry, overly confident burglars in neat dark wool coats, gloves, and tidy knit beanies, smirking and sneaking with a flashlight or crowbar.',
+      '- RIGHT HALF ("AFTER"): The exact same two guests with the same recognizable faces, now hilariously disheveled from slapstick booby traps—covered in black soot smudges, singed wild hair, a charred smoking beanie, torn dusty coats, white pillow feathers bursting through the air, and wide-eyed comically stunned expressions.',
       '- Keep the unified "WE\'RE NOT HOME ALONE" title banner spanning cleanly across the top of both halves and the billing block across the bottom.',
     ].join('\n'),
 
-    'solo-scream': [
-      'FOREGROUND SCENE (ICONIC SOLO HOME ALONE SCREAM — INDIVIDUAL HERO POSTER):',
-      '- Feature the SINGLE person from the attached photo prominently centered in a classic theatrical waist-up / close-up movie poster hero portrait in front of the glowing snowy suburban brick house.',
-      '- Preserve their exact facial likeness, skin tone, glasses, hairstyle, and hilariously wide-eyed, open-mouthed shocked screaming expression with both hands pressed flat against their cheeks.',
-      '- Dress them in a chunky classic 1990s festive red-and-green knit holiday sweater with winter snowflakes and warm porch lantern glow illuminating their face.',
-      '- In the glowing snowy house windows behind them, add tiny playful silhouettes of two bumbling winter burglars peeking in while snow falls across the scene.',
+    'duo-sneak': [
+      'FOREGROUND SCENE (PARTNERS IN CRIME — 2-PERSON WET BANDITS DUO POSTER):',
+      '- Feature the TWO people from the attached photo prominently as the iconic bumbling 1990s burglar duo.',
+      '- Dress them in classic dark wool overcoats, patterned scarves, fingerless knit gloves, and knit beanies (one slightly taller/goofier holding a vintage flashlight, one scheming with a shiny crowbar), leaning in shoulder-to-shoulder with sneaky mischievous grins.',
+      '- Warm dramatic light spills across their faces from the side as they peek around a festive holiday corner.',
+    ].join('\n'),
+
+    'duo-busted': [
+      'FOREGROUND SCENE (CAUGHT IN THE TRAP! — 2-PERSON SLAPSTICK DISASTER POSTER):',
+      '- Feature the TWO people from the attached photo caught hilariously mid-disaster after triggering a ridiculous booby trap!',
+      '- Preserve both of their exact recognizable faces and wide-eyed comically stunned expressions.',
+      '- Dress them in disheveled winter coats/holiday outfits dusted with colorful paint splatters, soot smudges, tangled Christmas fairy lights, and a burst of white pillow feathers floating dramatically through the air around them.',
+    ].join('\n'),
+
+    // ── 3 PEOPLE (TRIO) ───────────────────────────────────────────────────────
+    'trio-bandits': [
+      'FOREGROUND SCENE (WET BANDITS HOLDING THE KID — 3-PERSON TRIO PARODY):',
+      '- Feature the THREE people from the attached photo prominently in the foreground.',
+      '- Dress the two outer people as bumbling 1990s burglars ("Wet Bandits"): heavy dark wool overcoats, fingerless knit gloves, scarves, and dark knit beanies (one slightly taller/goofier, one shorter/scheming), leaning in playfully with sneaky mischievous grins as they grip and hoist/hold the center person.',
+      '- Dress the center person in a bright festive red-and-green knit holiday sweater, preserving their wide-eyed shocked/screaming hands-on-cheeks comedic expression.',
+      '- Warm golden cinema light illuminates all three faces cleanly.',
+    ].join('\n'),
+
+    'trio-showdown': [
+      'FOREGROUND SCENE (KID VS. THE BANDITS — 3-PERSON ACTION COMEDY POSTER):',
+      '- Feature the THREE people from the attached photo in a hilarious hero-vs-villains showdown.',
+      '- The CENTER person stands boldly in front with arms crossed and a triumphant, cheeky smirk, dressed in a festive holiday sweater as the unstoppable prank hero.',
+      '- The TWO outer people stand slightly behind them dressed as soot-smudged, feather-dusted bumbling burglars in dark coats and beanies, recoiling in comical shock as a swinging paint can and festive ornaments fly past!',
+    ].join('\n'),
+
+    'trio-flight': [
+      'FOREGROUND SCENE (MISSED THE FLIGHT! — 3-PERSON HOLIDAY PANIC POSTER):',
+      '- Feature the THREE people from the attached photo in a hilarious frantic 1990s holiday sprint!',
+      '- Preserve all three faces with wide-eyed panicked, gasping, or laughing expressions—dressed in cozy 1990s travel coats, scarves, and holiday sweaters.',
+      '- Surround them with comedic travel chaos: flying paper boarding passes, a tilted tartan suitcase popping open with a holiday sweater peeking out, and one person pointing frantically at a wristwatch.',
+    ].join('\n'),
+
+    // ── GROUP (4+) ────────────────────────────────────────────────────────────
+    'group-family': [
+      'FOREGROUND SCENE (CHAOTIC HOLIDAY FAMILY GROUP PORTRAIT):',
+      '- Feature EVERY person from the attached group photo clustered tightly together in a lively, chaotic 1990s holiday comedy ensemble portrait.',
+      '- Dress everyone in cozy, colorful 1990s holiday knit sweaters, plaid scarves, coats, and festive hats.',
+      '- Highlight the front-center person crossing their arms with a hilarious smug scowl/smirk while the surrounding family and friends lean in closely pulling funny surprised, goofy, and joyful faces around them.',
+    ].join('\n'),
+
+    'group-housewarming': [
+      'FOREGROUND SCENE (FULL HOUSE PARTY FINALE — BIG GROUP CELEBRATION POSTER):',
+      '- Feature EVERY person from the attached group photo together in an epic, joyful 1990s comedy blockbuster ensemble poster celebrating Matt\'s 55th Birthday & Housewarming!',
+      '- Dress everyone in festive party attire, colorful holiday sweaters, and fun celebration accessories, cheering with big beaming smiles, raised party cups, and golden sparklers.',
+      '- Frame the whole crew with warm cinematic lighting, festive garlands, and floating golden confetti.',
     ].join('\n'),
   };
 
@@ -196,11 +298,11 @@ function getDriveClient() {
   return driveClient;
 }
 
-async function generatePosterWithGemini({ apiKey, mimeType, rawBase64, poseMode }) {
+async function generatePosterWithGemini({ apiKey, mimeType, rawBase64, poseMode, backgroundKey }) {
   const ai = getAiClient(apiKey);
   const model = process.env.GEMINI_IMAGE_MODEL || 'gemini-nano-banana-3';
   const imageSize = process.env.GEMINI_IMAGE_SIZE || '1K';
-  const prompt = buildPosterPrompt(poseMode);
+  const prompt = buildPosterPrompt(poseMode, backgroundKey);
 
   const response = await ai.models.generateContent({
     model,
@@ -311,15 +413,23 @@ async function handleGeneratePoster(req, res) {
 
   try {
     const body = await readJsonBody(req);
-    const { imageBase64, poseMode } = body || {};
+    const { imageBase64, poseMode, backgroundMode } = body || {};
 
     if (!ALLOWED_POSE_MODES.has(poseMode)) {
       throw new HttpError(
         400,
-        'Invalid poseMode. Expected one of: trio-bandits, group-family, split-bandits, solo-scream.'
+        `Invalid poseMode. Expected one of: ${Array.from(ALLOWED_POSE_MODES).join(', ')}.`
       );
     }
 
+    if (backgroundMode !== undefined && !ALLOWED_BACKGROUNDS.has(backgroundMode)) {
+      throw new HttpError(
+        400,
+        `Invalid backgroundMode. Expected one of: ${Array.from(ALLOWED_BACKGROUNDS).join(', ')}.`
+      );
+    }
+
+    const backgroundKey = resolveBackground(backgroundMode);
     const { mimeType, rawBase64 } = parseImageBase64(imageBase64);
 
     const apiKey = (process.env.GEMINI_API_KEY || '').trim();
@@ -337,6 +447,7 @@ async function handleGeneratePoster(req, res) {
         severity: 'INFO',
         message: 'Generating poster',
         poseMode,
+        backgroundKey,
         inputMimeType: mimeType,
         inputBytesApprox: Math.round((rawBase64.length * 3) / 4),
       })
@@ -347,12 +458,13 @@ async function handleGeneratePoster(req, res) {
       mimeType,
       rawBase64,
       poseMode,
+      backgroundKey,
     });
 
     const { fileId, posterUrl, downloadUrl } = await uploadPosterToDrive({
       imageBuffer,
       mimeType: outMimeType,
-      poseMode,
+      poseMode: `${poseMode}-${backgroundKey}`,
       folderId: driveFolderId,
     });
 
@@ -361,6 +473,7 @@ async function handleGeneratePoster(req, res) {
       fileId,
       posterUrl,
       downloadUrl,
+      backgroundKey,
       imageBase64: `data:${outMimeType};base64,${outBase64}`,
     });
   } catch (err) {

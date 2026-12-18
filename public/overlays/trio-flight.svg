@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Missed the Flight trio pose guide">
+  <defs>
+    <filter id="glowFlight" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <g stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round">
+    <path d="M160 72 V34 H198" /><path d="M1120 72 V34 H1082" />
+    <path d="M160 648 V686 H198" /><path d="M1120 648 V686 H1082" />
+  </g>
+  <g filter="url(#glowFlight)">
+    <rect x="348" y="64" width="584" height="44" rx="22" fill="#0C4A6E" fill-opacity="0.88" stroke="#7DD3FC" stroke-width="2.2" />
+    <text x="640" y="92" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">MISSED THE FLIGHT! — ALL THREE SPRINT &amp; PANIC!</text>
+    <!-- Left Runner -->
+    <ellipse cx="364" cy="296" rx="80" ry="98" fill="#38BDF8" fill-opacity="0.09" stroke="#7DD3FC" stroke-width="4.5" stroke-dasharray="12 8" />
+    <path d="M214 720 C224 550 270 454 364 454 C440 454 476 508 492 590" stroke="#7DD3FC" stroke-width="4.5" stroke-dasharray="12 8" />
+    <!-- Center Runner -->
+    <ellipse cx="640" cy="274" rx="84" ry="102" fill="#FDE047" fill-opacity="0.1" stroke="#FEF08A" stroke-width="4.5" stroke-dasharray="12 8" />
+    <path d="M490 720 C500 546 544 436 640 436 C736 436 780 546 790 720" stroke="#FEF08A" stroke-width="4.5" stroke-dasharray="12 8" />
+    <!-- Right Runner -->
+    <ellipse cx="916" cy="296" rx="80" ry="98" fill="#38BDF8" fill-opacity="0.09" stroke="#7DD3FC" stroke-width="4.5" stroke-dasharray="12 8" />
+    <path d="M1066 720 C1056 550 1010 454 916 454 C840 454 804 508 788 590" stroke="#7DD3FC" stroke-width="4.5" stroke-dasharray="12 8" />
+    <rect x="436" y="612" width="408" height="40" rx="20" fill="#0F172A" fill-opacity="0.82" stroke="#7DD3FC" stroke-width="2" />
+    <text x="640" y="638" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">LEAN FORWARD, POINT AT WRIST &amp; GASP!</text>
+  </g>
+</svg>

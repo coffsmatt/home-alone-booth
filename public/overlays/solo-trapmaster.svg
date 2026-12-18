@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Master of Traps solo pose guide">
+  <defs>
+    <filter id="glowTrap" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <linearGradient id="trapStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.8" />
+    </linearGradient>
+  </defs>
+  <g stroke="#F59E0B" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round">
+    <path d="M350 72 V34 H388" /><path d="M930 72 V34 H892" />
+    <path d="M350 648 V686 H388" /><path d="M930 648 V686 H892" />
+  </g>
+  <g filter="url(#glowTrap)">
+    <rect x="380" y="64" width="520" height="44" rx="22" fill="#78350F" fill-opacity="0.86" stroke="#FDE047" stroke-width="2.2" />
+    <text x="640" y="92" text-anchor="middle" fill="#FEF9C3" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">MASTER OF TRAPS — CHEEKY SMIRK &amp; SCHEME!</text>
+    <ellipse cx="640" cy="285" rx="108" ry="130" fill="#F59E0B" fill-opacity="0.09" stroke="url(#trapStroke)" stroke-width="5" stroke-dasharray="14 8" />
+    <path d="M598 338 Q640 364 686 332" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7" />
+    <path d="M412 720 C420 554 476 462 640 462 C804 462 860 554 868 720" fill="#F59E0B" fill-opacity="0.08" stroke="url(#trapStroke)" stroke-width="5" stroke-dasharray="14 8" />
+    <!-- Playful swinging paint can hint -->
+    <line x1="870" y1="120" x2="848" y2="236" stroke="#7DD3FC" stroke-width="3" stroke-dasharray="8 6" />
+    <rect x="818" y="236" width="60" height="72" rx="8" fill="#38BDF8" fill-opacity="0.16" stroke="#7DD3FC" stroke-width="3" />
+    <rect x="462" y="612" width="356" height="40" rx="20" fill="#0F172A" fill-opacity="0.82" stroke="#FDE047" stroke-width="2" />
+    <text x="640" y="638" text-anchor="middle" fill="#FEF08A" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">HANDS ON HIPS OR RUBBING HANDS!</text>
+  </g>
+</svg>

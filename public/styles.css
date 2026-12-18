@@ -491,24 +491,144 @@ kbd {
 }
 
 /* ==========================================================================
-   SCREEN 3: CHOOSE YOUR CHARACTER & POSE
+   SCREEN 3: CHOOSE GROUP SIZE, BACKGROUND & POSE
    ========================================================================== */
 .screen--choose {
   justify-content: space-between;
-  gap: clamp(14px, 2vh, 26px);
+  gap: clamp(10px, 1.4vh, 18px);
 }
 
 .choose-header {
   text-align: center;
 }
 
+/* Group Size Tabs */
+.group-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(9, 17, 34, 0.88);
+  border: 2px solid rgba(253, 224, 71, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.group-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+}
+
+.group-tab:hover {
+  color: var(--ivory);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.group-tab.is-active {
+  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+  color: #1c1003;
+  border-color: #fef08a;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42);
+}
+
+.group-tab__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.group-tab.is-active .group-tab__count {
+  background: rgba(28, 16, 3, 0.18);
+  color: #1c1003;
+}
+
+/* Background Scene Picker */
+.bg-picker {
+  width: min(1320px, 96vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: rgba(9, 17, 34, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+}
+
+.bg-picker__label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-right: 4px;
+}
+
+.bg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+
+.bg-chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: clamp(0.8rem, 0.98vw, 0.92rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.bg-chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(253, 224, 71, 0.6);
+}
+
+.bg-chip.is-active {
+  background: rgba(185, 28, 28, 0.88);
+  border-color: #fde047;
+  color: #fef9c3;
+  box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.22);
+}
+
+/* Pose Cards Grid */
 .pose-cards {
-  width: min(1440px, 96vw);
+  width: min(1320px, 96vw);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.5vw, 22px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
   flex: 1 1 auto;
-  max-height: 62vh;
+  max-height: 52vh;
+}
+
+.pose-cards.pose-cards--two {
+  width: min(900px, 92vw);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .pose-card {
@@ -598,8 +718,8 @@ kbd {
 .pose-card__art {
   width: 100%;
   flex: 1 1 auto;
-  min-height: 96px;
-  max-height: 170px;
+  min-height: 84px;
+  max-height: 145px;
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -607,17 +727,17 @@ kbd {
   align-items: center;
   justify-content: center;
   padding: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .pose-card__art svg {
   width: 100%;
   height: 100%;
-  max-height: 140px;
+  max-height: 125px;
 }
 
 .pose-card__title {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 1.38vw, 1.35rem);
   font-weight: 900;
@@ -634,7 +754,15 @@ kbd {
 
 .choose-footer {
   display: flex;
+  align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.choose-hint {
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .btn-ghost {

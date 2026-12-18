@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Kid vs The Bandits trio pose guide">
+  <defs>
+    <filter id="glowShow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <g stroke="#86EFAC" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round">
+    <path d="M160 72 V34 H198" /><path d="M1120 72 V34 H1082" />
+    <path d="M160 648 V686 H198" /><path d="M1120 648 V686 H1082" />
+  </g>
+  <g filter="url(#glowShow)">
+    <rect x="334" y="64" width="612" height="44" rx="22" fill="#14532D" fill-opacity="0.88" stroke="#86EFAC" stroke-width="2.2" />
+    <text x="640" y="92" text-anchor="middle" fill="#DCFCE7" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">KID VS. BANDITS — HERO IN FRONT, PANICKED BANDITS BEHIND!</text>
+    <!-- Left Panicked Bandit -->
+    <ellipse cx="340" cy="274" rx="76" ry="92" fill="#F59E0B" fill-opacity="0.08" stroke="#FDE047" stroke-width="4" stroke-dasharray="12 8" />
+    <path d="M196 720 C206 540 250 430 340 430 C412 430 448 486 462 560" stroke="#FDE047" stroke-width="4" stroke-dasharray="12 8" />
+    <!-- Right Panicked Bandit -->
+    <ellipse cx="940" cy="274" rx="76" ry="92" fill="#F59E0B" fill-opacity="0.08" stroke="#FDE047" stroke-width="4" stroke-dasharray="12 8" />
+    <path d="M1084 720 C1074 540 1030 430 940 430 C868 430 832 486 818 560" stroke="#FDE047" stroke-width="4" stroke-dasharray="12 8" />
+    <!-- Center Hero (Front) -->
+    <ellipse cx="640" cy="316" rx="94" ry="114" fill="#22C55E" fill-opacity="0.14" stroke="#86EFAC" stroke-width="5" />
+    <path d="M454 720 C464 560 518 478 640 478 C762 478 816 560 826 720" fill="#22C55E" fill-opacity="0.1" stroke="#86EFAC" stroke-width="5" />
+    <path d="M548 568 H732" stroke="#86EFAC" stroke-width="7" stroke-linecap="round" stroke-opacity="0.7" />
+    <rect x="424" y="612" width="432" height="40" rx="20" fill="#0F172A" fill-opacity="0.82" stroke="#86EFAC" stroke-width="2" />
+    <text x="640" y="638" text-anchor="middle" fill="#DCFCE7" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">CENTER: CROSS ARMS &amp; SMIRK • SIDES: ACT SCARED!</text>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Birthday VIP Boss solo pose guide">
+  <defs>
+    <filter id="glowBoss" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <linearGradient id="bossStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.98" />
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.82" />
+    </linearGradient>
+  </defs>
+  <g stroke="#FDE047" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round">
+    <path d="M350 72 V34 H388" /><path d="M930 72 V34 H892" />
+    <path d="M350 648 V686 H388" /><path d="M930 648 V686 H892" />
+  </g>
+  <g filter="url(#glowBoss)">
+    <rect x="374" y="64" width="532" height="44" rx="22" fill="#7F1D1D" fill-opacity="0.86" stroke="#FDE047" stroke-width="2.2" />
+    <text x="640" y="92" text-anchor="middle" fill="#FEF08A" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">BIRTHDAY VIP BOSS — STRIKE YOUR COOLEST POSE!</text>
+    <ellipse cx="640" cy="285" rx="108" ry="130" fill="#FDE047" fill-opacity="0.09" stroke="url(#bossStroke)" stroke-width="5" stroke-dasharray="14 8" />
+    <!-- Cool Sunglasses Outline -->
+    <rect x="572" y="250" width="56" height="28" rx="8" stroke="#FEF08A" stroke-opacity="0.65" stroke-width="3" />
+    <rect x="652" y="250" width="56" height="28" rx="8" stroke="#FEF08A" stroke-opacity="0.65" stroke-width="3" />
+    <line x1="628" y1="262" x2="652" y2="262" stroke="#FEF08A" stroke-opacity="0.65" stroke-width="3" />
+    <path d="M402 720 C412 548 472 458 640 458 C808 458 868 548 878 720" fill="#EF4444" fill-opacity="0.08" stroke="url(#bossStroke)" stroke-width="5" stroke-dasharray="14 8" />
+    <rect x="448" y="612" width="384" height="40" rx="20" fill="#0F172A" fill-opacity="0.82" stroke="#FDE047" stroke-width="2" />
+    <text x="640" y="638" text-anchor="middle" fill="#FEF08A" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">BIG SMILE, FINGER GUNS OR ARMS WIDE!</text>
+  </g>
+</svg>
