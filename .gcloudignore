@@ -1,0 +1,13 @@
+.git/
+.gitignore
+.env
+.env.*
+functions/.env
+functions/.env.*
+functions/node_modules/
+.firebase/
+scripts/
+*.log
+node_modules/.cache/
+.cache/
+.DS_Store

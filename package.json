@@ -1,0 +1,19 @@
+{
+  "name": "home-alone-booth",
+  "version": "1.0.0",
+  "description": "We're Not Home Alone — Party Photo Booth Kiosk for Matt's 55th Birthday & Housewarming",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js",
+    "preview:mock": "node scripts/local-preview.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.52.0",
+    "googleapis": "^144.0.0"
+  }
+}
