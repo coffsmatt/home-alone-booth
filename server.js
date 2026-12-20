@@ -56,20 +56,130 @@ const BACKGROUND_KEYS = [
 
 const ALLOWED_BACKGROUNDS = new Set(['random', ...BACKGROUND_KEYS]);
 
-const COMEDY_TAGLINES = [
-  'MERRY CHRISTMAS, YA FILTHY ANIMAL!',
-  'KEEP THE CHANGE, YA FILTHY PARTY ANIMALS!',
-  'BUZZ, YOUR GIRLFRIEND… WOOF!',
-  'TWO SCOOPS? MAKE IT THREE. I’M NOT DRIVING.',
-  'FULLER! GO EASY ON THE PEPSI!',
-  'WOW! WHAT A HOLE!',
-  'SUCK BRICK, KID!',
-  'THIS IS MATT’S NEW HOUSE. HE HAS TO DEFEND IT.',
-  'WE’RE BIG IN SHEBOYGAN!',
-  '55 YEARS OLD. NEW HOUSE. STILL NO ADULT SUPERVISION.',
-  'THE $967 ROOM SERVICE BILL IS ON UNCLE FRANK.',
-  'I FORGOT MY READING GLASSES… AND MY FAMILY!',
-];
+const POSE_TAGLINES = {
+  // 1 Person (Solo)
+  'solo-scream': [
+    'I MADE MY FAMILY DISAPPEAR!',
+    'AHHHH! SOMEBODY FORGOT THE AFTERSHAVE!',
+    '55 YEARS OLD. NEW HOUSE. STILL HOME ALONE!',
+  ],
+  'solo-tarantula': [
+    'DON’T MOVE… BUZZ’S TARANTULA IS RIGHT THERE!',
+    'MARV! THERE’S A SPIDER ON YOUR FACE!',
+    'THE LOUDEST SCREAM OF THE HOLIDAY SEASON!',
+  ],
+  'solo-concierge': [
+    'A STOLEN CREDIT CARD? HOW DELIGHTFULLY NAUGHTY.',
+    'HAVE A LOVELY DAY… AT THE PLAZA HOTEL.',
+    'THAT SMILE MEANS TROUBLE AT CHECK-IN!',
+  ],
+  'solo-pepsi': [
+    'FULLER! GO EASY ON THE PEPSI!',
+    'WHO NEEDS SLEEP WHEN YOU’VE GOT PEPSI?',
+    'THE MOST MISCHIEVOUS SMIRK AT THE PARTY!',
+  ],
+  'solo-trapmaster': [
+    'THIS IS MATT’S NEW HOUSE. HE HAS TO DEFEND IT.',
+    'FORGET THE HOUSEWARMING GIFT — BRING A HELMET!',
+    'BATTLE PLAN READY. WET BANDITS BEWARE!',
+  ],
+  'solo-boss': [
+    'TWO SCOOPS? MAKE IT THREE. I’M NOT DRIVING.',
+    '55 YEARS OLD. NEW HOUSE. STILL NO ADULT SUPERVISION.',
+    'A LOVELY CHEESE PIZZA, JUST FOR ME!',
+  ],
+
+  // 2 People (Duo)
+  'split-bandits': [
+    'WE’RE THE WET BANDITS… UNTIL THE BOOBY TRAPS HIT!',
+    'BEFORE THE HOUSEWARMING… AND FIVE MINUTES AFTER!',
+    'THEY CAME FOR THE SILVER. THEY LEFT IN FEATHERS.',
+  ],
+  'duo-bricks': [
+    'SUCK BRICK, KID!',
+    'FOUR BRICKS LATER… STILL STANDING!',
+    'WATCH OUT BELOW — IT’S RAINING BRICKS!',
+  ],
+  'duo-skeleton': [
+    'SHOCKINGLY BAD BURGLARS!',
+    'DON’T TOUCH THAT SINK — HIGH VOLTAGE HOLIDAY!',
+    'THE MOST ELECTRIFYING DUO IN NEW YORK!',
+  ],
+  'duo-doorknob': [
+    'HEATED DOORKNOB. TOASTED BEANIE. CLASSIC TRAP!',
+    'WHY IS THE DOORKNOB GLOWING RED?!',
+    'TOO HOT TO HANDLE — LITERALLY!',
+  ],
+  'duo-busted': [
+    'WOW! WHAT A HOLE!',
+    'TANGLED IN LIGHTS. COVERED IN FEATHERS.',
+    'THIS HOUSEWARMING JUST GOT MESSY!',
+  ],
+  'duo-sneak': [
+    'WE’RE THE WET BANDITS — IT’S OUR CALLING CARD!',
+    'SILVER TUNA TONIGHT… WHAT COULD GO WRONG?',
+    'TWO BURGLARS. ZERO BRAINS.',
+  ],
+
+  // 3 People (Trio)
+  'trio-bandits': [
+    'WE’RE NOT HOME ALONE… AND WE’VE GOT THE KID!',
+    'HANDS OFF THE BIRTHDAY BOY, YA WET BANDITS!',
+    'TWO SNEAKY BANDITS. ONE VERY LOUD SCREAM.',
+  ],
+  'trio-roomservice': [
+    '$967 ON ROOM SERVICE?! PUT IT ON UNCLE FRANK’S TAB!',
+    'TWO SCOOPS? MAKE IT THREE — WE’RE NOT DRIVING!',
+    'ROOM SERVICE JUST BROKE THE CREDIT CARD!',
+  ],
+  'trio-polka': [
+    'WE’RE THE POLKA KINGS OF THE MIDWEST — BIG IN SHEBOYGAN!',
+    'POLKA, POLKA, POLKA — ALL THE WAY TO MATT’S 55TH!',
+    'NEED A RIDE HOME FOR CHRISTMAS? HOP IN THE VAN!',
+  ],
+  'trio-showdown': [
+    'THIS IS MY HOUSE. I HAVE TO DEFEND IT.',
+    'ONE PRANK MASTER. TWO VERY SORRY BANDITS.',
+    'THEY PICKED THE WRONG HOUSEWARMING TO CRASH!',
+  ],
+  'trio-sled': [
+    'CLEAR THE STAIRS — SLEDDING STRAIGHT TO THE PARTY!',
+    'NO BRAKES! NO HELMETS! PURE 90S CHAOS!',
+    'FASTEST ENTRANCE TO MATT’S HOUSEWARMING!',
+  ],
+  'trio-flight': [
+    'KEVIN!! …WAIT, DID WE FORGET SOMEBODY?!',
+    'THE FAMILY IS LATE… AGAIN!',
+    'I FORGOT MY READING GLASSES… RUN FOR THE GATE!',
+  ],
+
+  // Group (4+)
+  'group-plaza': [
+    'KEEP THE CHANGE, YA FILTHY ANIMAL!',
+    'I’M GONNA GIVE YOU TO THE COUNT OF TEN…',
+    'EVERYBODY DOWN — THE GANGSTER MOVIE IS ON!',
+  ],
+  'group-mannequin': [
+    'ROCKIN’ AROUND THE CHRISTMAS TREE… WITH MICHAEL JORDAN!',
+    'THE GREATEST FAKE CHRISTMAS PARTY EVER THROWN!',
+    'NOBODY’S HOME? TELL THAT TO THE DANCE FLOOR!',
+  ],
+  'group-filthy': [
+    'MERRY CHRISTMAS, YA FILTHY ANIMAL!',
+    'KEEP THE CHANGE, YA FILTHY PARTY ANIMALS!',
+    'AND A HAPPY NEW HOUSE, YA FILTHY ANIMALS!',
+  ],
+  'group-family': [
+    'BUZZ, YOUR GIRLFRIEND… WOOF!',
+    'LOOK WHAT YOU DID, YOU LITTLE JERK!',
+    'THE WHOLE FAMILY IS HERE — WHETHER MATT LIKES IT OR NOT!',
+  ],
+  'group-housewarming': [
+    'ONE NEW HOUSE. FIFTY-FIVE YEARS. ZERO QUIET NEIGHBORS!',
+    'MERRY CHRISTMAS & HAPPY 55TH — NOBODY IS HOME ALONE TONIGHT!',
+    'THE BIGGEST HOUSEWARMING BLOCKBUSTER OF THE YEAR!',
+  ],
+};
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
@@ -208,14 +318,15 @@ function resolveBackground(backgroundMode) {
   return ALLOWED_BACKGROUNDS.has(backgroundMode) ? backgroundMode : 'snowy-house';
 }
 
-function pickTagline() {
-  return COMEDY_TAGLINES[Math.floor(Math.random() * COMEDY_TAGLINES.length)];
+function pickTagline(poseMode) {
+  const pool = POSE_TAGLINES[poseMode] || POSE_TAGLINES['group-housewarming'];
+  return pool[Math.floor(Math.random() * pool.length)];
 }
 
 function buildPosterPrompt(poseMode, backgroundKey) {
   const bgPrompt = BACKGROUND_PROMPTS[backgroundKey] || BACKGROUND_PROMPTS['snowy-house'];
   const isSummerBg = backgroundKey === 'aussie-housewarming';
-  const tagline = pickTagline();
+  const tagline = pickTagline(poseMode);
 
   const sharedStyle = [
     isSummerBg
