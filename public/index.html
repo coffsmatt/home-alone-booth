@@ -6,8 +6,8 @@
   <title>We're Not Home Alone — Matt's 55th Birthday &amp; Housewarming Photo Booth</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307101f'/%3E%3Cpolygon points='32,8 39,24 56,26 43,38 47,55 32,46 17,55 21,38 8,26 25,24' fill='%23fde047' stroke='%23b91c1c' stroke-width='2.5'/%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="fonts/fonts.css?v=20261218d" />
-  <link rel="stylesheet" href="styles.css?v=20261218d" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261220a" />
+  <link rel="stylesheet" href="styles.css?v=20261220a" />
 </head>
 <body>
   <div id="kiosk" class="kiosk" data-screen="SCREEN_1">
@@ -135,6 +135,8 @@
           <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="airport-dash">✈️ Airport Dash</button>
           <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="toy-chest">🎁 Toy Store</button>
           <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="aussie-housewarming">🌴 Aussie BBQ</button>
+          <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="vhs-store">📼 90s Video Store</button>
+          <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="ohkay-driveway">🚐 Oh-Kay Van</button>
         </div>
       </div>
 
@@ -145,7 +147,10 @@
         <button id="backToStartBtn" class="btn-ghost" type="button">
           &larr; Back (<kbd>ESC</kbd>)
         </button>
-        <span class="choose-hint">Tap a pose or press <kbd>1</kbd>–<kbd>3</kbd> &bull; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> switches group size</span>
+        <button id="luckyBtn" class="btn-lucky" type="button">
+          🎲 Feeling Lucky! (Random Pose &amp; Scene)
+        </button>
+        <span class="choose-hint">Tap a pose or press <kbd>1</kbd>–<kbd>4</kbd> &bull; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> switches group size</span>
       </div>
     </section>
 
@@ -213,9 +218,14 @@
             </p>
           </div>
 
-          <button id="doneBtn" class="btn-primary-large" type="button">
-            Take Another Photo / Done <kbd>ENTER</kbd>
-          </button>
+          <div class="result-actions">
+            <button id="retakeSameBtn" class="btn-retake" type="button">
+              🔄 Retake Same Pose (<kbd>R</kbd>)
+            </button>
+            <button id="doneBtn" class="btn-primary-large" type="button">
+              Done / New Shot <kbd>ENTER</kbd>
+            </button>
+          </div>
 
           <div class="reset-meter">
             <div class="reset-meter__row">
@@ -254,6 +264,6 @@
 
   <!-- Local self-contained QR library (zero external CDN risk at the party) -->
   <script src="vendor/qrcode.min.js"></script>
-  <script src="app.js?v=20261218d"></script>
+  <script src="app.js?v=20261220a"></script>
 </body>
 </html>

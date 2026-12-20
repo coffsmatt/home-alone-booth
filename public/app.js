@@ -25,6 +25,8 @@
     'airport-dash': 'Airport Dash',
     'toy-chest': 'Toy Store',
     'aussie-housewarming': 'Aussie BBQ',
+    'vhs-store': '90s Video Store',
+    'ohkay-driveway': 'Oh-Kay Van',
   };
 
   const POSE_MODES = {
@@ -77,6 +79,21 @@
         <path d="M70 132 C74 102 90 92 120 92 C150 92 166 102 170 132" fill="#EF4444" fill-opacity="0.16" stroke="#FCA5A5" stroke-width="3"/>
         <path d="M46 40 L52 52 L64 52 L54 60 L58 72 L46 64 L34 72 L38 60 L28 52 L40 52 Z" fill="#FDE047" fill-opacity="0.5"/>
         <path d="M194 34 L198 44 L208 44 L200 50 L203 60 L194 54 L185 60 L188 50 L180 44 L190 44 Z" fill="#FDE047" fill-opacity="0.5"/>
+      </svg>`,
+    },
+    'solo-tarantula': {
+      group: '1',
+      badge: '1 Person',
+      badgeColor: 'green',
+      label: "Buzz's Tarantula!",
+      desc: 'Frozen silent-scream close-up with a giant fuzzy tarantula perched right on your cheek!',
+      overlay: 'overlays/solo-tarantula.svg',
+      coach: 'Freeze in silent terror — eyes wide, mouth open, do NOT move!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <ellipse cx="116" cy="58" rx="25" ry="30" fill="#EF4444" fill-opacity="0.18" stroke="#FCA5A5" stroke-width="3"/>
+        <circle cx="136" cy="60" r="8" fill="#FDE047" fill-opacity="0.45" stroke="#FEF08A" stroke-width="2"/>
+        <path d="M128 56 L118 48 M128 60 L116 60 M128 64 L118 72 M144 56 L154 48 M144 60 L156 60 M144 64 L154 72" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/>
+        <path d="M68 132 C72 102 88 92 116 92 C144 92 160 102 164 132" stroke="#FCA5A5" stroke-width="3"/>
       </svg>`,
     },
 
@@ -134,6 +151,22 @@
         <path d="M120 14 L120 32 M100 22 L110 36 M140 22 L130 36" stroke="#FEF08A" stroke-width="3" stroke-linecap="round"/>
       </svg>`,
     },
+    'duo-doorknob': {
+      group: '2',
+      badge: '2 People',
+      badgeColor: 'green',
+      label: 'Hot Doorknob & Blowtorch',
+      desc: 'Classic slapstick trap duo — one recoils from the red-hot M doorknob while the other’s beanie smokes!',
+      overlay: 'overlays/duo-doorknob.svg',
+      coach: 'Left: shake your burnt hand! Right: wide-eyed shock with smoking beanie!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="82" cy="64" r="20" fill="#FB923C" fill-opacity="0.22" stroke="#FDBA74" stroke-width="2.6"/>
+        <circle cx="158" cy="64" r="20" fill="#EF4444" fill-opacity="0.22" stroke="#FCA5A5" stroke-width="2.6"/>
+        <path d="M144 36 Q152 22 158 32 Q166 20 172 36" stroke="#FEF08A" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="54" cy="96" r="10" fill="#EF4444" fill-opacity="0.45" stroke="#FDE047" stroke-width="2.2"/>
+        <text x="54" y="100" text-anchor="middle" fill="#FEF08A" font-size="10" font-weight="900">M</text>
+      </svg>`,
+    },
 
     // ── 3 People (Trio) ──
     'trio-bandits': {
@@ -187,6 +220,21 @@
         <path d="M22 30 H52 M186 26 H218" stroke="#FEF08A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5"/>
       </svg>`,
     },
+    'trio-sled': {
+      group: '3',
+      badge: '3 People',
+      badgeColor: 'gold',
+      label: 'Sledding Down the Stairs!',
+      desc: 'All three crammed on a wooden toboggan zooming straight out the front door with snow flying!',
+      overlay: 'overlays/trio-sled.svg',
+      coach: 'Crowd in tight, throw your hands up & scream like you’re on a rollercoaster!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="76" cy="60" r="16" fill="#38BDF8" fill-opacity="0.2" stroke="#7DD3FC" stroke-width="2.4"/>
+        <circle cx="120" cy="50" r="18" fill="#FDE047" fill-opacity="0.22" stroke="#FEF08A" stroke-width="2.6"/>
+        <circle cx="164" cy="60" r="16" fill="#38BDF8" fill-opacity="0.2" stroke="#7DD3FC" stroke-width="2.4"/>
+        <path d="M40 110 Q120 128 200 110" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+    },
 
     // ── Group (4+) ──
     'group-family': {
@@ -222,6 +270,22 @@
         <circle cx="188" cy="64" r="14" stroke="#7DD3FC" stroke-width="2.4" fill="#38BDF8" fill-opacity="0.2"/>
         <path d="M30 132 C34 100 50 90 120 90 C190 90 206 100 210 132" fill="#FDE047" fill-opacity="0.1" stroke="#FDE047" stroke-width="2.5"/>
         <path d="M120 14 L123 24 L133 24 L125 30 L128 40 L120 34 L112 40 L115 30 L107 24 L117 24 Z" fill="#FDE047" fill-opacity="0.7"/>
+      </svg>`,
+    },
+    'group-filthy': {
+      group: 'group',
+      badge: '4+ Group',
+      badgeColor: 'red',
+      label: 'Keep the Change, Ya Filthy Animals',
+      desc: '1990s noir gangster-comedy cast — fedoras, holiday sweaters, Little Nero’s pizza & tough-guy smirks!',
+      overlay: 'overlays/group-filthy.svg',
+      coach: 'Give us your best 1990s gangster smirks, raised eyebrows & finger guns!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <path d="M52 46 H108 M62 46 L68 30 H92 L98 46" stroke="#FDE047" stroke-width="2.5"/>
+        <path d="M132 46 H188 M142 46 L148 30 H172 L178 46" stroke="#FDE047" stroke-width="2.5"/>
+        <circle cx="80" cy="66" r="16" fill="#EF4444" fill-opacity="0.18" stroke="#FCA5A5" stroke-width="2.4"/>
+        <circle cx="160" cy="66" r="16" fill="#EF4444" fill-opacity="0.18" stroke="#FCA5A5" stroke-width="2.4"/>
+        <circle cx="120" cy="76" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FEF08A" stroke-width="2.6"/>
       </svg>`,
     },
   };
@@ -268,6 +332,7 @@
     bgChips: Array.from(document.querySelectorAll('.bg-chip')),
     poseCardsGrid: document.getElementById('poseCardsGrid'),
     backToStartBtn: document.getElementById('backToStartBtn'),
+    luckyBtn: document.getElementById('luckyBtn'),
 
     poseOverlay: document.getElementById('poseOverlay'),
     captureModeLabel: document.getElementById('captureModeLabel'),
@@ -281,6 +346,7 @@
 
     finalPosterImg: document.getElementById('finalPosterImg'),
     qrcode: document.getElementById('qrcode'),
+    retakeSameBtn: document.getElementById('retakeSameBtn'),
     doneBtn: document.getElementById('doneBtn'),
     resetSeconds: document.getElementById('resetSeconds'),
     resetProgress: document.getElementById('resetProgress'),
@@ -614,6 +680,7 @@
     if (!dom.poseCardsGrid) return;
     const poses = getPosesForGroup(state.selectedGroup);
     dom.poseCardsGrid.classList.toggle('pose-cards--two', poses.length === 2);
+    dom.poseCardsGrid.classList.toggle('pose-cards--three', poses.length === 3);
     dom.poseCardsGrid.innerHTML = poses
       .map(
         (pose, idx) => `
@@ -815,7 +882,9 @@
     clearAllFlowTimers();
 
     const posterSrc = result.imageBase64 || result.posterUrl || '';
-    const qrTarget = result.downloadUrl || result.posterUrl || '';
+    const qrTarget = result.sharePath
+      ? new URL(result.sharePath, window.location.origin).href
+      : result.downloadUrl || result.posterUrl || '';
 
     dom.finalPosterImg.src = posterSrc;
     renderQrCode(qrTarget);
@@ -1000,12 +1069,29 @@
       goToScreen1();
     });
 
+    if (dom.luckyBtn) {
+      dom.luckyBtn.addEventListener('click', () => {
+        if (state.currentScreen !== 'SCREEN_3') return;
+        const poses = getPosesForGroup(state.selectedGroup);
+        if (!poses.length) return;
+        const randomPose = poses[Math.floor(Math.random() * poses.length)];
+        selectBackground('random');
+        goToScreen4(randomPose.id);
+      });
+    }
+
     // Screen 4: Cancel capture
     dom.cancelCaptureBtn.addEventListener('click', () => {
       goToScreen3();
     });
 
-    // Screen 6: Done / Take Another Photo
+    // Screen 6: Retake Same Pose or Done
+    if (dom.retakeSameBtn) {
+      dom.retakeSameBtn.addEventListener('click', () => {
+        goToScreen4(state.selectedPose);
+      });
+    }
+
     dom.doneBtn.addEventListener('click', () => {
       goToScreen1();
     });
@@ -1015,7 +1101,7 @@
       goToScreen1();
     });
 
-    // Global Keyboard Shortcuts (Enter, 1-3, Left/Right Arrows, Escape)
+    // Global Keyboard Shortcuts (Enter, 1-4, Left/Right Arrows, R, Escape)
     window.addEventListener('keydown', (e) => {
       if (e.repeat) return;
 
@@ -1051,7 +1137,7 @@
                 ? (idx + 1) % GROUP_ORDER.length
                 : (idx - 1 + GROUP_ORDER.length) % GROUP_ORDER.length;
             selectGroup(GROUP_ORDER[nextIdx]);
-          } else if (key === '1' || key === '2' || key === '3') {
+          } else if (key === '1' || key === '2' || key === '3' || key === '4') {
             const poses = getPosesForGroup(state.selectedGroup);
             const chosen = poses[Number(key) - 1];
             if (chosen) {
@@ -1063,6 +1149,15 @@
         }
 
         case 'SCREEN_6':
+          if (key === 'r' || key === 'R') {
+            e.preventDefault();
+            goToScreen4(state.selectedPose);
+          } else if (key === 'Enter' || key === ' ') {
+            e.preventDefault();
+            goToScreen1();
+          }
+          break;
+
         case 'SCREEN_ERROR':
           if (key === 'Enter' || key === ' ') {
             e.preventDefault();

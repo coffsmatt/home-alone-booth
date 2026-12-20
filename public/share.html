@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Movie Poster — We're Not Home Alone</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307101f'/%3E%3Cpolygon points='32,8 39,24 56,26 43,38 47,55 32,46 17,55 21,38 8,26 25,24' fill='%23fde047' stroke='%23b91c1c' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261220a" />
+  <style>
+    :root {
+      --bg: #07101f;
+      --gold: #fde047;
+      --gold-deep: #f59e0b;
+      --crimson: #b91c1c;
+      --ivory: #fffdf5;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #132548 0%, #07101f 62%, #040914 100%);
+      color: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 36px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .ribbon {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #991b1b, #b91c1c, #14532d);
+      border: 1.5px solid var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fef9c3;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.35rem, 5vw, 1.9rem);
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    }
+    .poster-card {
+      width: min(440px, 94vw);
+      border-radius: 20px;
+      padding: 10px;
+      background: linear-gradient(180deg, rgba(253, 224, 71, 0.22), rgba(185, 28, 28, 0.2));
+      border: 2px solid rgba(253, 224, 71, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      margin-bottom: 18px;
+    }
+    .poster-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 13px;
+      background: #0b162c;
+    }
+    .actions {
+      width: min(440px, 94vw);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn--gold {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #1c1003;
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.38);
+    }
+    .btn--share {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+      color: #fffdf5;
+      border: 1.5px solid rgba(253, 224, 71, 0.5);
+    }
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ivory);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.92rem;
+      padding: 12px 16px;
+    }
+    .tip {
+      margin: 12px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 400px;
+      line-height: 1.45;
+    }
+    .status {
+      min-height: 20px;
+      font-size: 0.88rem;
+      color: var(--gold);
+      text-align: center;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="ribbon">★ Matt's 55th Birthday &amp; Housewarming ★</div>
+    <h1>WE'RE NOT HOME ALONE</h1>
+  </header>
+
+  <main class="poster-card">
+    <img id="posterImg" class="poster-img" alt="Your We're Not Home Alone movie poster" />
+  </main>
+
+  <div class="actions">
+    <a id="saveBtn" class="btn btn--gold" href="#" download>⬇ Save Poster to Photos</a>
+    <button id="shareBtn" class="btn btn--share" type="button">📤 Share to Stories / Messages</button>
+    <a class="btn btn--ghost" href="/wall">🎬 View Live Party Premiere Wall</a>
+    <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+  </div>
+
+  <p class="tip">
+    iPhone tip: You can also press &amp; hold the poster image above and tap <strong>Save to Photos</strong>.
+  </p>
+
+  <script>
+    (() => {
+      const match = /^\/p\/([A-Za-z0-9_-]{10,80})/.exec(window.location.pathname);
+      const fileId = match ? match[1] : '';
+      const posterImg = document.getElementById('posterImg');
+      const saveBtn = document.getElementById('saveBtn');
+      const shareBtn = document.getElementById('shareBtn');
+      const statusMsg = document.getElementById('statusMsg');
+
+      if (!fileId) {
+        statusMsg.textContent = 'Poster link looks incomplete.';
+        return;
+      }
+
+      const imgUrl = `/api/poster/${encodeURIComponent(fileId)}`;
+      const dlUrl = `${imgUrl}?download=1`;
+      posterImg.src = imgUrl;
+      saveBtn.href = dlUrl;
+      saveBtn.setAttribute('download', `not-home-alone-${fileId}.jpg`);
+
+      shareBtn.addEventListener('click', async () => {
+        statusMsg.textContent = 'Preparing poster to share…';
+        try {
+          if (navigator.share) {
+            const res = await fetch(imgUrl);
+            const blob = await res.blob();
+            const file = new File([blob], 'not-home-alone-poster.jpg', {
+              type: blob.type || 'image/jpeg',
+            });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: "We're Not Home Alone — Matt's 55th!",
+                text: "Check out our movie poster from Matt's 55th Birthday & Housewarming!",
+              });
+              statusMsg.textContent = 'Shared!';
+              return;
+            }
+            await navigator.share({
+              title: "We're Not Home Alone — Matt's 55th!",
+              url: window.location.href,
+            });
+            statusMsg.textContent = 'Shared!';
+            return;
+          }
+          if (navigator.clipboard) {
+            await navigator.clipboard.writeText(window.location.href);
+            statusMsg.textContent = 'Poster link copied to clipboard!';
+            return;
+          }
+          statusMsg.textContent = 'Use Save Poster above to share from your Photos app!';
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            statusMsg.textContent = '';
+          } else {
+            statusMsg.textContent = 'Tap Save Poster above or press & hold the image to save!';
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

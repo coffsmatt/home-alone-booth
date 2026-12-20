@@ -16,17 +16,21 @@ const ALLOWED_POSE_MODES = new Set([
   'solo-scream',
   'solo-trapmaster',
   'solo-boss',
+  'solo-tarantula',
   // 2 People (Duo)
   'split-bandits',
   'duo-sneak',
   'duo-busted',
+  'duo-doorknob',
   // 3 People (Trio)
   'trio-bandits',
   'trio-showdown',
   'trio-flight',
+  'trio-sled',
   // Group (4+)
   'group-family',
   'group-housewarming',
+  'group-filthy',
 ]);
 
 const BACKGROUND_KEYS = [
@@ -36,9 +40,24 @@ const BACKGROUND_KEYS = [
   'airport-dash',
   'toy-chest',
   'aussie-housewarming',
+  'vhs-store',
+  'ohkay-driveway',
 ];
 
 const ALLOWED_BACKGROUNDS = new Set(['random', ...BACKGROUND_KEYS]);
+
+const COMEDY_TAGLINES = [
+  '55 YEARS OLD. NEW HOUSE. STILL NO ADULT SUPERVISION.',
+  'HE BOUGHT A NEW HOUSE. THEY BOUGHT THEMSELVES A PROBLEM.',
+  'THE FAMILY IS OVER… WHETHER HE LIKES IT OR NOT!',
+  'KEEP THE CHANGE, YA FILTHY PARTY ANIMALS!',
+  'ONE NEW HOUSE. ZERO QUIET NEIGHBORS.',
+  'THIS HOLIDAY SEASON, NOBODY IS LEAVING EARLY!',
+  'BIGGER HOUSE. BIGGER TRAPS. SAME OLD TROUBLE.',
+  'FORGET THE HOUSEWARMING GIFT — BRING A HELMET!',
+  '55 AND THRIVING… THE WET BANDITS NEVER STOOD A CHANCE!',
+  'THE PARTY’S AT MATT’S — WATCH YOUR STEP ON THE PORCH!',
+];
 
 const ALLOWED_MIME_TYPES = new Set([
   'image/jpeg',
@@ -153,13 +172,17 @@ const BACKGROUND_PROMPTS = {
   'nyc-plaza':
     'BACKGROUND LAYER (NEW YORK CITY CHRISTMAS PLAZA): Iconic 1990s New York City Christmas night at Rockefeller Center and The Plaza — a towering glittering Christmas tree draped in warm golden lights, a glowing ice-skating rink, classic yellow 1990s taxi cabs on snowy Fifth Avenue, Art Deco skyscrapers, and gently falling snowflakes.',
   'booby-living-room':
-    'BACKGROUND LAYER (BOOBY-TRAPPED HOLIDAY LIVING ROOM): A cozy yet chaotic 1990s Christmas living room rigged with hilarious slapstick booby traps — a glowing fireplace with stockings, a towering lit Christmas tree, swinging paint cans suspended on ropes, scattered shiny ornaments and toy cars on the hardwood floor, and snow visible through the frosted bay window.',
+    'BACKGROUND LAYER (BOOBY-TRAPPED HOLIDAY LIVING ROOM): A cozy yet chaotic 1990s Christmas living room rigged with hilarious slapstick booby traps — a glowing fireplace with stockings, a towering lit Christmas tree, swinging paint cans suspended on ropes, scattered shiny ornaments and colorful Micro Machines toy cars on the hardwood floor, and snow visible through the frosted bay window.',
   'airport-dash':
     'BACKGROUND LAYER (HOLIDAY AIRPORT DASH): A bustling 1990s Christmas airport terminal — glowing retro flight departure boards flashing "FINAL CALL", twinkling holiday garlands draped over the gates, rolling tartan luggage carts, dramatic golden terminal lighting, and snow swirling outside the huge runway windows.',
   'toy-chest':
     'BACKGROUND LAYER (MAGICAL CHRISTMAS TOY STORE): A grand, enchanting 1990s Christmas toy emporium ("Duncan\'s Toy Chest" style) — towering warm wooden shelves packed with classic vintage toys, giant painted nutcrackers, glowing model train tracks overhead, a sparkling central Christmas tree, and golden festive fairy lights.',
   'aussie-housewarming':
     'BACKGROUND LAYER (AUSSIE TWILIGHT HOUSEWARMING PARTY): A vibrant, cinematic Australian summer twilight backyard housewarming celebration for Matt\'s 55th — a stunning modern home glowing with warm festoon fairy lights and festive holiday decorations under a deep starlit dusk sky, shimmering illuminated backyard pool, patio BBQ glow, palm silhouettes, and subtle golden party sparkles.',
+  'vhs-store':
+    'BACKGROUND LAYER (1990s RETRO VIDEO RENTAL STORE): An authentic, glowing 1990s blue-and-gold video rental store (Blockbuster-era nostalgia) packed with aisles of VHS movie cases, glowing neon "NEW RELEASES" signs, festive Christmas tinsel draped over the shelves, and a small playful yellow retro sticker in the corner reading "BE KIND, PLEASE REWIND".',
+  'ohkay-driveway':
+    'BACKGROUND LAYER (OH-KAY PLUMBING VAN SNOWY DRIVEWAY): A snowy 1990s suburban driveway at night in front of a glowing lit-up brick house, featuring the iconic beat-up white panel van with "OH-KAY PLUMBING & HEATING" painted on the side, warm headlights blazing through falling snow, and icy snow-covered front steps.',
 };
 
 function resolveBackground(backgroundMode) {
@@ -169,21 +192,30 @@ function resolveBackground(backgroundMode) {
   return ALLOWED_BACKGROUNDS.has(backgroundMode) ? backgroundMode : 'snowy-house';
 }
 
+function pickTagline() {
+  return COMEDY_TAGLINES[Math.floor(Math.random() * COMEDY_TAGLINES.length)];
+}
+
 function buildPosterPrompt(poseMode, backgroundKey) {
   const bgPrompt = BACKGROUND_PROMPTS[backgroundKey] || BACKGROUND_PROMPTS['snowy-house'];
   const isSummerBg = backgroundKey === 'aussie-housewarming';
+  const tagline = pickTagline();
 
   const sharedStyle = [
     isSummerBg
       ? 'Generate a photorealistic 1990s theatrical holiday comedy movie poster in vertical 2:3 portrait format, shot on 35mm cinema film with rich warm golden twilight highlights, cinematic rim-lighting, and vibrant festive color grading.'
       : 'Generate a photorealistic 1990s theatrical Christmas comedy movie poster in vertical 2:3 portrait format, shot on 35mm cinema film with rich warm golden highlights, crisp winter moonlight rim-lighting, and vibrant holiday color grading.',
-    'CRITICAL FACE PRESERVATION: Faithfully preserve the exact facial features, likenesses, skin tones, glasses, hairstyles, ages, and comedic expressions of every real person from the attached webcam photo so every guest is immediately recognizable.',
+    'CRITICAL FACE PRESERVATION: Faithfully preserve the exact facial features, likenesses, skin tones, glasses, hairstyles, ages, and comedic expressions of every real person from the attached webcam photo so every guest is immediately recognizable. NEVER invent extra foreground people beyond the real people in the photo (unless tiny distant background silhouettes are explicitly requested).',
     bgPrompt,
-    'POSTER TYPOGRAPHY & GRAPHICS:',
+    'POSTER TYPOGRAPHY & GRAPHICS (KEEP EVERY WORD 100% CLEAN REAL ENGLISH):',
+    `- At the very top above the title, include a crisp uppercase theatrical movie tagline reading: "${tagline}"`,
     '- Across the upper portion, display the bold theatrical movie title "WE\'RE NOT HOME ALONE" in iconic classic chunky gold-and-yellow serif movie poster lettering (#F7C948 to #D98A16 gradient) with crisp dark drop shadow.',
-    '- Directly beneath or arched above the title, add a festive crimson red (#B91C1C) and evergreen (#14532D) holiday ribbon banner reading "MATT\'S 55TH BIRTHDAY & HOUSEWARMING" in crisp warm ivory uppercase lettering.',
-    '- At the very bottom edge, add authentic condensed silver-white movie poster billing-block credits featuring "STARRING MATT\'S FAMILY & FRIENDS" and "A 55TH BIRTHDAY & HOUSEWARMING PRODUCTION".',
-    'Keep all faces unobstructed by text and ensure every word is spelled accurately with crisp, legible print typography.',
+    '- Directly beneath the title, add a festive crimson red (#B91C1C) and evergreen (#14532D) holiday ribbon banner reading "MATT\'S 55TH BIRTHDAY & HOUSEWARMING" in crisp warm ivory uppercase lettering.',
+    '- At the very bottom edge, render ONLY these exact clean condensed silver-white billing-block lines (DO NOT invent any extra fake cast or crew names or gibberish words):',
+    '  Line 1: "STARRING MATT\'S FAMILY & FRIENDS"',
+    '  Line 2: "CATERING BY LITTLE NERO\'S PIZZA  •  STUNTS BY THE WET BANDITS"',
+    '  Line 3: "A 55TH BIRTHDAY & HOUSEWARMING PRODUCTION" alongside a small classic 1990s white-bordered movie rating box reading "PG".',
+    'Keep all faces unobstructed by text and ensure every single word is spelled accurately with zero gibberish.',
   ].join('\n');
 
   const modeInstructions = {
@@ -192,32 +224,39 @@ function buildPosterPrompt(poseMode, backgroundKey) {
       'FOREGROUND SCENE (ICONIC SOLO HOME ALONE SCREAM — 1-PERSON HERO POSTER):',
       '- Feature the SINGLE person from the attached photo prominently centered in a classic theatrical waist-up / close-up movie poster hero portrait.',
       '- Preserve their exact facial likeness, skin tone, glasses, hairstyle, and hilariously wide-eyed, open-mouthed shocked screaming expression with both hands pressed flat against their cheeks.',
-      '- Dress them in a chunky classic 1990s festive red-and-green knit holiday sweater with warm golden key light illuminating their face.',
-      '- In the background behind them, include tiny playful silhouettes of two bumbling cartoon-like burglars peeking in.',
+      '- Dress them in a chunky classic 1990s festive red-and-green knit holiday sweater with warm golden key light illuminating their face, and a playful vintage glass aftershave bottle sitting nearby.',
+      '- In the distant background behind them, include tiny playful silhouettes of two bumbling burglars peeking in.',
     ].join('\n'),
 
     'solo-trapmaster': [
       'FOREGROUND SCENE (MASTER OF TRAPS — 1-PERSON SCHEMING HERO POSTER):',
       '- Feature the SINGLE person from the attached photo centered as the clever, mischievous 1990s holiday prank mastermind.',
-      '- Preserve their exact face and cheeky confident smirk, wearing a cozy 1990s plaid flannel shirt under a festive puffer vest or holiday sweater.',
-      '- Surround them with hilarious slapstick booby-trap props: a rolled-up hand-drawn house "BATTLE PLAN" blueprint, a dangling swinging paint can, toy cars, and a couple of floating white pillow feathers.',
+      '- Preserve their exact face and cheeky confident smirk, wearing a cozy 1990s plaid flannel shirt under a festive puffer vest.',
+      '- Surround them with hilarious slapstick booby-trap props: a rolled-up hand-drawn house "BATTLE PLAN" blueprint, a classic silver 1990s Talkboy cassette recorder, a dangling swinging paint can, colorful Micro Machines toy cars, and a couple of floating white pillow feathers.',
       '- Dramatic warm cinematic backlighting makes them look like an unstoppable comedic action hero.',
     ].join('\n'),
 
     'solo-boss': [
       'FOREGROUND SCENE (BIRTHDAY VIP BOSS — 1-PERSON CELEBRATION POSTER):',
       '- Feature the SINGLE person from the attached photo as the ultimate "got the whole house to myself!" 1990s movie star.',
-      '- Preserve their exact face and joyful, triumphant party expression, dressed in a sharp festive 1990s party blazer over a fun holiday shirt (or festive knit sweater) with cool sunglasses pushed up or tucked in.',
-      '- Surround them with celebratory party props: a classic 1990s cheese pizza box, towering ice cream sundae, golden birthday sparklers, and festive confetti catching the cinematic light.',
+      '- Preserve their exact face and joyful, triumphant party expression, dressed in a sharp festive 1990s velvet/holiday blazer over a fun knit sweater with cool sunglasses tucked in or perched on their head.',
+      '- Include iconic celebratory props naturally integrated into the scene: a classic red-and-white "LITTLE NERO\'S PIZZA" box, a giant ice cream sundae, a festive birthday cake with lit "55" candles, golden sparklers, and confetti.',
+    ].join('\n'),
+
+    'solo-tarantula': [
+      'FOREGROUND SCENE (BUZZ\'S TARANTULA — 1-PERSON SILENT SCREAM POSTER):',
+      '- Feature the SINGLE person from the attached photo prominently centered in a hilarious close-up comedic horror-comedy portrait.',
+      '- Preserve their exact face with a frozen wide-eyed, open-mouthed terrified silent-scream expression, wearing a cozy 1990s holiday sweater or winter coat.',
+      '- Perched playfully right on their cheek or shoulder is a dramatic, fuzzy, slightly oversized tarantula spider (like Buzz\'s escaped pet tarantula!) casting a funny shadow while Christmas lights twinkle behind them.',
     ].join('\n'),
 
     // ── 2 PEOPLE (DUO) ────────────────────────────────────────────────────────
     'split-bandits': [
       'FOREGROUND SCENE (WET BANDITS BEFORE & AFTER — 2-PERSON VERTICAL SPLIT POSTER):',
       '- Divide the middle and lower scene cleanly down the vertical center with a bold lightning/sparked cinematic split-screen line showing the EXACT SAME people from the attached photo twice—Before on the Left, After on the Right:',
-      '- LEFT HALF ("BEFORE"): The two guests from the photo dressed as clean, dry, overly confident burglars in neat dark wool coats, gloves, and tidy knit beanies, smirking and sneaking with a flashlight or crowbar.',
-      '- RIGHT HALF ("AFTER"): The exact same two guests with the same recognizable faces, now hilariously disheveled from slapstick booby traps—covered in black soot smudges, singed wild hair, a charred smoking beanie, torn dusty coats, white pillow feathers bursting through the air, and wide-eyed comically stunned expressions.',
-      '- Keep the unified "WE\'RE NOT HOME ALONE" title banner spanning cleanly across the top of both halves and the billing block across the bottom.',
+      '- LEFT HALF ("BEFORE"): The guests from the photo dressed as clean, dry, overly confident burglars in neat dark wool coats, gloves, and tidy knit beanies, smirking and sneaking with a flashlight and crowbar.',
+      '- RIGHT HALF ("AFTER"): The exact same guests with the same recognizable faces, now hilariously disheveled from slapstick booby traps—covered in black soot smudges, singed wild hair, a charred smoking beanie, torn dusty coats, white pillow feathers bursting through the air, and wide-eyed comically stunned expressions.',
+      '- Keep the unified "WE\'RE NOT HOME ALONE" title banner spanning cleanly across the top of both halves and the clean billing block across the bottom.',
     ].join('\n'),
 
     'duo-sneak': [
@@ -231,7 +270,14 @@ function buildPosterPrompt(poseMode, backgroundKey) {
       'FOREGROUND SCENE (CAUGHT IN THE TRAP! — 2-PERSON SLAPSTICK DISASTER POSTER):',
       '- Feature the TWO people from the attached photo caught hilariously mid-disaster after triggering a ridiculous booby trap!',
       '- Preserve both of their exact recognizable faces and wide-eyed comically stunned expressions.',
-      '- Dress them in disheveled winter coats/holiday outfits dusted with colorful paint splatters, soot smudges, tangled Christmas fairy lights, and a burst of white pillow feathers floating dramatically through the air around them.',
+      '- Dress them in disheveled winter coats/holiday outfits dusted with colorful paint splatters, soot smudges, tangled glowing Christmas fairy lights wrapped around them, a swinging paint can splashing color, and a burst of white pillow feathers floating dramatically through the air.',
+    ].join('\n'),
+
+    'duo-doorknob': [
+      'FOREGROUND SCENE (HOT DOORKNOB & BLOWTORCH — 2-PERSON CLASSIC TRAP POSTER):',
+      '- Feature the TWO people from the attached photo dressed as bumbling Wet Bandits in dark winter coats, scarves, and knit beanies, mid-slapstick disaster!',
+      '- One guest is dramatically recoiling with a comically shocked expression while blowing on their hand next to a glowing bright red-hot brass doorknob stamped with the letter "M".',
+      '- The second guest stands right beside them with wide-eyed stunned shock as the top of their knit beanie smokes and glows from a cartoon-realistic blowtorch blast, with wisps of smoke curling upward.',
     ].join('\n'),
 
     // ── 3 PEOPLE (TRIO) ───────────────────────────────────────────────────────
@@ -257,19 +303,33 @@ function buildPosterPrompt(poseMode, backgroundKey) {
       '- Surround them with comedic travel chaos: flying paper boarding passes, a tilted tartan suitcase popping open with a holiday sweater peeking out, and one person pointing frantically at a wristwatch.',
     ].join('\n'),
 
+    'trio-sled': [
+      'FOREGROUND SCENE (SLEDDING DOWN THE STAIRS! — 3-PERSON ACTION COMEDY POSTER):',
+      '- Feature the THREE people from the attached photo crammed together on a classic wooden snow toboggan sled, zooming straight toward the camera in thrilling, hilarious 1990s action-comedy motion!',
+      '- Preserve all three faces with wild laughing, screaming, and exhilarated expressions—dressed in colorful 1990s winter hats, scarves, and holiday sweaters.',
+      '- Dynamic motion blur, spraying snow powder, flying gift ribbons, and dramatic cinema lighting make it feel like a blockbuster stunt shot.',
+    ].join('\n'),
+
     // ── GROUP (4+) ────────────────────────────────────────────────────────────
     'group-family': [
       'FOREGROUND SCENE (CHAOTIC HOLIDAY FAMILY GROUP PORTRAIT):',
-      '- Feature EVERY person from the attached group photo clustered tightly together in a lively, chaotic 1990s holiday comedy ensemble portrait.',
+      '- Feature ONLY the real people from the attached photo (do NOT invent extra strangers) clustered tightly together in a lively, chaotic 1990s holiday comedy ensemble portrait.',
       '- Dress everyone in cozy, colorful 1990s holiday knit sweaters, plaid scarves, coats, and festive hats.',
-      '- Highlight the front-center person crossing their arms with a hilarious smug scowl/smirk while the surrounding family and friends lean in closely pulling funny surprised, goofy, and joyful faces around them.',
+      '- Highlight the front-center person crossing their arms with a hilarious smug scowl/smirk while the others lean in closely pulling funny surprised, goofy, and joyful faces around them.',
     ].join('\n'),
 
     'group-housewarming': [
       'FOREGROUND SCENE (FULL HOUSE PARTY FINALE — BIG GROUP CELEBRATION POSTER):',
-      '- Feature EVERY person from the attached group photo together in an epic, joyful 1990s comedy blockbuster ensemble poster celebrating Matt\'s 55th Birthday & Housewarming!',
+      '- Feature ONLY the real people from the attached photo together in an epic, joyful 1990s comedy blockbuster ensemble poster celebrating Matt\'s 55th Birthday & Housewarming!',
       '- Dress everyone in festive party attire, colorful holiday sweaters, and fun celebration accessories, cheering with big beaming smiles, raised party cups, and golden sparklers.',
       '- Frame the whole crew with warm cinematic lighting, festive garlands, and floating golden confetti.',
+    ].join('\n'),
+
+    'group-filthy': [
+      'FOREGROUND SCENE (KEEP THE CHANGE, YA FILTHY ANIMALS — 1990s NOIR COMEDY CAST):',
+      '- Feature ONLY the real people from the attached photo dressed as a hilariously dramatic 1990s holiday gangster-comedy movie cast (parodying "Angels with Filthy Souls")!',
+      '- Dress everyone in sharp vintage fedoras, classy trench coats layered over festive Christmas sweaters, and dramatic smirks or raised-eyebrow gangster poses, holding a classic "LITTLE NERO\'S PIZZA" box and party glasses.',
+      '- Add moody golden-and-crimson noir cinema lighting with playful confetti and glowing holiday lights behind them.',
     ].join('\n'),
   };
 
@@ -468,11 +528,14 @@ async function handleGeneratePoster(req, res) {
       folderId: driveFolderId,
     });
 
+    galleryCache.ts = 0;
+
     sendJson(res, 200, {
       success: true,
       fileId,
       posterUrl,
       downloadUrl,
+      sharePath: `/p/${encodeURIComponent(fileId)}`,
       backgroundKey,
       imageBase64: `data:${outMimeType};base64,${outBase64}`,
     });
@@ -494,6 +557,131 @@ async function handleGeneratePoster(req, res) {
           ? err.message
           : 'Our holiday movie studio hit a snag generating your poster. Please try again!',
     });
+  }
+}
+
+const FILE_ID_RE = /^[A-Za-z0-9_-]{10,80}$/;
+let galleryCache = { ts: 0, items: [] };
+const GALLERY_CACHE_MS = 10_000;
+
+async function handleGallery(req, res) {
+  if (req.method !== 'GET') {
+    sendJson(res, 405, { success: false, error: 'Method not allowed.' });
+    return;
+  }
+
+  const driveFolderId = (process.env.DRIVE_FOLDER_ID || '').trim();
+  if (!driveFolderId) {
+    sendJson(res, 500, { success: false, error: 'DRIVE_FOLDER_ID is not configured.' });
+    return;
+  }
+
+  try {
+    const now = Date.now();
+    if (now - galleryCache.ts < GALLERY_CACHE_MS && galleryCache.items.length > 0) {
+      sendJson(res, 200, { success: true, items: galleryCache.items });
+      return;
+    }
+
+    const drive = getDriveClient();
+    const listRes = await drive.files.list({
+      q: `'${driveFolderId}' in parents and trashed = false and mimeType contains 'image/'`,
+      orderBy: 'createdTime desc',
+      pageSize: 30,
+      fields: 'files(id, name, createdTime, mimeType)',
+      includeItemsFromAllDrives: true,
+      supportsAllDrives: true,
+    });
+
+    const items = (listRes?.data?.files || []).map((f) => ({
+      id: f.id,
+      name: f.name,
+      createdTime: f.createdTime,
+      imageUrl: `/api/poster/${encodeURIComponent(f.id)}`,
+      sharePath: `/p/${encodeURIComponent(f.id)}`,
+    }));
+
+    galleryCache = { ts: now, items };
+    sendJson(res, 200, { success: true, items });
+  } catch (err) {
+    console.error('handleGallery failed:', err?.message || err);
+    sendJson(res, 502, { success: false, error: 'Could not load gallery from Drive.' });
+  }
+}
+
+async function handlePosterProxy(req, res, fileId, url) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Method Not Allowed');
+    return;
+  }
+
+  if (!FILE_ID_RE.test(fileId)) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Invalid poster ID');
+    return;
+  }
+
+  const driveFolderId = (process.env.DRIVE_FOLDER_ID || '').trim();
+  if (!driveFolderId) {
+    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Drive folder not configured');
+    return;
+  }
+
+  try {
+    const drive = getDriveClient();
+    const metaRes = await drive.files.get({
+      fileId,
+      fields: 'id, name, mimeType, driveId, parents, trashed',
+      supportsAllDrives: true,
+    });
+    const meta = metaRes?.data || {};
+    const inPartyDrive =
+      meta.driveId === driveFolderId ||
+      (Array.isArray(meta.parents) && meta.parents.includes(driveFolderId));
+
+    if (!inPartyDrive || meta.trashed) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Poster not found');
+      return;
+    }
+
+    const mimeType = meta.mimeType || 'image/jpeg';
+    const isDownload = url.searchParams.get('download') === '1';
+    const safeName = (meta.name || `not-home-alone-${fileId}.jpg`).replace(/[^A-Za-z0-9._-]/g, '_');
+
+    const headers = {
+      'Content-Type': mimeType,
+      'Cache-Control': 'public, max-age=86400',
+    };
+    if (isDownload) {
+      headers['Content-Disposition'] = `attachment; filename="${safeName}"`;
+    }
+
+    if (req.method === 'HEAD') {
+      res.writeHead(200, headers);
+      res.end();
+      return;
+    }
+
+    const mediaRes = await drive.files.get(
+      { fileId, alt: 'media', supportsAllDrives: true },
+      { responseType: 'stream' }
+    );
+
+    res.writeHead(200, headers);
+    mediaRes.data.on('error', () => {
+      if (!res.headersSent) {
+        res.writeHead(502);
+      }
+      res.end();
+    });
+    mediaRes.data.pipe(res);
+  } catch (err) {
+    const code = err?.code === 404 ? 404 : 502;
+    res.writeHead(code, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end(code === 404 ? 'Poster not found' : 'Could not load poster');
   }
 }
 
@@ -553,6 +741,27 @@ const server = http.createServer((req, res) => {
 
   if (url.pathname === '/api/generatePoster') {
     handleGeneratePoster(req, res);
+    return;
+  }
+
+  if (url.pathname === '/api/gallery') {
+    handleGallery(req, res);
+    return;
+  }
+
+  const posterMatch = /^\/api\/poster\/([^/]+)$/.exec(url.pathname);
+  if (posterMatch) {
+    handlePosterProxy(req, res, decodeURIComponent(posterMatch[1]), url);
+    return;
+  }
+
+  if (url.pathname === '/wall' || url.pathname === '/wall/') {
+    serveStaticFile(req, res, '/wall.html');
+    return;
+  }
+
+  if (/^\/p\/[A-Za-z0-9_-]{10,80}\/?$/.test(url.pathname)) {
+    serveStaticFile(req, res, '/share.html');
     return;
   }
 

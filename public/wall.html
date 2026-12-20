@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Premiere Wall — We're Not Home Alone</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307101f'/%3E%3Cpolygon points='32,8 39,24 56,26 43,38 47,55 32,46 17,55 21,38 8,26 25,24' fill='%23fde047' stroke='%23b91c1c' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261220a" />
+  <style>
+    :root {
+      --bg: #050b18;
+      --gold: #fde047;
+      --amber: #f59e0b;
+      --crimson: #b91c1c;
+      --ivory: #fffdf5;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 25% 20%, #152b54 0%, #07101f 55%, #030712 100%);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .wall {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+      gap: clamp(18px, 2.5vw, 36px);
+      padding: clamp(18px, 2.4vw, 32px);
+    }
+    .stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .spotlight-frame {
+      position: relative;
+      height: 100%;
+      max-height: 88vh;
+      aspect-ratio: 2 / 3;
+      padding: 12px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(253, 224, 71, 0.32), rgba(185, 28, 28, 0.25));
+      border: 3px solid rgba(253, 224, 71, 0.72);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), 0 0 60px rgba(253, 224, 71, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .spotlight-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: opacity 0.45s ease;
+    }
+    .spotlight-img.is-fading { opacity: 0.12; }
+    .new-badge {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #dc2626, #f59e0b);
+      color: #fffdf5;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: none;
+    }
+    .new-badge.is-visible { display: inline-block; }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 0;
+    }
+    .brand {
+      text-align: left;
+    }
+    .kicker {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(185, 28, 28, 0.85);
+      border: 1.5px solid var(--gold);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fef9c3;
+      margin-bottom: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.08;
+      color: var(--gold);
+    }
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .qr-panel {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 2px solid rgba(253, 224, 71, 0.35);
+    }
+    .qr-box {
+      flex: 0 0 auto;
+      padding: 8px;
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .qr-copy h2 {
+      margin: 0 0 4px;
+      font-size: 1.08rem;
+      color: var(--gold);
+    }
+    .qr-copy p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .strip-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      overflow: hidden;
+      min-height: 0;
+    }
+    .thumb {
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 0;
+      background: #0b162c;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 2 / 3;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .thumb:hover { transform: scale(1.03); }
+    .thumb.is-active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.35);
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.15rem;
+      padding: 32px;
+    }
+    @media (max-width: 900px) {
+      .wall { grid-template-columns: 1fr; overflow-y: auto; }
+      .spotlight-frame { max-height: 62vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wall">
+    <section class="stage" aria-label="Featured Movie Poster">
+      <div class="spotlight-frame">
+        <span id="newBadge" class="new-badge">★ JUST FILMED! ★</span>
+        <img id="spotlightImg" class="spotlight-img" alt="Featured party movie poster" />
+        <div id="emptyState" class="empty" style="display:none;">
+          Waiting for the first movie poster from the booth…
+        </div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <header class="brand">
+        <div class="kicker">★ NOW SHOWING LIVE ★</div>
+        <h1>WE'RE NOT<br />HOME ALONE</h1>
+        <p id="countText">Matt's 55th Birthday &amp; Housewarming</p>
+      </header>
+
+      <div class="qr-panel">
+        <div id="wallQr" class="qr-box"></div>
+        <div class="qr-copy">
+          <h2>Want This Poster?</h2>
+          <p>Point your phone camera at the QR code to save &amp; share the poster on screen right now!</p>
+        </div>
+      </div>
+
+      <div class="strip-wrap">
+        <div class="strip-head">
+          <span>Recent Premieres</span>
+          <span id="slideStatus">Auto-playing</span>
+        </div>
+        <div id="thumbStrip" class="strip"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/vendor/qrcode.min.js"></script>
+  <script>
+    (() => {
+      const spotlightImg = document.getElementById('spotlightImg');
+      const emptyState = document.getElementById('emptyState');
+      const newBadge = document.getElementById('newBadge');
+      const countText = document.getElementById('countText');
+      const thumbStrip = document.getElementById('thumbStrip');
+      const wallQr = document.getElementById('wallQr');
+
+      let items = [];
+      let currentIdx = 0;
+      let latestKnownId = '';
+
+      function renderQr(sharePath) {
+        wallQr.innerHTML = '';
+        if (typeof window.QRCode !== 'function' || !sharePath) return;
+        const fullUrl = new URL(sharePath, window.location.origin).href;
+        new window.QRCode(wallQr, {
+          text: fullUrl,
+          width: 112,
+          height: 112,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: window.QRCode.CorrectLevel ? window.QRCode.CorrectLevel.M : 0,
+        });
+      }
+
+      function showPoster(idx, isFresh = false) {
+        if (!items.length) return;
+        currentIdx = ((idx % items.length) + items.length) % items.length;
+        const item = items[currentIdx];
+
+        spotlightImg.classList.add('is-fading');
+        setTimeout(() => {
+          spotlightImg.src = item.imageUrl;
+          spotlightImg.classList.remove('is-fading');
+        }, 180);
+
+        newBadge.classList.toggle('is-visible', isFresh || currentIdx === 0);
+        renderQr(item.sharePath);
+
+        Array.from(thumbStrip.children).forEach((btn, i) => {
+          btn.classList.toggle('is-active', i === currentIdx);
+        });
+      }
+
+      function renderStrip() {
+        const visible = items.slice(0, 9);
+        thumbStrip.innerHTML = visible
+          .map(
+            (item, i) => `
+            <button class="thumb ${i === currentIdx ? 'is-active' : ''}" type="button" data-idx="${i}" aria-label="Show poster ${i + 1}">
+              <img src="${item.imageUrl}" loading="lazy" alt="Poster thumbnail ${i + 1}" />
+            </button>`
+          )
+          .join('');
+      }
+
+      thumbStrip.addEventListener('click', (e) => {
+        const btn = e.target.closest('.thumb');
+        if (!btn) return;
+        showPoster(Number(btn.dataset.idx), false);
+      });
+
+      async function pollGallery() {
+        try {
+          const res = await fetch('/api/gallery', { cache: 'no-store' });
+          const data = await res.json();
+          if (!data || !data.success || !Array.isArray(data.items)) return;
+
+          const newItems = data.items;
+          if (!newItems.length) {
+            spotlightImg.style.display = 'none';
+            emptyState.style.display = 'block';
+            return;
+          }
+
+          spotlightImg.style.display = 'block';
+          emptyState.style.display = 'none';
+          countText.textContent = `${newItems.length} Posters Filmed Tonight • Matt's 55th & Housewarming`;
+
+          const newestId = newItems[0].id;
+          const hasBrandNew = Boolean(latestKnownId && newestId !== latestKnownId);
+          items = newItems;
+
+          if (!latestKnownId || hasBrandNew) {
+            latestKnownId = newestId;
+            renderStrip();
+            showPoster(0, hasBrandNew);
+          } else {
+            renderStrip();
+          }
+        } catch {
+          // Ignore transient network hiccups on TV display
+        }
+      }
+
+      pollGallery();
+      setInterval(pollGallery, 12000);
+      setInterval(() => {
+        if (items.length > 1) showPoster(currentIdx + 1, false);
+      }, 7500);
+    })();
+  </script>
+</body>
+</html>
