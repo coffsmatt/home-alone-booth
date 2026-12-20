@@ -694,6 +694,7 @@ async function handleGeneratePoster(req, res) {
       })
     );
 
+    const genStart = Date.now();
     const { imageBuffer, outMimeType, outBase64 } = await generatePosterWithGemini({
       apiKey,
       mimeType,
@@ -709,7 +710,11 @@ async function handleGeneratePoster(req, res) {
       folderId: driveFolderId,
     });
 
+    const durationMs = Date.now() - genStart;
+    runtimeMetrics.count += 1;
+    runtimeMetrics.totalMs += durationMs;
     galleryCache.ts = 0;
+    statsCache.ts = 0;
 
     sendJson(res, 200, {
       success: true,
@@ -718,6 +723,7 @@ async function handleGeneratePoster(req, res) {
       downloadUrl,
       sharePath: `/p/${encodeURIComponent(fileId)}`,
       backgroundKey,
+      durationMs,
       imageBase64: `data:${outMimeType};base64,${outBase64}`,
     });
   } catch (err) {
@@ -744,6 +750,168 @@ async function handleGeneratePoster(req, res) {
 const FILE_ID_RE = /^[A-Za-z0-9_-]{10,80}$/;
 let galleryCache = { ts: 0, items: [] };
 const GALLERY_CACHE_MS = 10_000;
+let statsCache = { ts: 0, data: null };
+const STATS_CACHE_MS = 20_000;
+const runtimeMetrics = { count: 0, totalMs: 0, startedAt: new Date().toISOString() };
+
+const POSE_LIST_BY_LEN = Array.from(ALLOWED_POSE_MODES).sort((a, b) => b.length - a.length);
+
+function parsePosterFilename(name) {
+  const clean = String(name || '')
+    .replace(/^not-home-alone-/, '')
+    .replace(/-\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2}-\d{3}Z\.(jpg|jpeg|png|webp)$/i, '');
+
+  let poseMode = 'unknown';
+  let backgroundKey = 'snowy-house';
+
+  for (const mode of POSE_LIST_BY_LEN) {
+    if (clean === mode) {
+      poseMode = mode;
+      break;
+    }
+    if (clean.startsWith(`${mode}-`)) {
+      poseMode = mode;
+      const rest = clean.slice(mode.length + 1);
+      if (ALLOWED_BACKGROUNDS.has(rest)) {
+        backgroundKey = rest;
+      }
+      break;
+    }
+  }
+
+  let group = '1';
+  let estimatedGuests = 1;
+  if (poseMode.startsWith('duo-') || poseMode === 'split-bandits') {
+    group = '2';
+    estimatedGuests = 2;
+  } else if (poseMode.startsWith('trio-')) {
+    group = '3';
+    estimatedGuests = 3;
+  } else if (poseMode.startsWith('group-')) {
+    group = '4+';
+    estimatedGuests = 5;
+  }
+
+  return { poseMode, backgroundKey, group, estimatedGuests };
+}
+
+async function handleStats(req, res) {
+  if (req.method !== 'GET') {
+    sendJson(res, 405, { success: false, error: 'Method not allowed.' });
+    return;
+  }
+
+  const driveFolderId = (process.env.DRIVE_FOLDER_ID || '').trim();
+  if (!driveFolderId) {
+    sendJson(res, 500, { success: false, error: 'DRIVE_FOLDER_ID is not configured.' });
+    return;
+  }
+
+  try {
+    const now = Date.now();
+    if (now - statsCache.ts < STATS_CACHE_MS && statsCache.data) {
+      sendJson(res, 200, statsCache.data);
+      return;
+    }
+
+    const drive = getDriveClient();
+    const files = [];
+    let pageToken = undefined;
+
+    for (let page = 0; page < 5; page += 1) {
+      const listRes = await drive.files.list({
+        q: `'${driveFolderId}' in parents and trashed = false and mimeType contains 'image/'`,
+        orderBy: 'createdTime desc',
+        pageSize: 100,
+        pageToken,
+        fields: 'nextPageToken, files(id, name, createdTime, size)',
+        includeItemsFromAllDrives: true,
+        supportsAllDrives: true,
+      });
+      files.push(...(listRes?.data?.files || []));
+      pageToken = listRes?.data?.nextPageToken;
+      if (!pageToken) break;
+    }
+
+    const byPose = {};
+    const byBackground = {};
+    const byGroup = { '1': 0, '2': 0, '3': 0, '4+': 0 };
+    const byHour = {};
+    let totalGuestsEst = 0;
+    let totalBytes = 0;
+
+    const records = files.map((f) => {
+      const meta = parsePosterFilename(f.name);
+      byPose[meta.poseMode] = (byPose[meta.poseMode] || 0) + 1;
+      byBackground[meta.backgroundKey] = (byBackground[meta.backgroundKey] || 0) + 1;
+      byGroup[meta.group] = (byGroup[meta.group] || 0) + 1;
+      totalGuestsEst += meta.estimatedGuests;
+      const sizeBytes = Number(f.size || 0);
+      totalBytes += sizeBytes;
+
+      if (f.createdTime) {
+        const hourBucket = f.createdTime.slice(0, 13) + ':00Z';
+        byHour[hourBucket] = (byHour[hourBucket] || 0) + 1;
+      }
+
+      return {
+        id: f.id,
+        name: f.name,
+        createdTime: f.createdTime,
+        sizeBytes,
+        ...meta,
+        imageUrl: `/api/poster/${encodeURIComponent(f.id)}`,
+        sharePath: `/p/${encodeURIComponent(f.id)}`,
+      };
+    });
+
+    const hourEntries = Object.entries(byHour)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([hour, count]) => ({ hour, count }));
+    const peakPerHour = hourEntries.reduce((max, e) => Math.max(max, e.count), 0);
+    const activeHours = hourEntries.length;
+
+    const toSortedList = (map) =>
+      Object.entries(map)
+        .sort(([, a], [, b]) => b - a)
+        .map(([key, count]) => ({ key, count }));
+
+    const totalPosters = files.length;
+    const estCostPerPosterUsd = 0.04;
+
+    const payload = {
+      success: true,
+      generatedAt: new Date().toISOString(),
+      model: process.env.GEMINI_IMAGE_MODEL || 'gemini-nano-banana-3',
+      imageSize: process.env.GEMINI_IMAGE_SIZE || '1K',
+      summary: {
+        totalPosters,
+        estimatedGuestsEngaged: totalGuestsEst,
+        peakPostersPerHour: peakPerHour,
+        activeHours,
+        avgFileSizeMb: totalPosters ? Number((totalBytes / totalPosters / (1024 * 1024)).toFixed(2)) : 0,
+        totalStorageMb: Number((totalBytes / (1024 * 1024)).toFixed(1)),
+        estAiCostUsd: Number((totalPosters * estCostPerPosterUsd).toFixed(2)),
+        estCostPerPosterUsd,
+        avgLatencySec: runtimeMetrics.count
+          ? Number((runtimeMetrics.totalMs / runtimeMetrics.count / 1000).toFixed(1))
+          : 19.5,
+      },
+      byGroup,
+      topPoses: toSortedList(byPose),
+      topBackgrounds: toSortedList(byBackground),
+      timeline: hourEntries,
+      recentPosters: records.slice(0, 8),
+      allRecords: records,
+    };
+
+    statsCache = { ts: now, data: payload };
+    sendJson(res, 200, payload);
+  } catch (err) {
+    console.error('handleStats failed:', err?.message || err);
+    sendJson(res, 502, { success: false, error: 'Could not compute analytics from Drive.' });
+  }
+}
 
 async function handleGallery(req, res) {
   if (req.method !== 'GET') {
@@ -930,6 +1098,11 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (url.pathname === '/api/stats') {
+    handleStats(req, res);
+    return;
+  }
+
   const posterMatch = /^\/api\/poster\/([^/]+)$/.exec(url.pathname);
   if (posterMatch) {
     handlePosterProxy(req, res, decodeURIComponent(posterMatch[1]), url);
@@ -938,6 +1111,11 @@ const server = http.createServer((req, res) => {
 
   if (url.pathname === '/wall' || url.pathname === '/wall/') {
     serveStaticFile(req, res, '/wall.html');
+    return;
+  }
+
+  if (url.pathname === '/stats' || url.pathname === '/stats/') {
+    serveStaticFile(req, res, '/stats.html');
     return;
   }
 

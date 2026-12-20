@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PosterBooth AI — Live Event &amp; Investor Metrics</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307101f'/%3E%3Cpolygon points='32,8 39,24 56,26 43,38 47,55 32,46 17,55 21,38 8,26 25,24' fill='%23fde047' stroke='%23b91c1c' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/fonts/fonts.css?v=20261220c" />
+  <style>
+    :root {
+      --bg: #060d1c;
+      --panel: rgba(15, 23, 42, 0.86);
+      --border: rgba(148, 163, 184, 0.18);
+      --gold: #fde047;
+      --amber: #f59e0b;
+      --green: #4ade80;
+      --blue: #38bdf8;
+      --red: #f87171;
+      --ivory: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 15% 0%, #132548 0%, #060d1c 55%, #030712 100%);
+      color: var(--ivory);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      padding: 24px clamp(16px, 3vw, 40px) 56px;
+    }
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #86efac;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+    }
+    h1 {
+      margin: 0;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.4rem, 2.4vw, 2.05rem);
+      font-weight: 900;
+      color: var(--gold);
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ivory);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(253, 224, 71, 0.55); }
+    .btn--gold {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #1c1003;
+      border-color: #fef08a;
+    }
+    .btn--gold:hover { filter: brightness(1.06); }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi__label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .kpi__value {
+      font-size: clamp(1.5rem, 2.2vw, 2.05rem);
+      font-weight: 800;
+      color: var(--ivory);
+      line-height: 1.1;
+    }
+    .kpi__value--gold { color: var(--gold); }
+    .kpi__value--green { color: var(--green); }
+    .kpi__sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Panels */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .panel {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .panel h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ivory);
+    }
+    .panel__meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Horizontal Bar Charts */
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 1.15fr) minmax(0, 2fr) 44px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+    .bar-row__label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fde047);
+    }
+    .bar-fill--blue { background: linear-gradient(90deg, #0284c7, #38bdf8); }
+    .bar-fill--green { background: linear-gradient(90deg, #16a34a, #4ade80); }
+    .bar-row__val {
+      text-align: right;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Segmented Group Mix */
+    .seg-bar {
+      display: flex;
+      height: 18px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .seg-legend {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .seg-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .seg-item__top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .seg-item__num {
+      margin-top: 4px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 150px;
+      padding-top: 12px;
+    }
+    .t-col {
+      flex: 1 1 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      min-width: 28px;
+    }
+    .t-val { font-size: 0.74rem; font-weight: 800; color: var(--gold); }
+    .t-bar {
+      width: 100%;
+      max-width: 40px;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(180deg, #38bdf8, #1d4ed8);
+      min-height: 6px;
+    }
+    .t-lbl { font-size: 0.7rem; color: var(--muted); text-align: center; }
+
+    /* VC Unit Economics Simulator */
+    .vc-panel {
+      border-color: rgba(253, 224, 71, 0.35);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 27, 75, 0.72));
+    }
+    .vc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .sliders {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .slider-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .slider-row label span { color: var(--gold); }
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: #fde047;
+      cursor: pointer;
+    }
+    .vc-outputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .vc-stat {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(6, 13, 28, 0.7);
+      border: 1px solid rgba(253, 224, 71, 0.22);
+    }
+    .vc-stat__lbl { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+    .vc-stat__val { margin-top: 4px; font-size: 1.55rem; font-weight: 800; color: var(--gold); }
+    .vc-stat__val--green { color: var(--green); }
+
+    /* Recent Proof Strip */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .proof-card {
+      display: block;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      aspect-ratio: 2 / 3;
+      background: #0b162c;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .proof-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .proof-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-2, .vc-grid { grid-template-columns: 1fr; }
+      .proof-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .seg-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media print {
+      body { background: #fff; color: #0f172a; padding: 12px; }
+      .nav-actions { display: none; }
+      .panel, .kpi, .vc-stat { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+      h1, .kpi__value--gold, .bar-row__val, .vc-stat__val { color: #b45309; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">
+          <h1>POSTERBOOTH AI — LIVE METRICS</h1>
+          <span class="live-pill"><span class="live-dot"></span> Live Pilot Data</span>
+        </div>
+        <p id="pilotMeta" class="subtitle">Loading live telemetry from Matt's 55th &amp; Housewarming Pilot…</p>
+      </div>
+      <div class="nav-actions">
+        <a class="btn" href="/">📸 Open Kiosk</a>
+        <a class="btn" href="/wall">📺 Live TV Wall</a>
+        <button id="exportCsvBtn" class="btn" type="button">⬇ Export CSV</button>
+        <button id="printBtn" class="btn btn--gold" type="button">🖨 Print Pitch Sheet</button>
+      </div>
+    </header>
+
+    <!-- Headline KPIs -->
+    <section class="kpi-grid" aria-label="Key Performance Indicators">
+      <div class="kpi">
+        <span class="kpi__label">Posters Created</span>
+        <span id="kpiPosters" class="kpi__value kpi__value--gold">—</span>
+        <span class="kpi__sub">Verified in cloud storage</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__label">Est. Guests Engaged</span>
+        <span id="kpiGuests" class="kpi__value">—</span>
+        <span class="kpi__sub">Weighted by group size</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__label">Peak Throughput</span>
+        <span id="kpiPeak" class="kpi__value">—</span>
+        <span id="kpiHours" class="kpi__sub">Posters / peak hour</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__label">Avg. Turnaround</span>
+        <span id="kpiLatency" class="kpi__value">—</span>
+        <span class="kpi__sub">Capture → QR ready</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__label">Pilot AI COGS</span>
+        <span id="kpiCost" class="kpi__value kpi__value--green">—</span>
+        <span class="kpi__sub">~$0.04 / 1K poster</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi__label">Software Margin</span>
+        <span id="kpiMargin" class="kpi__value kpi__value--green">—</span>
+        <span class="kpi__sub">At $99 B2C event pack</span>
+      </div>
+    </section>
+
+    <!-- Group Size Mix + Hourly Velocity -->
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel__head">
+          <h2>Group Size Mix</h2>
+          <span class="panel__meta">Solo vs. Couples vs. Trios vs. Groups</span>
+        </div>
+        <div id="segBar" class="seg-bar"></div>
+        <div id="segLegend" class="seg-legend"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h2>Activity Timeline</h2>
+          <span class="panel__meta">Posters generated per active hour (local time)</span>
+        </div>
+        <div id="timelineChart" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- Top Poses + Top Backgrounds -->
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel__head">
+          <h2>Top Performing Poses</h2>
+          <span class="panel__meta">Real guest selections</span>
+        </div>
+        <div id="poseBars" class="bars"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <h2>Top Background Scenes</h2>
+          <span class="panel__meta">Most chosen environments</span>
+        </div>
+        <div id="bgBars" class="bars"></div>
+      </div>
+    </section>
+
+    <!-- Interactive VC Unit Economics Simulator -->
+    <section class="panel vc-panel">
+      <div class="panel__head">
+        <h2>Interactive VC Unit-Economics Simulator</h2>
+        <span class="panel__meta">Model B2C self-serve ($99) or B2B brand activations ($750–$1,500)</span>
+      </div>
+      <div class="vc-grid">
+        <div class="sliders">
+          <div class="slider-row">
+            <label for="simEvents">Events per Month <span id="simEventsVal">200</span></label>
+            <input id="simEvents" type="range" min="10" max="1000" step="10" value="200" />
+          </div>
+          <div class="slider-row">
+            <label for="simPrice">Avg. Price per Event <span id="simPriceVal">$149</span></label>
+            <input id="simPrice" type="range" min="49" max="1500" step="10" value="149" />
+          </div>
+          <div class="slider-row">
+            <label for="simPosters">Avg. Posters per Event <span id="simPostersVal">120</span></label>
+            <input id="simPosters" type="range" min="20" max="350" step="10" value="120" />
+          </div>
+        </div>
+        <div class="vc-outputs">
+          <div class="vc-stat">
+            <div class="vc-stat__lbl">Monthly Revenue (MRR)</div>
+            <div id="outMrr" class="vc-stat__val">$29,800</div>
+          </div>
+          <div class="vc-stat">
+            <div class="vc-stat__lbl">Annual Run Rate (ARR)</div>
+            <div id="outArr" class="vc-stat__val">$357,600</div>
+          </div>
+          <div class="vc-stat">
+            <div class="vc-stat__lbl">Monthly AI + Cloud COGS</div>
+            <div id="outCogs" class="vc-stat__val">$960</div>
+          </div>
+          <div class="vc-stat">
+            <div class="vc-stat__lbl">Gross Margin</div>
+            <div id="outMargin" class="vc-stat__val vc-stat__val--green">96.8%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Proof Strip -->
+    <section class="panel">
+      <div class="panel__head">
+        <h2>Live Product Proof — Latest Posters Generated</h2>
+        <span class="panel__meta">Click any poster to open the guest mobile share page</span>
+      </div>
+      <div id="proofGrid" class="proof-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const POSE_LABELS = {
+        'solo-scream': 'Classic Solo Scream',
+        'solo-tarantula': "Buzz's Tarantula!",
+        'solo-concierge': "Tim Curry's Grin",
+        'solo-pepsi': "Fuller's Pepsi Smile",
+        'solo-trapmaster': 'Master of Traps',
+        'solo-boss': 'Birthday VIP Boss',
+        'split-bandits': 'Wet Bandits Before/After',
+        'duo-bricks': 'Suck Brick, Kid!',
+        'duo-skeleton': 'Electrified Skeleton',
+        'duo-doorknob': 'Hot Doorknob & Torch',
+        'duo-busted': 'Caught in the Trap!',
+        'duo-sneak': 'Partners in Crime',
+        'trio-bandits': 'Bandits Holding Kid',
+        'trio-roomservice': '$967 Room Service',
+        'trio-polka': 'Polka Kings (Gus)',
+        'trio-showdown': 'Kid vs. Bandits',
+        'trio-sled': 'Sledding the Stairs',
+        'trio-flight': 'Missed the Flight!',
+        'group-plaza': 'Plaza Staff Surrender',
+        'group-mannequin': 'Mannequin Party',
+        'group-filthy': 'Ya Filthy Animals',
+        'group-family': 'Family Shot (Buzz)',
+        'group-housewarming': 'Full House Finale',
+      };
+
+      const BG_LABELS = {
+        'snowy-house': 'Snowy Brick House',
+        'plaza-hotel': 'The Plaza Hotel',
+        'nyc-plaza': 'NYC Christmas Plaza',
+        'booby-living-room': 'Booby-Trapped Room',
+        'central-park': 'Central Park Pigeons',
+        'toy-chest': 'Toy Store Wonderland',
+        'airport-dash': 'Airport Dash',
+        'vhs-store': '90s Video Store',
+        'ohkay-driveway': 'Oh-Kay Van Driveway',
+        'aussie-housewarming': 'Aussie Twilight BBQ',
+      };
+
+      let latestData = null;
+
+      function fmtMoney(n) {
+        return '$' + Math.round(n).toLocaleString();
+      }
+
+      function renderBars(elId, items, labelsMap, colorClass = '') {
+        const el = document.getElementById(elId);
+        if (!items.length) {
+          el.innerHTML = '<div style="color:#94a3b8;font-size:0.88rem;">No shots recorded yet.</div>';
+          return;
+        }
+        const max = items[0].count || 1;
+        el.innerHTML = items
+          .slice(0, 8)
+          .map((item) => {
+            const pct = Math.max(6, Math.round((item.count / max) * 100));
+            const label = labelsMap[item.key] || item.key;
+            return `
+              <div class="bar-row">
+                <div class="bar-row__label" title="${label}">${label}</div>
+                <div class="bar-track"><div class="bar-fill ${colorClass}" style="width:${pct}%"></div></div>
+                <div class="bar-row__val">${item.count}</div>
+              </div>`;
+          })
+          .join('');
+      }
+
+      function renderGroupMix(byGroup, total) {
+        const defs = [
+          { key: '1', label: '1 Person', color: '#38bdf8' },
+          { key: '2', label: '2 People', color: '#fde047' },
+          { key: '3', label: '3 People', color: '#f87171' },
+          { key: '4+', label: 'Group 4+', color: '#4ade80' },
+        ];
+        const safeTotal = total || 1;
+        document.getElementById('segBar').innerHTML = defs
+          .map((d) => {
+            const count = byGroup[d.key] || 0;
+            const pct = (count / safeTotal) * 100;
+            return `<div style="width:${pct}%;background:${d.color}" title="${d.label}: ${count}"></div>`;
+          })
+          .join('');
+
+        document.getElementById('segLegend').innerHTML = defs
+          .map((d) => {
+            const count = byGroup[d.key] || 0;
+            const pct = total ? Math.round((count / total) * 100) : 0;
+            return `
+              <div class="seg-item">
+                <div class="seg-item__top"><span class="dot" style="background:${d.color}"></span>${d.label}</div>
+                <div class="seg-item__num">${count} <span style="font-size:0.8rem;color:#94a3b8">(${pct}%)</span></div>
+              </div>`;
+          })
+          .join('');
+      }
+
+      function renderTimeline(timeline) {
+        const el = document.getElementById('timelineChart');
+        if (!timeline.length) {
+          el.innerHTML = '<div style="color:#94a3b8;font-size:0.88rem;">Waiting for timeline data…</div>';
+          return;
+        }
+        const recent = timeline.slice(-12);
+        const max = Math.max(...recent.map((t) => t.count), 1);
+        el.innerHTML = recent
+          .map((t) => {
+            const dt = new Date(t.hour);
+            const lbl = dt.toLocaleTimeString([], { hour: 'numeric' });
+            const hPct = Math.max(8, Math.round((t.count / max) * 100));
+            return `
+              <div class="t-col" title="${dt.toLocaleString()}: ${t.count} posters">
+                <div class="t-val">${t.count}</div>
+                <div class="t-bar" style="height:${hPct}%"></div>
+                <div class="t-lbl">${lbl}</div>
+              </div>`;
+          })
+          .join('');
+      }
+
+      function updateSimulator() {
+        const events = Number(document.getElementById('simEvents').value);
+        const price = Number(document.getElementById('simPrice').value);
+        const posters = Number(document.getElementById('simPosters').value);
+        const costPerPoster = 0.04;
+
+        document.getElementById('simEventsVal').textContent = events.toLocaleString();
+        document.getElementById('simPriceVal').textContent = `$${price.toLocaleString()}`;
+        document.getElementById('simPostersVal').textContent = posters.toLocaleString();
+
+        const mrr = events * price;
+        const arr = mrr * 12;
+        const cogs = events * posters * costPerPoster;
+        const margin = mrr > 0 ? ((mrr - cogs) / mrr) * 100 : 0;
+
+        document.getElementById('outMrr').textContent = fmtMoney(mrr);
+        document.getElementById('outArr').textContent = fmtMoney(arr);
+        document.getElementById('outCogs').textContent = fmtMoney(cogs);
+        document.getElementById('outMargin').textContent = `${margin.toFixed(1)}%`;
+      }
+
+      ['simEvents', 'simPrice', 'simPosters'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateSimulator);
+      });
+      updateSimulator();
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        if (!latestData || !latestData.allRecords) return;
+        const rows = [
+          ['id', 'createdTime', 'poseMode', 'group', 'estimatedGuests', 'backgroundKey', 'sizeBytes'],
+          ...latestData.allRecords.map((r) => [
+            r.id,
+            r.createdTime || '',
+            r.poseMode,
+            r.group,
+            r.estimatedGuests,
+            r.backgroundKey,
+            r.sizeBytes,
+          ]),
+        ];
+        const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `posterbooth-pilot-stats-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      });
+
+      async function loadStats() {
+        try {
+          const res = await fetch('/api/stats', { cache: 'no-store' });
+          const data = await res.json();
+          if (!data || !data.success) return;
+          latestData = data;
+
+          const s = data.summary;
+          document.getElementById('pilotMeta').textContent =
+            `Live Pilot: Matt's 55th Birthday & Housewarming • Model: ${data.model} (${data.imageSize}) • Storage: ${s.totalStorageMb} MB`;
+
+          document.getElementById('kpiPosters').textContent = s.totalPosters.toLocaleString();
+          document.getElementById('kpiGuests').textContent = s.estimatedGuestsEngaged.toLocaleString();
+          document.getElementById('kpiPeak').textContent = `${s.peakPostersPerHour}/hr`;
+          document.getElementById('kpiHours').textContent = `Across ${s.activeHours} active hour${s.activeHours === 1 ? '' : 's'}`;
+          document.getElementById('kpiLatency').textContent = `${s.avgLatencySec}s`;
+          document.getElementById('kpiCost').textContent = `$${s.estAiCostUsd.toFixed(2)}`;
+
+          const marginPct = Math.max(0, ((99 - s.estAiCostUsd) / 99) * 100);
+          document.getElementById('kpiMargin').textContent = `${marginPct.toFixed(1)}%`;
+
+          renderGroupMix(data.byGroup, s.totalPosters);
+          renderTimeline(data.timeline);
+          renderBars('poseBars', data.topPoses, POSE_LABELS, '');
+          renderBars('bgBars', data.topBackgrounds, BG_LABELS, 'bar-fill--blue');
+
+          document.getElementById('proofGrid').innerHTML = (data.recentPosters || [])
+            .map(
+              (p) => `
+              <a class="proof-card" href="${p.sharePath}" target="_blank" rel="noopener" title="${POSE_LABELS[p.poseMode] || p.poseMode} • ${BG_LABELS[p.backgroundKey] || p.backgroundKey}">
+                <img src="${p.imageUrl}" loading="lazy" alt="Generated movie poster" />
+              </a>`
+            )
+            .join('');
+        } catch {
+          document.getElementById('pilotMeta').textContent = 'Could not load stats right now — retrying…';
+        }
+      }
+
+      loadStats();
+      setInterval(loadStats, 30000);
+    })();
+  </script>
+</body>
+</html>
