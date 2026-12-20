@@ -6,8 +6,8 @@
   <title>We're Not Home Alone — Matt's 55th Birthday &amp; Housewarming Photo Booth</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307101f'/%3E%3Cpolygon points='32,8 39,24 56,26 43,38 47,55 32,46 17,55 21,38 8,26 25,24' fill='%23fde047' stroke='%23b91c1c' stroke-width='2.5'/%3E%3C/svg%3E" />
   <link rel="preload" href="fonts/cinzel-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="fonts/fonts.css?v=20261220a" />
-  <link rel="stylesheet" href="styles.css?v=20261220a" />
+  <link rel="stylesheet" href="fonts/fonts.css?v=20261220b" />
+  <link rel="stylesheet" href="styles.css?v=20261220b" />
 </head>
 <body>
   <div id="kiosk" class="kiosk" data-screen="SCREEN_1">
@@ -130,13 +130,15 @@
         <div id="bgChips" class="bg-chips">
           <button class="bg-chip is-active" type="button" role="radio" aria-checked="true" data-bg="random">🎲 Surprise Me</button>
           <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="snowy-house">🏠 Snowy House</button>
+          <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="plaza-hotel">🏨 Plaza Hotel</button>
           <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="nyc-plaza">🗽 NYC Christmas</button>
           <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="booby-living-room">🎄 Booby-Trapped Room</button>
-          <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="airport-dash">✈️ Airport Dash</button>
+          <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="central-park">🕊️ Central Park</button>
           <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="toy-chest">🎁 Toy Store</button>
-          <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="aussie-housewarming">🌴 Aussie BBQ</button>
+          <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="airport-dash">✈️ Airport Dash</button>
           <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="vhs-store">📼 90s Video Store</button>
           <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="ohkay-driveway">🚐 Oh-Kay Van</button>
+          <button class="bg-chip" type="button" role="radio" aria-checked="false" data-bg="aussie-housewarming">🌴 Aussie BBQ</button>
         </div>
       </div>
 
@@ -150,7 +152,7 @@
         <button id="luckyBtn" class="btn-lucky" type="button">
           🎲 Feeling Lucky! (Random Pose &amp; Scene)
         </button>
-        <span class="choose-hint">Tap a pose or press <kbd>1</kbd>–<kbd>4</kbd> &bull; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> switches group size</span>
+        <span class="choose-hint">Tap a pose or press <kbd>1</kbd>–<kbd>6</kbd> &bull; <kbd>&larr;</kbd>/<kbd>&rarr;</kbd> switches group size</span>
       </div>
     </section>
 
@@ -264,6 +266,6 @@
 
   <!-- Local self-contained QR library (zero external CDN risk at the party) -->
   <script src="vendor/qrcode.min.js"></script>
-  <script src="app.js?v=20261220a"></script>
+  <script src="app.js?v=20261220b"></script>
 </body>
 </html>

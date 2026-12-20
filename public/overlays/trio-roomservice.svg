@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="$967 Room Service Bill trio pose guide">
+  <g stroke="#FDE047" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round">
+    <path d="M160 72 V34 H198" /><path d="M1120 72 V34 H1082" />
+    <path d="M160 648 V686 H198" /><path d="M1120 648 V686 H1082" />
+  </g>
+  <rect x="314" y="64" width="652" height="44" rx="22" fill="#7F1D1D" fill-opacity="0.88" stroke="#FDE047" stroke-width="2.2" />
+  <text x="640" y="92" text-anchor="middle" fill="#FEF08A" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">$967 ROOM SERVICE! — CENTER: HORRIFIED • SIDES: SMUG!</text>
+  <ellipse cx="364" cy="296" rx="80" ry="98" stroke="#86EFAC" stroke-width="4.5" stroke-dasharray="12 8" />
+  <ellipse cx="640" cy="284" rx="88" ry="108" stroke="#FCA5A5" stroke-width="5" />
+  <ellipse cx="916" cy="296" rx="80" ry="98" stroke="#86EFAC" stroke-width="4.5" stroke-dasharray="12 8" />
+  <rect x="410" y="612" width="460" height="40" rx="20" fill="#0F172A" fill-opacity="0.84" stroke="#FDE047" stroke-width="2" />
+  <text x="640" y="638" text-anchor="middle" fill="#FEF08A" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">CENTER: JAW ON FLOOR • SIDES: SMUG ICE CREAM GRIN!</text>
+</svg>

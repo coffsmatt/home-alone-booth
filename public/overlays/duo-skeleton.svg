@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Electrified Sink Skeleton duo pose guide">
+  <g stroke="#38BDF8" stroke-opacity="0.6" stroke-width="3.5" stroke-linecap="round">
+    <path d="M230 72 V34 H268" /><path d="M1050 72 V34 H1012" />
+    <path d="M230 648 V686 H268" /><path d="M1050 648 V686 H1012" />
+  </g>
+  <rect x="330" y="64" width="620" height="44" rx="22" fill="#0C4A6E" fill-opacity="0.9" stroke="#38BDF8" stroke-width="2.2" />
+  <text x="640" y="92" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">ELECTRIFIED SINK! — LEFT: ZAPPED • RIGHT: SHOCKED!</text>
+  <!-- Lightning bolts -->
+  <path d="M476 122 L456 164 L484 164 L464 206" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse cx="486" cy="306" rx="92" ry="112" stroke="#38BDF8" stroke-width="4.5" stroke-dasharray="14 8" />
+  <path d="M300 720 C310 550 364 468 486 468 C570 468 618 518 640 594" stroke="#38BDF8" stroke-width="4.5" stroke-dasharray="14 8" />
+  <ellipse cx="794" cy="306" rx="92" ry="112" stroke="#FEF08A" stroke-width="4.5" stroke-dasharray="14 8" />
+  <path d="M980 720 C970 550 916 468 794 468 C710 468 662 518 640 594" stroke="#FEF08A" stroke-width="4.5" stroke-dasharray="14 8" />
+  <rect x="414" y="612" width="452" height="40" rx="20" fill="#0F172A" fill-opacity="0.84" stroke="#38BDF8" stroke-width="2" />
+  <text x="640" y="638" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">LEFT: JAW-DROPPED SCREAM • RIGHT: JUMP BACK!</text>
+</svg>

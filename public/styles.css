@@ -616,14 +616,15 @@ kbd {
   box-shadow: 0 0 0 2px rgba(253, 224, 71, 0.22);
 }
 
-/* Pose Cards Grid */
+/* Pose Cards Grid (3x2 for 5-6 fan-favorite choices) */
 .pose-cards {
-  width: min(1440px, 96vw);
+  width: min(1380px, 96vw);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.4vw, 20px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.15vw, 16px);
   flex: 1 1 auto;
-  max-height: 52vh;
+  max-height: 55vh;
+  align-content: center;
 }
 
 .pose-cards.pose-cards--three {
@@ -688,22 +689,22 @@ kbd {
   flex-direction: column;
   align-items: stretch;
   text-align: left;
-  padding: clamp(15px, 1.8vw, 24px);
-  border-radius: 24px;
+  padding: clamp(11px, 1.2vw, 16px);
+  border-radius: 18px;
   background: linear-gradient(180deg, rgba(16, 30, 56, 0.90) 0%, rgba(9, 17, 34, 0.94) 100%);
-  border: 2.5px solid rgba(253, 224, 71, 0.34);
+  border: 2px solid rgba(253, 224, 71, 0.34);
   color: var(--ivory);
   font-family: var(--font-sans);
   cursor: pointer;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
   transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
 }
 
 .pose-card:hover,
 .pose-card:focus-visible {
-  transform: translateY(-6px) scale(1.015);
+  transform: translateY(-4px) scale(1.015);
   border-color: var(--gold-bright);
-  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(253, 224, 71, 0.25);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(253, 224, 71, 0.25);
   background: linear-gradient(180deg, rgba(24, 43, 79, 0.96) 0%, rgba(12, 23, 45, 0.98) 100%);
   outline: none;
 }
@@ -716,27 +717,27 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .hotkey-badge {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
   color: #1c1003;
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: 1.15rem;
   font-weight: 900;
-  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.38);
+  box-shadow: 0 5px 12px rgba(245, 158, 11, 0.38);
 }
 
 .player-badge {
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -768,38 +769,36 @@ kbd {
 
 .pose-card__art {
   width: 100%;
-  flex: 1 1 auto;
-  min-height: 84px;
-  max-height: 145px;
-  border-radius: 14px;
+  height: 62px;
+  border-radius: 10px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px;
-  margin-bottom: 12px;
+  padding: 4px;
+  margin-bottom: 8px;
 }
 
 .pose-card__art svg {
   width: 100%;
   height: 100%;
-  max-height: 125px;
+  max-height: 54px;
 }
 
 .pose-card__title {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 1.38vw, 1.35rem);
+  font-size: clamp(0.92rem, 1.15vw, 1.12rem);
   font-weight: 900;
-  line-height: 1.2;
+  line-height: 1.18;
   color: var(--gold-bright);
 }
 
 .pose-card__desc {
   margin: 0;
-  font-size: clamp(0.84rem, 1.02vw, 0.98rem);
-  line-height: 1.42;
+  font-size: clamp(0.76rem, 0.88vw, 0.86rem);
+  line-height: 1.35;
   color: var(--muted);
 }
 

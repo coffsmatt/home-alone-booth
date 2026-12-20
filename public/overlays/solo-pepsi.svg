@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Fuller's Pepsi Smile pose guide">
+  <g stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round">
+    <path d="M350 72 V34 H388" /><path d="M930 72 V34 H892" />
+    <path d="M350 648 V686 H388" /><path d="M930 648 V686 H892" />
+  </g>
+  <rect x="336" y="64" width="608" height="44" rx="22" fill="#0C4A6E" fill-opacity="0.88" stroke="#7DD3FC" stroke-width="2.2" />
+  <text x="640" y="92" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">FULLER'S PEPSI SMILE — KNOWING MISCHIEVOUS SMIRK!</text>
+  <ellipse cx="640" cy="288" rx="110" ry="132" fill="#38BDF8" fill-opacity="0.08" stroke="#7DD3FC" stroke-width="5" stroke-dasharray="14 8" />
+  <circle cx="598" cy="268" r="26" stroke="#FEF08A" stroke-width="3.5" stroke-opacity="0.65" />
+  <circle cx="682" cy="268" r="26" stroke="#FEF08A" stroke-width="3.5" stroke-opacity="0.65" />
+  <line x1="624" y1="268" x2="656" y2="268" stroke="#FEF08A" stroke-width="3.5" stroke-opacity="0.65" />
+  <path d="M406 720 C414 550 470 462 640 462 C810 462 866 550 874 720" stroke="#7DD3FC" stroke-width="5" stroke-dasharray="14 8" />
+  <rect x="424" y="612" width="432" height="40" rx="20" fill="#0F172A" fill-opacity="0.84" stroke="#7DD3FC" stroke-width="2" />
+  <text x="640" y="638" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">RAISE A DRINK &amp; GIVE A CHEEKY SIDE-EYE SMILE!</text>
+</svg>

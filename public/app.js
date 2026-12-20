@@ -27,6 +27,8 @@
     'aussie-housewarming': 'Aussie BBQ',
     'vhs-store': '90s Video Store',
     'ohkay-driveway': 'Oh-Kay Van',
+    'plaza-hotel': 'Plaza Hotel',
+    'central-park': 'Central Park',
   };
 
   const POSE_MODES = {
@@ -94,6 +96,36 @@
         <circle cx="136" cy="60" r="8" fill="#FDE047" fill-opacity="0.45" stroke="#FEF08A" stroke-width="2"/>
         <path d="M128 56 L118 48 M128 60 L116 60 M128 64 L118 72 M144 56 L154 48 M144 60 L156 60 M144 64 L154 72" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/>
         <path d="M68 132 C72 102 88 92 116 92 C144 92 160 102 164 132" stroke="#FCA5A5" stroke-width="3"/>
+      </svg>`,
+    },
+    'solo-concierge': {
+      group: '1',
+      badge: 'HA2 10/10',
+      badgeColor: 'red',
+      label: "Tim Curry's Sinister Grin",
+      desc: 'Plaza Hotel concierge coat & bow tie — flash Mr. Hector’s legendary wicked Grinch grin!',
+      overlay: 'overlays/solo-concierge.svg',
+      coach: 'Lean in slightly & flash your widest, most wicked Tim Curry grin!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <ellipse cx="120" cy="54" rx="25" ry="29" fill="#EF4444" fill-opacity="0.2" stroke="#FDE047" stroke-width="2.8"/>
+        <path d="M104 64 Q120 78 136 64" stroke="#FEF08A" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M110 92 L120 98 L130 92 L120 86 Z" fill="#FDE047" fill-opacity="0.7"/>
+        <path d="M72 132 C76 102 92 92 120 92 C148 92 164 102 168 132" stroke="#FDE047" stroke-width="2.8"/>
+      </svg>`,
+    },
+    'solo-pepsi': {
+      group: '1',
+      badge: 'HA1 Cult Hit',
+      badgeColor: 'blue',
+      label: "Fuller's Pepsi Smile",
+      desc: 'Retro glasses, cozy holiday sweater & a frosted Pepsi — give us Fuller’s knowing smirk!',
+      overlay: 'overlays/solo-pepsi.svg',
+      coach: 'Raise a drink & give a cheeky, knowing Fuller side-eye smile!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <ellipse cx="114" cy="54" rx="24" ry="28" fill="#38BDF8" fill-opacity="0.2" stroke="#7DD3FC" stroke-width="2.8"/>
+        <circle cx="104" cy="50" r="8" stroke="#FEF08A" stroke-width="2.2"/><circle cx="124" cy="50" r="8" stroke="#FEF08A" stroke-width="2.2"/>
+        <rect x="162" y="54" width="24" height="46" rx="4" fill="#38BDF8" fill-opacity="0.28" stroke="#7DD3FC" stroke-width="2.4"/>
+        <line x1="176" y1="54" x2="184" y2="34" stroke="#FCA5A5" stroke-width="2.5" stroke-linecap="round"/>
       </svg>`,
     },
 
@@ -167,6 +199,34 @@
         <text x="54" y="100" text-anchor="middle" fill="#FEF08A" font-size="10" font-weight="900">M</text>
       </svg>`,
     },
+    'duo-bricks': {
+      group: '2',
+      badge: 'HA2 10/10',
+      badgeColor: 'red',
+      label: 'Suck Brick, Kid! (4 Bricks)',
+      desc: 'One dazed bandit dodging tumbling NYC bricks while their partner ducks in total horror!',
+      overlay: 'overlays/duo-bricks.svg',
+      coach: 'Left: cross-eyed dazed look! Right: duck and cringe out of the way!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <rect x="64" y="14" width="32" height="16" rx="3" transform="rotate(-12 64 14)" fill="#EF4444" fill-opacity="0.45" stroke="#FCA5A5" stroke-width="2"/>
+        <circle cx="84" cy="68" r="20" fill="#FB923C" fill-opacity="0.22" stroke="#FDBA74" stroke-width="2.6"/>
+        <circle cx="158" cy="76" r="20" fill="#FDE047" fill-opacity="0.18" stroke="#FDE047" stroke-width="2.6"/>
+      </svg>`,
+    },
+    'duo-skeleton': {
+      group: '2',
+      badge: 'HA2 10/10',
+      badgeColor: 'blue',
+      label: 'Electrified Sink Skeleton!',
+      desc: 'Cartoon electric shock — wild hair, blue lightning arcs & glowing X-ray shimmer!',
+      overlay: 'overlays/duo-skeleton.svg',
+      coach: 'Left: jaw-dropped electric scream! Right: jump back in shock!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <path d="M84 10 L72 34 L88 34 L76 54" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="84" cy="74" r="19" fill="#38BDF8" fill-opacity="0.25" stroke="#7DD3FC" stroke-width="2.6"/>
+        <circle cx="158" cy="74" r="19" fill="#FDE047" fill-opacity="0.18" stroke="#FEF08A" stroke-width="2.6"/>
+      </svg>`,
+    },
 
     // ── 3 People (Trio) ──
     'trio-bandits': {
@@ -180,12 +240,9 @@
       art: `<svg viewBox="0 0 240 135" fill="none">
         <path d="M40 46 C42 28 54 20 68 21 C82 22 92 30 93 46 Z" fill="#F59E0B" fill-opacity="0.35" stroke="#FDE047" stroke-width="2.5"/>
         <circle cx="66" cy="64" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FDE047" stroke-width="2.5"/>
-        <path d="M30 132 C34 98 46 86 68 86 C86 86 96 96 102 112" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M148 42 C150 22 162 14 176 15 C190 16 200 26 201 42 Z" fill="#F59E0B" fill-opacity="0.35" stroke="#FDE047" stroke-width="2.5"/>
         <circle cx="174" cy="60" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FDE047" stroke-width="2.5"/>
-        <path d="M210 132 C206 96 194 84 172 84 C154 84 144 94 138 110" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
         <circle cx="120" cy="76" r="19" fill="#EF4444" fill-opacity="0.28" stroke="#FCA5A5" stroke-width="3"/>
-        <path d="M88 132 C92 106 104 98 120 98 C136 98 148 106 152 132" fill="#EF4444" fill-opacity="0.16" stroke="#FCA5A5" stroke-width="2.5"/>
       </svg>`,
     },
     'trio-showdown': {
@@ -200,8 +257,6 @@
         <circle cx="62" cy="54" r="16" fill="#F59E0B" fill-opacity="0.18" stroke="#FDE047" stroke-width="2.3"/>
         <circle cx="178" cy="54" r="16" fill="#F59E0B" fill-opacity="0.18" stroke="#FDE047" stroke-width="2.3"/>
         <circle cx="120" cy="68" r="21" fill="#22C55E" fill-opacity="0.26" stroke="#86EFAC" stroke-width="3"/>
-        <path d="M82 132 C86 102 98 92 120 92 C142 92 154 102 158 132" fill="#22C55E" fill-opacity="0.18" stroke="#86EFAC" stroke-width="3"/>
-        <path d="M98 112 H142" stroke="#86EFAC" stroke-width="4" stroke-linecap="round"/>
       </svg>`,
     },
     'trio-flight': {
@@ -216,8 +271,6 @@
         <circle cx="64" cy="64" r="17" fill="#38BDF8" fill-opacity="0.2" stroke="#7DD3FC" stroke-width="2.5"/>
         <circle cx="120" cy="54" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FEF08A" stroke-width="2.5"/>
         <circle cx="176" cy="64" r="17" fill="#38BDF8" fill-opacity="0.2" stroke="#7DD3FC" stroke-width="2.5"/>
-        <path d="M36 132 C40 100 50 90 64 90 M176 90 C190 90 200 100 204 132 M90 132 C94 94 104 82 120 82 C136 82 146 94 150 132" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M22 30 H52 M186 26 H218" stroke="#FEF08A" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5"/>
       </svg>`,
     },
     'trio-sled': {
@@ -235,14 +288,91 @@
         <path d="M40 110 Q120 128 200 110" stroke="#FDE047" stroke-width="4" stroke-linecap="round"/>
       </svg>`,
     },
+    'trio-roomservice': {
+      group: '3',
+      badge: 'HA2 Classic',
+      badgeColor: 'red',
+      label: '$967 Room Service Bill!',
+      desc: 'Center guest horrified by the giant hotel receipt while the other two smugly eat sundaes & pizza!',
+      overlay: 'overlays/trio-roomservice.svg',
+      coach: 'Center: jaw on the floor! Sides: smug ice cream & bathrobe grins!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="64" cy="62" r="16" fill="#22C55E" fill-opacity="0.2" stroke="#86EFAC" stroke-width="2.4"/>
+        <circle cx="120" cy="52" r="18" fill="#EF4444" fill-opacity="0.22" stroke="#FCA5A5" stroke-width="2.6"/>
+        <circle cx="176" cy="62" r="16" fill="#22C55E" fill-opacity="0.2" stroke="#86EFAC" stroke-width="2.4"/>
+        <rect x="104" y="84" width="32" height="40" rx="4" fill="#FEF08A" fill-opacity="0.22" stroke="#FDE047" stroke-width="2"/>
+        <text x="120" y="109" text-anchor="middle" fill="#FEF08A" font-size="10" font-weight="900">$967</text>
+      </svg>`,
+    },
+    'trio-polka': {
+      group: '3',
+      badge: 'Gus Polinski',
+      badgeColor: 'gold',
+      label: 'Polka Kings of the Midwest',
+      desc: 'John Candy’s legendary traveling polka band — winter parkas, accordions & brass horns ("Big in Sheboygan!").',
+      overlay: 'overlays/trio-flight.svg',
+      coach: 'Squeeze in close & play imaginary accordion, trumpet & clarinet with big grins!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="66" cy="58" r="17" fill="#F59E0B" fill-opacity="0.22" stroke="#FDE047" stroke-width="2.4"/>
+        <circle cx="120" cy="52" r="19" fill="#F59E0B" fill-opacity="0.26" stroke="#FEF08A" stroke-width="2.6"/>
+        <circle cx="174" cy="58" r="17" fill="#F59E0B" fill-opacity="0.22" stroke="#FDE047" stroke-width="2.4"/>
+        <rect x="96" y="88" width="48" height="28" rx="5" fill="#EF4444" fill-opacity="0.28" stroke="#FCA5A5" stroke-width="2.2"/>
+      </svg>`,
+    },
 
     // ── Group (4+) ──
+    'group-plaza': {
+      group: 'group',
+      badge: 'HA2 10/10',
+      badgeColor: 'red',
+      label: 'Plaza Hotel Staff Surrender!',
+      desc: 'Fancy hotel concierges & bellmen dropping to their knees with hands up while the gangster movie plays!',
+      overlay: 'overlays/group-plaza.svg',
+      coach: 'Crouch low, throw both hands in the air & give us terrified surrender faces!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="58" cy="64" r="15" stroke="#FDE047" stroke-width="2.4" fill="#EF4444" fill-opacity="0.2"/>
+        <circle cx="120" cy="58" r="17" stroke="#FEF08A" stroke-width="2.6" fill="#EF4444" fill-opacity="0.25"/>
+        <circle cx="182" cy="64" r="15" stroke="#FDE047" stroke-width="2.4" fill="#EF4444" fill-opacity="0.2"/>
+        <path d="M36 44 V72 M80 44 V72 M160 44 V72 M204 44 V72" stroke="#FEF08A" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`,
+    },
+    'group-mannequin': {
+      group: 'group',
+      badge: 'HA1 Classic',
+      badgeColor: 'blue',
+      label: 'Dancing Mannequin Party!',
+      desc: 'Strike stiff, goofy frozen party poses alongside the Michael Jordan cutout on a toy train track!',
+      overlay: 'overlays/group-family.svg',
+      coach: 'Freeze in hilarious stiff, awkward mannequin dance poses!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="56" cy="58" r="15" stroke="#7DD3FC" stroke-width="2.4" fill="#38BDF8" fill-opacity="0.18"/>
+        <circle cx="120" cy="48" r="18" stroke="#FDE047" stroke-width="2.6" fill="#F59E0B" fill-opacity="0.2"/>
+        <circle cx="184" cy="58" r="15" stroke="#7DD3FC" stroke-width="2.4" fill="#38BDF8" fill-opacity="0.18"/>
+        <path d="M34 114 H206" stroke="#FDE047" stroke-width="3" stroke-dasharray="8 6"/>
+      </svg>`,
+    },
+    'group-filthy': {
+      group: 'group',
+      badge: 'Noir Comedy',
+      badgeColor: 'red',
+      label: 'Keep the Change, Ya Filthy Animals',
+      desc: '1990s noir gangster-comedy cast — fedoras, holiday sweaters, Little Nero’s pizza & tough-guy smirks!',
+      overlay: 'overlays/group-filthy.svg',
+      coach: 'Give us your best 1990s gangster smirks, raised eyebrows & finger guns!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <path d="M52 46 H108 M62 46 L68 30 H92 L98 46" stroke="#FDE047" stroke-width="2.5"/>
+        <path d="M132 46 H188 M142 46 L148 30 H172 L178 46" stroke="#FDE047" stroke-width="2.5"/>
+        <circle cx="80" cy="66" r="16" fill="#EF4444" fill-opacity="0.18" stroke="#FCA5A5" stroke-width="2.4"/>
+        <circle cx="160" cy="66" r="16" fill="#EF4444" fill-opacity="0.18" stroke="#FCA5A5" stroke-width="2.4"/>
+        <circle cx="120" cy="76" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FEF08A" stroke-width="2.6"/>
+      </svg>`,
+    },
     'group-family': {
       group: 'group',
       badge: '4+ Group',
       badgeColor: 'green',
-      label: 'Family Group Shot with Buzz & Siblings',
-      desc: 'Wide chaotic holiday portrait — front person crosses arms with a smug scowl while everyone pulls funny faces.',
+      label: 'Family Shot with Buzz & Siblings',
+      desc: 'Chaotic holiday portrait — front person crosses arms with a smug scowl while everyone pulls funny faces.',
       overlay: 'overlays/group-family.svg',
       coach: 'Front person cross arms & scowl — everyone else crowd in with funny faces!',
       art: `<svg viewBox="0 0 240 135" fill="none">
@@ -251,8 +381,6 @@
         <circle cx="156" cy="46" r="15" stroke="#FDE047" stroke-width="2.2" fill="#FDE047" fill-opacity="0.14"/>
         <circle cx="192" cy="62" r="14" stroke="#FDE047" stroke-width="2.2" fill="#FDE047" fill-opacity="0.14"/>
         <circle cx="120" cy="68" r="20" fill="#22C55E" fill-opacity="0.24" stroke="#86EFAC" stroke-width="3"/>
-        <path d="M82 132 C86 102 98 92 120 92 C142 92 154 102 158 132" fill="#22C55E" fill-opacity="0.18" stroke="#86EFAC" stroke-width="3"/>
-        <path d="M96 112 H144" stroke="#86EFAC" stroke-width="4" stroke-linecap="round"/>
       </svg>`,
     },
     'group-housewarming': {
@@ -268,35 +396,20 @@
         <circle cx="94" cy="52" r="15" stroke="#FCA5A5" stroke-width="2.4" fill="#EF4444" fill-opacity="0.2"/>
         <circle cx="146" cy="52" r="15" stroke="#86EFAC" stroke-width="2.4" fill="#22C55E" fill-opacity="0.2"/>
         <circle cx="188" cy="64" r="14" stroke="#7DD3FC" stroke-width="2.4" fill="#38BDF8" fill-opacity="0.2"/>
-        <path d="M30 132 C34 100 50 90 120 90 C190 90 206 100 210 132" fill="#FDE047" fill-opacity="0.1" stroke="#FDE047" stroke-width="2.5"/>
-        <path d="M120 14 L123 24 L133 24 L125 30 L128 40 L120 34 L112 40 L115 30 L107 24 L117 24 Z" fill="#FDE047" fill-opacity="0.7"/>
-      </svg>`,
-    },
-    'group-filthy': {
-      group: 'group',
-      badge: '4+ Group',
-      badgeColor: 'red',
-      label: 'Keep the Change, Ya Filthy Animals',
-      desc: '1990s noir gangster-comedy cast — fedoras, holiday sweaters, Little Nero’s pizza & tough-guy smirks!',
-      overlay: 'overlays/group-filthy.svg',
-      coach: 'Give us your best 1990s gangster smirks, raised eyebrows & finger guns!',
-      art: `<svg viewBox="0 0 240 135" fill="none">
-        <path d="M52 46 H108 M62 46 L68 30 H92 L98 46" stroke="#FDE047" stroke-width="2.5"/>
-        <path d="M132 46 H188 M142 46 L148 30 H172 L178 46" stroke="#FDE047" stroke-width="2.5"/>
-        <circle cx="80" cy="66" r="16" fill="#EF4444" fill-opacity="0.18" stroke="#FCA5A5" stroke-width="2.4"/>
-        <circle cx="160" cy="66" r="16" fill="#EF4444" fill-opacity="0.18" stroke="#FCA5A5" stroke-width="2.4"/>
-        <circle cx="120" cy="76" r="18" fill="#FDE047" fill-opacity="0.2" stroke="#FEF08A" stroke-width="2.6"/>
       </svg>`,
     },
   };
 
   const LOADING_MESSAGES = [
-    'Setting the booby traps…',
-    'Toasting the beanie…',
-    'Heating up the doorknob…',
-    'Scattering the Micro Machines…',
-    'Checking the passport count…',
-    'Fluffing the pillow feathers…',
+    'Hiding Buzz’s tarantula…',
+    'Dodging four falling bricks…',
+    'Practising Tim Curry’s sinister grin…',
+    'Telling Fuller to go easy on the Pepsi…',
+    'Ordering $967 of Plaza Hotel room service…',
+    'Tipping Cedric with a stick of chewing gum…',
+    'Spooling up the Talkboy cassette…',
+    'Checking if Uncle Frank paid for the pizza…',
+    'Polishing the Michael Jordan cutout…',
     'Printing your movie poster…',
   ];
 
@@ -1137,7 +1250,7 @@
                 ? (idx + 1) % GROUP_ORDER.length
                 : (idx - 1 + GROUP_ORDER.length) % GROUP_ORDER.length;
             selectGroup(GROUP_ORDER[nextIdx]);
-          } else if (key === '1' || key === '2' || key === '3' || key === '4') {
+          } else if (key >= '1' && key <= '6') {
             const poses = getPosesForGroup(state.selectedGroup);
             const chosen = poses[Number(key) - 1];
             if (chosen) {

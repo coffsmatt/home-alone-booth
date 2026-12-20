@@ -14,49 +14,61 @@ const PUBLIC_DIR = path.resolve(__dirname, 'public');
 const ALLOWED_POSE_MODES = new Set([
   // 1 Person (Solo)
   'solo-scream',
+  'solo-tarantula',
+  'solo-concierge',
+  'solo-pepsi',
   'solo-trapmaster',
   'solo-boss',
-  'solo-tarantula',
   // 2 People (Duo)
   'split-bandits',
-  'duo-sneak',
-  'duo-busted',
+  'duo-bricks',
+  'duo-skeleton',
   'duo-doorknob',
+  'duo-busted',
+  'duo-sneak',
   // 3 People (Trio)
   'trio-bandits',
+  'trio-roomservice',
+  'trio-polka',
   'trio-showdown',
-  'trio-flight',
   'trio-sled',
+  'trio-flight',
   // Group (4+)
+  'group-plaza',
+  'group-mannequin',
+  'group-filthy',
   'group-family',
   'group-housewarming',
-  'group-filthy',
 ]);
 
 const BACKGROUND_KEYS = [
   'snowy-house',
+  'plaza-hotel',
   'nyc-plaza',
   'booby-living-room',
-  'airport-dash',
+  'central-park',
   'toy-chest',
-  'aussie-housewarming',
+  'airport-dash',
   'vhs-store',
   'ohkay-driveway',
+  'aussie-housewarming',
 ];
 
 const ALLOWED_BACKGROUNDS = new Set(['random', ...BACKGROUND_KEYS]);
 
 const COMEDY_TAGLINES = [
-  '55 YEARS OLD. NEW HOUSE. STILL NO ADULT SUPERVISION.',
-  'HE BOUGHT A NEW HOUSE. THEY BOUGHT THEMSELVES A PROBLEM.',
-  'THE FAMILY IS OVER… WHETHER HE LIKES IT OR NOT!',
+  'MERRY CHRISTMAS, YA FILTHY ANIMAL!',
   'KEEP THE CHANGE, YA FILTHY PARTY ANIMALS!',
-  'ONE NEW HOUSE. ZERO QUIET NEIGHBORS.',
-  'THIS HOLIDAY SEASON, NOBODY IS LEAVING EARLY!',
-  'BIGGER HOUSE. BIGGER TRAPS. SAME OLD TROUBLE.',
-  'FORGET THE HOUSEWARMING GIFT — BRING A HELMET!',
-  '55 AND THRIVING… THE WET BANDITS NEVER STOOD A CHANCE!',
-  'THE PARTY’S AT MATT’S — WATCH YOUR STEP ON THE PORCH!',
+  'BUZZ, YOUR GIRLFRIEND… WOOF!',
+  'TWO SCOOPS? MAKE IT THREE. I’M NOT DRIVING.',
+  'FULLER! GO EASY ON THE PEPSI!',
+  'WOW! WHAT A HOLE!',
+  'SUCK BRICK, KID!',
+  'THIS IS MATT’S NEW HOUSE. HE HAS TO DEFEND IT.',
+  'WE’RE BIG IN SHEBOYGAN!',
+  '55 YEARS OLD. NEW HOUSE. STILL NO ADULT SUPERVISION.',
+  'THE $967 ROOM SERVICE BILL IS ON UNCLE FRANK.',
+  'I FORGOT MY READING GLASSES… AND MY FAMILY!',
 ];
 
 const ALLOWED_MIME_TYPES = new Set([
@@ -183,6 +195,10 @@ const BACKGROUND_PROMPTS = {
     'BACKGROUND LAYER (1990s RETRO VIDEO RENTAL STORE): An authentic, glowing 1990s blue-and-gold video rental store (Blockbuster-era nostalgia) packed with aisles of VHS movie cases, glowing neon "NEW RELEASES" signs, festive Christmas tinsel draped over the shelves, and a small playful yellow retro sticker in the corner reading "BE KIND, PLEASE REWIND".',
   'ohkay-driveway':
     'BACKGROUND LAYER (OH-KAY PLUMBING VAN SNOWY DRIVEWAY): A snowy 1990s suburban driveway at night in front of a glowing lit-up brick house, featuring the iconic beat-up white panel van with "OH-KAY PLUMBING & HEATING" painted on the side, warm headlights blazing through falling snow, and icy snow-covered front steps.',
+  'plaza-hotel':
+    'BACKGROUND LAYER (THE PLAZA HOTEL NEW YORK AT CHRISTMAS): Opulent, glittering 1990s luxury lobby of The Plaza Hotel in New York City decorated for Christmas — towering gold-and-crimson Christmas trees, grand crystal chandeliers, polished marble columns, ornate brass bellman luggage carts, and warm golden holiday elegance.',
+  'central-park':
+    'BACKGROUND LAYER (CENTRAL PARK PIGEONS AT TWILIGHT): Iconic snowy evening in New York\'s Central Park — snow-dusted stone archways and vintage streetlamps glowing against the sparkling Manhattan skyline, with a hilarious swirling cloud of friendly winter pigeons fluttering dramatically through the snow.',
 };
 
 function resolveBackground(backgroundMode) {
@@ -250,6 +266,20 @@ function buildPosterPrompt(poseMode, backgroundKey) {
       '- Perched playfully right on their cheek or shoulder is a dramatic, fuzzy, slightly oversized tarantula spider (like Buzz\'s escaped pet tarantula!) casting a funny shadow while Christmas lights twinkle behind them.',
     ].join('\n'),
 
+    'solo-concierge': [
+      'FOREGROUND SCENE (TIM CURRY\'S SINISTER CONCIERGE GRIN — 1-PERSON HA2 PARODY):',
+      '- Feature the SINGLE person from the attached photo dressed as an opulent 1990s Plaza Hotel concierge (Mr. Hector) in a sharp burgundy-and-gold double-breasted tuxedo coat with brass buttons and crisp white bow tie.',
+      '- Preserve their exact face and exaggerate their wicked, suspicious, overly polite Grinch-like sinister grin as they lean slightly forward holding a suspicious silver hotel tray and a glowing "STOLEN CREDIT CARD" slip.',
+      '- Dramatic warm hotel chandelier rim-lighting makes their mischievous scheming expression unforgettable.',
+    ].join('\n'),
+
+    'solo-pepsi': [
+      'FOREGROUND SCENE (FULLER\'S MISCHIEVOUS PEPSI SMILE — 1-PERSON HA1 CULT CLASSIC):',
+      '- Feature the SINGLE person from the attached photo in a hilarious knowing close-up portrait parodying Fuller McCallister.',
+      '- Preserve their exact face and mischievous, wide-eyed, cheeky knowing smirk, wearing a cozy 1990s red-and-green knit holiday sweater and playful retro oversized tortoiseshell glasses (if they aren\'t already wearing glasses).',
+      '- They are raising a tall, frosted glass of fizzy dark cola (Pepsi) with a striped straw right toward the camera while a half-eaten cheese pizza box sits beside them.',
+    ].join('\n'),
+
     // ── 2 PEOPLE (DUO) ────────────────────────────────────────────────────────
     'split-bandits': [
       'FOREGROUND SCENE (WET BANDITS BEFORE & AFTER — 2-PERSON VERTICAL SPLIT POSTER):',
@@ -278,6 +308,20 @@ function buildPosterPrompt(poseMode, backgroundKey) {
       '- Feature the TWO people from the attached photo dressed as bumbling Wet Bandits in dark winter coats, scarves, and knit beanies, mid-slapstick disaster!',
       '- One guest is dramatically recoiling with a comically shocked expression while blowing on their hand next to a glowing bright red-hot brass doorknob stamped with the letter "M".',
       '- The second guest stands right beside them with wide-eyed stunned shock as the top of their knit beanie smokes and glows from a cartoon-realistic blowtorch blast, with wisps of smoke curling upward.',
+    ].join('\n'),
+
+    'duo-bricks': [
+      'FOREGROUND SCENE (FOUR FALLING BRICKS — "SUCK BRICK, KID!" 2-PERSON HA2 SLAPSTICK):',
+      '- Feature the TWO people from the attached photo dressed as the Sticky Bandits in dark 1990s winter overcoats, scarves, and knit beanies.',
+      '- One guest looks hilariously dazed and dizzy with cartoon-realistic red bricks tumbling down through the snowy air right above their head (and a tiny puff of brick dust), while the second guest ducks dramatically out of the way looking exasperated and horrified!',
+      '- Crisp snowy night lighting and flying snow flurries make it look like a classic slapstick movie still.',
+    ].join('\n'),
+
+    'duo-skeleton': [
+      'FOREGROUND SCENE (THE ELECTRIFIED SINK SKELETON — 2-PERSON HA2 CARTOON COMEDY):',
+      '- Feature the TWO people from the attached photo dressed as bumbling winter burglars in dark coats.',
+      '- One guest is mid-slapstick electric shock — hair standing wildly straight up on end, glowing bright electric-blue cartoon lightning arcs crackling around their hands and a hilarious faint glowing X-ray skeleton shimmer across their torso while keeping their real shocked face 100% recognizable!',
+      '- The second guest stands right next to them recoiling backward with jaw-dropped comic terror.',
     ].join('\n'),
 
     // ── 3 PEOPLE (TRIO) ───────────────────────────────────────────────────────
@@ -310,6 +354,20 @@ function buildPosterPrompt(poseMode, backgroundKey) {
       '- Dynamic motion blur, spraying snow powder, flying gift ribbons, and dramatic cinema lighting make it feel like a blockbuster stunt shot.',
     ].join('\n'),
 
+    'trio-roomservice': [
+      'FOREGROUND SCENE ($967 ROOM SERVICE BILL! — 3-PERSON HA2 LUXURY COMEDY):',
+      '- Feature the THREE people from the attached photo in a hilarious Plaza Hotel room-service comedy scene.',
+      '- The CENTER person holds up a comically long, unfurling paper hotel receipt clearly reading "$967.43 ROOM SERVICE" with their jaw dropped in total horror!',
+      '- The TWO outer people stand smugly beside them dressed in plush white hotel bathrobes over holiday pajamas, happily digging into giant towering ice cream sundaes, silver cloche room-service platters, and a cheese pizza.',
+    ].join('\n'),
+
+    'trio-polka': [
+      'FOREGROUND SCENE (POLKA KINGS OF THE MIDWEST — 3-PERSON GUS POLINSKI CAMEO):',
+      '- Feature the THREE people from the attached photo as John Candy\'s legendary 1990s traveling polka band ("Very Big in Sheboygan!").',
+      '- Dress them in cozy oversized 1990s mustard/plaid winter parkas, earflap hats, and festive scarves, cheerfully playing a vintage accordion, a shiny brass tuba/trumpet, and a clarinet.',
+      '- Frame them squeezed warmly together in front of wooden band crates and twinkling holiday lights with joyful, deadpan comedic grins.',
+    ].join('\n'),
+
     // ── GROUP (4+) ────────────────────────────────────────────────────────────
     'group-family': [
       'FOREGROUND SCENE (CHAOTIC HOLIDAY FAMILY GROUP PORTRAIT):',
@@ -330,6 +388,18 @@ function buildPosterPrompt(poseMode, backgroundKey) {
       '- Feature ONLY the real people from the attached photo dressed as a hilariously dramatic 1990s holiday gangster-comedy movie cast (parodying "Angels with Filthy Souls")!',
       '- Dress everyone in sharp vintage fedoras, classy trench coats layered over festive Christmas sweaters, and dramatic smirks or raised-eyebrow gangster poses, holding a classic "LITTLE NERO\'S PIZZA" box and party glasses.',
       '- Add moody golden-and-crimson noir cinema lighting with playful confetti and glowing holiday lights behind them.',
+    ].join('\n'),
+
+    'group-plaza': [
+      'FOREGROUND SCENE (PLAZA HOTEL STAFF SURRENDER! — BIG GROUP HA2 CLASSIC):',
+      '- Feature ONLY the real people from the attached photo dressed as fancy 1990s Plaza Hotel staff (burgundy-and-gold concierge coats, pillbox bellman hats, and crisp hotel uniforms).',
+      '- Everyone is hilariously dropping low / raising both hands high in comical dramatic surrender with wide-eyed terrified expressions, while a glowing retro black-and-white gangster movie flickers on a vintage hotel TV behind them!',
+    ].join('\n'),
+
+    'group-mannequin': [
+      'FOREGROUND SCENE (DANCING MANNEQUIN CHRISTMAS PARTY! — BIG GROUP HA1 CLASSIC):',
+      '- Feature ONLY the real people from the attached photo throwing the ultimate fake 1990s Christmas house party!',
+      '- Dress everyone in colorful retro holiday sweaters and party hats striking hilariously stiff, goofy dancing poses next to a life-size cardboard cutout of a 1990s basketball legend on a miniature toy train track, surrounded by glowing string lights and party punch cups.',
     ].join('\n'),
   };
 

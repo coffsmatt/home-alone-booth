@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Marv and the Four Bricks duo pose guide">
+  <g stroke="#FDBA74" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round">
+    <path d="M230 72 V34 H268" /><path d="M1050 72 V34 H1012" />
+    <path d="M230 648 V686 H268" /><path d="M1050 648 V686 H1012" />
+  </g>
+  <rect x="336" y="64" width="608" height="44" rx="22" fill="#7C2D12" fill-opacity="0.88" stroke="#FDBA74" stroke-width="2.2" />
+  <text x="640" y="92" text-anchor="middle" fill="#FFEDD5" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">SUCK BRICK, KID! — LEFT: DAZED • RIGHT: DUCKING!</text>
+  <!-- Falling brick hint -->
+  <rect x="444" y="132" width="76" height="38" rx="6" transform="rotate(-12 444 132)" fill="#EF4444" fill-opacity="0.3" stroke="#FCA5A5" stroke-width="3" />
+  <ellipse cx="486" cy="306" rx="92" ry="112" stroke="#FDBA74" stroke-width="4.5" stroke-dasharray="14 8" />
+  <path d="M300 720 C310 550 364 468 486 468 C570 468 618 518 640 594" stroke="#FDBA74" stroke-width="4.5" stroke-dasharray="14 8" />
+  <ellipse cx="794" cy="322" rx="92" ry="112" stroke="#FDE047" stroke-width="4.5" stroke-dasharray="14 8" />
+  <path d="M980 720 C970 560 916 480 794 480 C710 480 662 526 640 594" stroke="#FDE047" stroke-width="4.5" stroke-dasharray="14 8" />
+  <rect x="418" y="612" width="444" height="40" rx="20" fill="#0F172A" fill-opacity="0.84" stroke="#FDBA74" stroke-width="2" />
+  <text x="640" y="638" text-anchor="middle" fill="#FFEDD5" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">LEFT: CROSS-EYED DAZED • RIGHT: DUCK &amp; CRINGE!</text>
+</svg>
