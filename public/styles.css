@@ -627,6 +627,11 @@ kbd {
   align-content: center;
 }
 
+.pose-cards.pose-cards--four {
+  width: min(1460px, 97vw);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .pose-cards.pose-cards--three {
   width: min(1160px, 94vw);
   grid-template-columns: repeat(3, minmax(0, 1fr));

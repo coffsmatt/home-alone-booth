@@ -227,6 +227,36 @@
         <circle cx="158" cy="74" r="19" fill="#FDE047" fill-opacity="0.18" stroke="#FEF08A" stroke-width="2.6"/>
       </svg>`,
     },
+    'duo-fishtruck': {
+      group: '2',
+      badge: 'HA2 Escape',
+      badgeColor: 'blue',
+      label: 'Escaping in the Fish Truck!',
+      desc: 'Marv & Harry poking their heads above crates of frozen fish & ice in the NYC seafood truck!',
+      overlay: 'overlays/duo-fishtruck.svg',
+      coach: 'Shiver, hold your nose & peek slyly above the frozen fish crates!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="86" cy="48" r="18" fill="#38BDF8" fill-opacity="0.22" stroke="#7DD3FC" stroke-width="2.6"/>
+        <circle cx="154" cy="48" r="18" fill="#38BDF8" fill-opacity="0.22" stroke="#7DD3FC" stroke-width="2.6"/>
+        <rect x="34" y="74" width="172" height="46" rx="8" fill="#0EA5E9" fill-opacity="0.18" stroke="#FDE047" stroke-width="2.4"/>
+        <path d="M62 96 Q84 82 106 96 Q84 110 62 96 Z M134 96 Q156 82 178 96 Q156 110 134 96 Z" stroke="#BAE6FD" stroke-width="2.2"/>
+      </svg>`,
+    },
+    'duo-dollhouse': {
+      group: '2',
+      badge: 'Toy Store',
+      badgeColor: 'gold',
+      label: 'Poking Out of the Dollhouse!',
+      desc: 'Marv & Harry hilariously crammed inside Duncan’s Toy Chest dollhouse with their heads poking out!',
+      overlay: 'overlays/duo-dollhouse.svg',
+      coach: 'Lean in close & peek out of the tiny dollhouse with cheeky grins!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <circle cx="92" cy="44" r="17" fill="#F472B6" fill-opacity="0.22" stroke="#F9A8D4" stroke-width="2.6"/>
+        <circle cx="148" cy="44" r="17" fill="#F472B6" fill-opacity="0.22" stroke="#F9A8D4" stroke-width="2.6"/>
+        <path d="M44 78 L120 46 L196 78" stroke="#FDE047" stroke-width="2.8"/>
+        <rect x="56" y="78" width="128" height="44" rx="6" fill="#F472B6" fill-opacity="0.16" stroke="#F9A8D4" stroke-width="2.4"/>
+      </svg>`,
+    },
 
     // ── 3 People (Trio) ──
     'trio-bandits': {
@@ -396,6 +426,22 @@
         <circle cx="94" cy="52" r="15" stroke="#FCA5A5" stroke-width="2.4" fill="#EF4444" fill-opacity="0.2"/>
         <circle cx="146" cy="52" r="15" stroke="#86EFAC" stroke-width="2.4" fill="#22C55E" fill-opacity="0.2"/>
         <circle cx="188" cy="64" r="14" stroke="#7DD3FC" stroke-width="2.4" fill="#38BDF8" fill-opacity="0.2"/>
+      </svg>`,
+    },
+    'group-polka-van': {
+      group: 'group',
+      badge: 'Budget Van',
+      badgeColor: 'gold',
+      label: 'Inside the Budget Polka Van!',
+      desc: 'Crammed inside Gus Polinski’s Budget moving van with accordions, brass horns & winter parkas!',
+      overlay: 'overlays/group-polka-van.svg',
+      coach: 'Squeeze into the van & play air accordion, trumpet or clarinet with huge grins!',
+      art: `<svg viewBox="0 0 240 135" fill="none">
+        <rect x="24" y="18" width="192" height="100" rx="12" fill="#F59E0B" fill-opacity="0.1" stroke="#FDE047" stroke-width="2.4"/>
+        <circle cx="64" cy="62" r="15" stroke="#FEF08A" stroke-width="2.2" fill="#F59E0B" fill-opacity="0.22"/>
+        <circle cx="120" cy="54" r="17" stroke="#FDE047" stroke-width="2.4" fill="#EF4444" fill-opacity="0.22"/>
+        <circle cx="176" cy="62" r="15" stroke="#FEF08A" stroke-width="2.2" fill="#F59E0B" fill-opacity="0.22"/>
+        <text x="120" y="106" text-anchor="middle" fill="#FEF08A" font-size="11" font-weight="900" font-family="system-ui">BUDGET VAN</text>
       </svg>`,
     },
   };
@@ -794,6 +840,7 @@
     const poses = getPosesForGroup(state.selectedGroup);
     dom.poseCardsGrid.classList.toggle('pose-cards--two', poses.length === 2);
     dom.poseCardsGrid.classList.toggle('pose-cards--three', poses.length === 3);
+    dom.poseCardsGrid.classList.toggle('pose-cards--four', poses.length > 6);
     dom.poseCardsGrid.innerHTML = poses
       .map(
         (pose, idx) => `
@@ -1250,7 +1297,7 @@
                 ? (idx + 1) % GROUP_ORDER.length
                 : (idx - 1 + GROUP_ORDER.length) % GROUP_ORDER.length;
             selectGroup(GROUP_ORDER[nextIdx]);
-          } else if (key >= '1' && key <= '6') {
+          } else if (key >= '1' && key <= '8') {
             const poses = getPosesForGroup(state.selectedGroup);
             const chosen = poses[Number(key) - 1];
             if (chosen) {

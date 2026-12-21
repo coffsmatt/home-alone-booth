@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Escaping in the Fish Truck duo pose guide">
+  <g stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round">
+    <path d="M230 72 V34 H268" /><path d="M1050 72 V34 H1012" />
+    <path d="M230 648 V686 H268" /><path d="M1050 648 V686 H1012" />
+  </g>
+  <rect x="318" y="64" width="644" height="44" rx="22" fill="#0C4A6E" fill-opacity="0.88" stroke="#7DD3FC" stroke-width="2.2" />
+  <text x="640" y="92" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">FISH TRUCK ESCAPE! — POKE YOUR HEADS ABOVE THE CRATES!</text>
+  <!-- Left & Right Bandit Heads -->
+  <ellipse cx="490" cy="290" rx="88" ry="104" fill="#38BDF8" fill-opacity="0.08" stroke="#7DD3FC" stroke-width="4.5" stroke-dasharray="14 8" />
+  <ellipse cx="790" cy="290" rx="88" ry="104" fill="#38BDF8" fill-opacity="0.08" stroke="#7DD3FC" stroke-width="4.5" stroke-dasharray="14 8" />
+  <!-- Wooden Fish Crates Line -->
+  <rect x="270" y="420" width="740" height="170" rx="16" fill="#0EA5E9" fill-opacity="0.08" stroke="#FDE047" stroke-width="4" stroke-dasharray="14 8" />
+  <text x="640" y="514" text-anchor="middle" fill="#BAE6FD" font-family="system-ui, sans-serif" font-weight="800" font-size="20" letter-spacing="2" opacity="0.7">FROZEN FISH CRATES</text>
+  <rect x="406" y="612" width="468" height="40" rx="20" fill="#0F172A" fill-opacity="0.84" stroke="#7DD3FC" stroke-width="2" />
+  <text x="640" y="638" text-anchor="middle" fill="#E0F2FE" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">SHIVER, HOLD YOUR NOSE &amp; LOOK SNEAKY!</text>
+</svg>

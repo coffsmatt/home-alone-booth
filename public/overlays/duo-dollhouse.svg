@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none" role="img" aria-label="Poking Out of the Dollhouse duo pose guide">
+  <g stroke="#FDE047" stroke-opacity="0.55" stroke-width="3.5" stroke-linecap="round">
+    <path d="M230 72 V34 H268" /><path d="M1050 72 V34 H1012" />
+    <path d="M230 648 V686 H268" /><path d="M1050 648 V686 H1012" />
+  </g>
+  <rect x="310" y="64" width="660" height="44" rx="22" fill="#831843" fill-opacity="0.88" stroke="#F9A8D4" stroke-width="2.2" />
+  <text x="640" y="92" text-anchor="middle" fill="#FCE7F3" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="1.4">TOY STORE DOLLHOUSE! — POKE YOUR HEADS OUT TOGETHER!</text>
+  <!-- Left & Right Heads Poking Out -->
+  <ellipse cx="505" cy="274" rx="84" ry="100" fill="#F472B6" fill-opacity="0.09" stroke="#F9A8D4" stroke-width="4.5" stroke-dasharray="14 8" />
+  <ellipse cx="775" cy="274" rx="84" ry="100" fill="#F472B6" fill-opacity="0.09" stroke="#F9A8D4" stroke-width="4.5" stroke-dasharray="14 8" />
+  <!-- Miniature Dollhouse Roof & Frame -->
+  <path d="M320 430 L640 330 L960 430" stroke="#FDE047" stroke-width="4.5" stroke-dasharray="12 8" />
+  <rect x="360" y="430" width="560" height="165" rx="12" fill="#F472B6" fill-opacity="0.06" stroke="#F9A8D4" stroke-width="4" stroke-dasharray="14 8" />
+  <rect x="410" y="612" width="460" height="40" rx="20" fill="#0F172A" fill-opacity="0.84" stroke="#F9A8D4" stroke-width="2" />
+  <text x="640" y="638" text-anchor="middle" fill="#FCE7F3" font-family="system-ui, sans-serif" font-weight="800" font-size="15" letter-spacing="1.2">LEAN IN CLOSE &amp; PEEK OUT WITH CHEEKY GRINS!</text>
+</svg>

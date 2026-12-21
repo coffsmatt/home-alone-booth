@@ -26,6 +26,8 @@ const ALLOWED_POSE_MODES = new Set([
   'duo-doorknob',
   'duo-busted',
   'duo-sneak',
+  'duo-fishtruck',
+  'duo-dollhouse',
   // 3 People (Trio)
   'trio-bandits',
   'trio-roomservice',
@@ -39,6 +41,7 @@ const ALLOWED_POSE_MODES = new Set([
   'group-filthy',
   'group-family',
   'group-housewarming',
+  'group-polka-van',
 ]);
 
 const BACKGROUND_KEYS = [
@@ -120,6 +123,16 @@ const POSE_TAGLINES = {
     'SILVER TUNA TONIGHT… WHAT COULD GO WRONG?',
     'TWO BURGLARS. ZERO BRAINS.',
   ],
+  'duo-fishtruck': [
+    'SOMETHING SMELLS FISHY IN NEW YORK!',
+    'THE STICKY BANDITS — FRESH OFF THE FISH TRUCK!',
+    'WE’RE OUT OF JAIL… AND SMELLING LIKE TUNA!',
+  ],
+  'duo-dollhouse': [
+    'BIGGEST BURGLARS IN THE SMALLEST HOUSE!',
+    'HIDING OUT AT DUNCAN’S TOY CHEST!',
+    'WE’RE NOT HOME ALONE… WE’RE IN THE DOLLHOUSE!',
+  ],
 
   // 3 People (Trio)
   'trio-bandits': [
@@ -178,6 +191,11 @@ const POSE_TAGLINES = {
     'ONE NEW HOUSE. FIFTY-FIVE YEARS. ZERO QUIET NEIGHBORS!',
     'MERRY CHRISTMAS & HAPPY 55TH — NOBODY IS HOME ALONE TONIGHT!',
     'THE BIGGEST HOUSEWARMING BLOCKBUSTER OF THE YEAR!',
+  ],
+  'group-polka-van': [
+    'INSIDE THE BUDGET VAN — VERY BIG IN SHEBOYGAN!',
+    'POLKA, POLKA, POLKA — ALL THE WAY TO MATT’S 55TH!',
+    'NO FLIGHTS LEFT? HOP IN THE BUDGET POLKA VAN!',
   ],
 };
 
@@ -511,6 +529,13 @@ function buildPosterPrompt(poseMode, backgroundKey) {
       'FOREGROUND SCENE (DANCING MANNEQUIN CHRISTMAS PARTY! — BIG GROUP HA1 CLASSIC):',
       '- Feature ONLY the real people from the attached photo throwing the ultimate fake 1990s Christmas house party!',
       '- Dress everyone in colorful retro holiday sweaters and party hats striking hilariously stiff, goofy dancing poses next to a life-size cardboard cutout of a 1990s basketball legend on a miniature toy train track, surrounded by glowing string lights and party punch cups.',
+    ].join('\n'),
+
+    'group-polka-van': [
+      'FOREGROUND SCENE (INSIDE THE BUDGET POLKA VAN — BIG GROUP HA1 ROAD-TRIP CLASSIC):',
+      '- Feature ONLY the real people from the attached photo crammed happily together inside the cozy wooden-slatted cargo back of a 1990s orange-and-white "BUDGET" rental moving van with Gus Polinski\'s polka band!',
+      '- Dress everyone in cozy 1990s mustard/plaid winter parkas, earflap hats, knitted scarves, and holiday sweaters, sitting on wooden instrument crates and folding chairs while joyfully playing accordions, brass tubas, trumpets, and clarinets.',
+      '- Show the rolled-up back van door framing the snowy holiday night outside, with warm overhead cargo-lamp lighting, festive travel suitcases, and beaming road-trip comedy smiles.',
     ].join('\n'),
   };
 
